@@ -110,10 +110,18 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen }) {
               </li>
 
               <li>
-                <NavLink to="/settings" className={menuClass}>
+                <NavLink to="/Profile" className={menuClass}>
                   <MdSettings size={20} />
                   <span className={`ml-3 ${!sidebarExpanded && "lg:hidden"}`}>
-                    Settings
+                    Profile
+                  </span>
+                </NavLink>
+              </li>
+              <li>
+                <NavLink to="/Pengaturan" className={menuClass}>
+                  <MdSettings size={20} />
+                  <span className={`ml-3 ${!sidebarExpanded && "lg:hidden"}`}>
+                    Pengaturan
                   </span>
                 </NavLink>
               </li>

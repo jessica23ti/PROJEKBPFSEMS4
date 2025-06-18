@@ -16,6 +16,10 @@ const TablePerusahaan = React.lazy(() =>
 const TablePelamar = React.lazy(() =>
   import("./pages/perusahaan/TablePelamar")
 );
+const Profile = React.lazy(() => import("./pages/perusahaan/Profile"));
+const Pengaturan = React.lazy(() => import("./pages/perusahaan/Pengaturan"));
+const SignUp = React.lazy(() => import("./pages/Auth/SignUp"));
+const ResetPassword = React.lazy(() => import("./pages/Auth/ResetPassword"));
 
 function App() {
   const location = useLocation();
@@ -33,11 +37,15 @@ function App() {
           <Route path="/DashboardPerusahaan" element={<Dashboard />} />
           <Route path="/TablePerusahaan" element={<TablePerusahaan />} />
           <Route path="/TablePelamar" element={<TablePelamar />} />
+          <Route path="/Profile" element={<Profile />} />
+          <Route path="/Pengaturan" element={<Pengaturan />} />
         </Route>
         <Route element={<Guest />}>
           <Route path="/" element={<GuestHome />} />
         </Route>
         <Route path="/Login" element={<Login />} />
+        <Route path="/SignUp" element={<SignUp />} />
+        <Route path="/ResetPass" element={<ResetPassword />} />
       </Routes>
     </>
   );

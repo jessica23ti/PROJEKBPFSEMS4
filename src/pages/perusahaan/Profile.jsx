@@ -1,0 +1,491 @@
+import React, { useState } from "react";
+
+export default function Profile() {
+  const [showMoreActivities, setShowMoreActivities] = useState(false);
+  const [showMoreSkills, setShowMoreSkills] = useState(false);
+  const [showMorePeople, setShowMorePeople] = useState(false);
+
+  // Sample data for the right sidebar lists
+  const otherMembers = [
+    {
+      id: 1,
+      name: "Marie Clark",
+      info: "User Information",
+      img: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/4edf9cc2-c661-4984-9161-c10d6d4372f4.png",
+    },
+    {
+      id: 2,
+      name: "Tom Karen",
+      info: "User Information",
+      img: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/6b884b34-349f-46af-bcd3-e27bbefc049b.png",
+    },
+    {
+      id: 3,
+      name: "Marie Clark",
+      info: "User Information",
+      img: "https://placehold.co/40x40?text=MC&bg=bbb&fg=fff",
+    },
+    {
+      id: 4,
+      name: "Tom Karen",
+      info: "User Information",
+      img: "https://placehold.co/40x40?text=TK&bg=666&fg=fff",
+    },
+  ];
+
+  const peopleYouMayKnow = [
+    {
+      id: 1,
+      name: "Karl Mill",
+      info: "User Information",
+      img: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/6d7928c3-7031-4cc0-87e2-ec65eaad5efe.png",
+    },
+    {
+      id: 2,
+      name: "Tom Karen",
+      info: "User Information",
+      img: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2f0f7892-b590-417c-aafa-36d137338205.png",
+    },
+    {
+      id: 3,
+      name: "Mila Teren",
+      info: "User Information",
+      img: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/f884b2f5-5799-4f61-85a2-2a41fab7e0ce.png",
+    },
+  ];
+
+  const courses = [
+    {
+      id: 1,
+      title: "Lorem ipsum dolor sit amet",
+      views: "72,450 viewers",
+      img: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/02e22e5f-d524-4e5d-8377-5cfb240376ab.png",
+    },
+    {
+      id: 2,
+      title: "Lorem ipsum dolor sit amet",
+      views: "4,658 viewers",
+      img: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/071ec918-6313-4ad9-993c-1ff5264f72ca.png",
+    },
+    {
+      id: 3,
+      title: "Lorem ipsum dolor sit amet",
+      views: "31,296 viewers",
+      img: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/12ba96d0-437e-4f62-924b-eb969f2d7682.png",
+    },
+  ];
+
+  return (
+    <div className="gap-8 grid grid-cols-1 md:grid-cols-3 bg-gray-50 mx-auto px-4 py-8 max-w-[1440px] min-h-screen font-sans text-gray-900">
+      {/* MAIN LEFT + CENTER COLUMN */}
+      <main className="space-y-6 md:col-span-2">
+        {/* Profile Header */}
+        <section className="flex md:flex-row flex-col gap-6 bg-white shadow p-6 rounded-lg">
+          {/* Profile Image */}
+          <div className="flex-shrink-0">
+            <img
+              src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/9e63b33f-5d83-4f37-859a-604fe0eb6d2c.png"
+              alt="Profile picture of Username"
+              className="shadow-lg border-4 border-white rounded-full w-24 h-24 object-cover"
+            />
+          </div>
+          {/* Profile Info */}
+          <div className="flex flex-col flex-grow justify-center md:text-left text-center">
+            <h1 className="mb-1 font-semibold text-2xl">Username</h1>
+            <p className="mb-2 font-medium text-gray-600 text-sm">
+              IT Specialist
+            </p>
+            <p className="mb-4 max-w-lg text-gray-600 text-sm">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
+              dapibus eros eu vehicula interdum.
+            </p>
+            {/* Buttons */}
+            <div className="flex flex-wrap justify-center md:justify-start gap-3">
+              <button
+                type="button"
+                className="flex items-center space-x-2 bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-md font-semibold text-white text-sm transition"
+                aria-label="Set up a contact with Username"
+              >
+                <span className="text-base material-icons">person_add</span>
+                <span>To set up a contact</span>
+              </button>
+              <button
+                type="button"
+                className="flex items-center space-x-2 bg-blue-100 hover:bg-blue-200 px-4 py-2 rounded-md font-semibold text-blue-700 text-sm transition"
+                aria-label="Send a message to Username"
+              >
+                <span className="text-base material-icons">chat</span>
+                <span>send a message</span>
+              </button>
+              <button
+                type="button"
+                className="flex items-center space-x-2 bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded-md font-semibold text-gray-700 text-sm transition"
+                aria-label="More actions"
+              >
+                <span>More</span>
+                <span className="text-base material-icons">expand_more</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        {/* General Information */}
+        <section className="bg-white shadow p-4 rounded-lg">
+          <h2 className="mb-2 font-semibold text-lg">General information</h2>
+          <p className="text-gray-700 text-sm">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed ac
+            ornare odio. Curabitur vitae velit ultricies, lobortis tellus quis,
+            tempus ante.
+          </p>
+        </section>
+
+        {/* Actions */}
+        <section className="bg-white shadow p-4 rounded-lg">
+          <h2 className="mb-2 font-semibold text-lg">Actions</h2>
+          <p className="mb-4 text-gray-700 text-sm">25K followers</p>
+          <p className="mb-4 text-gray-700 text-sm">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed ac
+            ornare odio. Curabitur vitae velit ultricies, lobortis tellus quis,
+            tempus ante.
+          </p>
+          <button
+            type="button"
+            onClick={() => setShowMoreActivities(!showMoreActivities)}
+            className="flex items-center space-x-1 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 font-medium text-blue-600 hover:underline"
+            aria-expanded={showMoreActivities}
+          >
+            <span>Show all activities</span>
+            <span className="text-base material-icons">arrow_forward</span>
+          </button>
+          {showMoreActivities && (
+            <p className="mt-2 text-gray-600 text-sm">
+              {/* Additional activities details could be inserted here */}
+              This is additional activity information shown after clicking Show
+              all activities.
+            </p>
+          )}
+        </section>
+
+        {/* Work Experiences */}
+        <section className="space-y-6 bg-white shadow p-4 rounded-lg">
+          <h2 className="mb-2 font-semibold text-lg">Work Experiences</h2>
+          {/* Experience 1 */}
+          <div className="flex items-start space-x-4">
+            <div className="flex flex-shrink-0 justify-center items-center bg-yellow-500 rounded-full w-10 h-10 font-bold text-white text-lg select-none">
+              {/* Could use an icon here */}F
+            </div>
+            <div>
+              <h3 className="font-semibold text-md">
+                Freelance UX/UI designer
+              </h3>
+              <p className="text-gray-600 text-sm">
+                Lorem ipsum &nbsp;
+                <span className="font-semibold text-blue-600 underline cursor-pointer">
+                  Lorem ipsum
+                </span>
+              </p>
+              <p className="mt-1 text-gray-500 text-xs">
+                Jun 2022 — Present &nbsp;{" "}
+                <span className="text-blue-500 underline cursor-pointer">
+                  1yr 02 mos
+                </span>
+              </p>
+              <p className="mt-1 text-gray-700 text-sm">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
+                dapibus eros eu vehicula interdum. Cum soc utricies massa.
+                Curabitur rutrum diam id consequat consequat.
+              </p>
+            </div>
+          </div>
+
+          {/* Experience 2 */}
+          <div className="flex items-start space-x-4">
+            <div className="flex flex-shrink-0 justify-center items-center bg-blue-600 rounded-full w-10 h-10 font-bold text-white text-lg select-none">
+              U
+            </div>
+            <div>
+              <h3 className="font-semibold text-md">UX/UI designer</h3>
+              <p className="text-gray-600 text-sm">
+                Lorem ipsum &nbsp;
+                <span className="font-semibold text-blue-600 underline cursor-pointer">
+                  Lorem ipsum
+                </span>
+              </p>
+              <p className="mt-1 text-gray-500 text-xs">
+                Jun 2022 — Present &nbsp;{" "}
+                <span className="text-blue-500 underline cursor-pointer">
+                  3 mos
+                </span>
+              </p>
+              <p className="mt-1 text-gray-700 text-sm">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
+                dapibus eros eu vehicula interdum.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Skills */}
+        <section className="space-y-3 bg-white shadow p-4 rounded-lg">
+          <h2 className="mb-2 font-semibold text-lg">Skills</h2>
+          <ul className="space-y-1 max-w-xl text-gray-700 text-sm list-disc list-inside">
+            <li>Lorem ipsum dolor sit</li>
+            <li>Lorem ipsum dolor sit</li>
+            <li>Lorem ipsum dolor sit</li>
+            {showMoreSkills && (
+              <>
+                <li>Lorem ipsum dolor sit extra 1</li>
+                <li>Lorem ipsum dolor sit extra 2</li>
+              </>
+            )}
+          </ul>
+          <button
+            type="button"
+            onClick={() => setShowMoreSkills(!showMoreSkills)}
+            className="flex items-center space-x-1 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 font-medium text-blue-600 hover:underline"
+            aria-expanded={showMoreSkills}
+          >
+            <span>
+              {showMoreSkills ? "Show less skills" : "Show all skills"}
+            </span>
+            <span className="text-base material-icons">
+              {showMoreSkills ? "expand_less" : "expand_more"}
+            </span>
+          </button>
+        </section>
+
+        {/* Interests */}
+        <section className="bg-white shadow p-4 rounded-lg">
+          <h2 className="mb-2 font-semibold text-lg">Interests</h2>
+          <p className="mb-3 font-semibold text-blue-600 cursor-pointer">
+            Companies
+          </p>
+          <div className="gap-4 grid grid-cols-1 sm:grid-cols-2">
+            {/* Interest 1 */}
+            <div className="flex items-center gap-4 bg-gray-100 p-3 rounded-md">
+              <img
+                src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1fac6b19-964c-4688-a6af-d83a5272d56d.png"
+                alt="Company interest image showing Lorem ipsum dolor sit"
+                className="flex-shrink-0 rounded-md w-20 h-16 object-cover"
+                onError={(e) => {
+                  e.target.src =
+                    "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/200f4ef2-87cb-48e9-8f28-b0debc5048af.png";
+                }}
+              />
+              <div className="flex flex-col">
+                <span className="mb-1 font-semibold text-gray-900 text-sm">
+                  Lorem ipsum dolor sit
+                </span>
+                <span className="mb-1 text-gray-600 text-xs">
+                  10,258 followers
+                </span>
+                <button className="bg-white hover:bg-gray-200 px-3 py-1 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-700 text-xs transition">
+                  Tracking
+                </button>
+              </div>
+            </div>
+
+            {/* Interest 2 */}
+            <div className="flex items-center gap-4 bg-gray-100 p-3 rounded-md">
+              <img
+                src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/7d840139-ac30-482b-bc84-1cb0d7a8fb43.png"
+                alt="Company interest image showing Lorem ipsum dolor sit"
+                className="flex-shrink-0 rounded-md w-20 h-16 object-cover"
+                onError={(e) => {
+                  e.target.src =
+                    "https://placehold.co/80x60?text=No+Image&bg=cccccc&fg=666666";
+                }}
+              />
+              <div className="flex flex-col">
+                <span className="mb-1 font-semibold text-gray-900 text-sm">
+                  Lorem ipsum dolor sit
+                </span>
+                <span className="mb-1 text-gray-600 text-xs">
+                  10,258 followers
+                </span>
+                <button className="bg-white hover:bg-gray-200 px-3 py-1 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-700 text-xs transition">
+                  Tracking
+                </button>
+              </div>
+            </div>
+          </div>
+          <button
+            type="button"
+            className="flex items-center space-x-1 mt-3 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 font-medium text-blue-600 hover:underline"
+          >
+            <span>Show all skills</span>
+            <span className="text-base material-icons">arrow_forward</span>
+          </button>
+        </section>
+      </main>
+
+      {/* RIGHT SIDEBAR */}
+      <aside className="space-y-6">
+        {/* Top Image */}
+        <div className="rounded-lg w-full h-44 overflow-hidden">
+          <img
+            src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/123b1c49-66bc-4341-a2ad-ad448721d863.png"
+            alt="Woman wearing glasses and jacket working on laptop in coffee shop"
+            className="w-full h-full object-cover"
+            onError={(e) => {
+              e.target.src =
+                "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/fdd55b1d-c6fb-4a5b-acf1-4cf54e2b4da7.png";
+            }}
+          />
+        </div>
+
+        {/* Other members also viewed */}
+        <section className="bg-white shadow p-4 rounded-lg">
+          <h3 className="mb-3 font-semibold text-lg">
+            Other members also viewed
+          </h3>
+          <ul className="space-y-4 max-h-80 overflow-y-auto">
+            {(showMorePeople ? otherMembers : otherMembers.slice(0, 3)).map(
+              (member, idx) => (
+                <li
+                  key={member.id}
+                  className="flex justify-between items-center"
+                >
+                  <div className="flex items-center gap-3">
+                    <img
+                      src={member.img}
+                      alt={`${member.name} profile picture`}
+                      className="flex-shrink-0 rounded-full w-10 h-10 object-cover"
+                      onError={(e) => {
+                        e.target.src =
+                          "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/6c96bb53-6ace-4e30-9c4e-bead343347ad.png";
+                      }}
+                    />
+                    <div>
+                      <p className="font-semibold text-sm">{member.name}</p>
+                      <p className="text-gray-600 text-xs">{member.info}</p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    className="flex items-center gap-1 bg-white hover:bg-gray-100 px-2 py-1 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-700 text-xs transition"
+                    aria-label={`Send message or set up contact with ${member.name}`}
+                  >
+                    {idx % 2 === 0 ? (
+                      <>
+                        <span className="text-sm material-icons">
+                          mail_outline
+                        </span>{" "}
+                        send a message
+                      </>
+                    ) : (
+                      <>
+                        <span className="text-sm material-icons">
+                          person_add
+                        </span>{" "}
+                        To set up a contact
+                      </>
+                    )}
+                  </button>
+                </li>
+              )
+            )}
+          </ul>
+          <button
+            type="button"
+            className="flex items-center space-x-1 mt-3 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 font-medium text-blue-600 hover:underline"
+            onClick={() => setShowMorePeople(!showMorePeople)}
+            aria-expanded={showMorePeople}
+          >
+            <span>{showMorePeople ? "Collapse" : "Expand"}</span>
+            <span className="text-base material-icons">
+              {showMorePeople ? "expand_less" : "expand_more"}
+            </span>
+          </button>
+        </section>
+
+        {/* People you may know */}
+        <section className="bg-white shadow p-4 rounded-lg">
+          <h3 className="mb-3 font-semibold text-lg">People you may know</h3>
+          <ul className="space-y-4 max-h-64 overflow-y-auto">
+            {peopleYouMayKnow.map((person) => (
+              <li key={person.id} className="flex justify-between items-center">
+                <div className="flex items-center gap-3">
+                  <img
+                    src={person.img}
+                    alt={`${person.name} profile picture`}
+                    className="flex-shrink-0 rounded-full w-10 h-10 object-cover"
+                    onError={(e) => {
+                      e.target.src =
+                        "https://placehold.co/40x40?text=No+Img&bg=cccccc&fg=666666";
+                    }}
+                  />
+                  <div>
+                    <p className="font-semibold text-sm">{person.name}</p>
+                    <p className="text-gray-600 text-xs">{person.info}</p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  className="flex items-center gap-1 bg-white hover:bg-gray-100 px-2 py-1 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-700 text-xs transition"
+                  aria-label={`Set up a contact with ${person.name}`}
+                >
+                  <span className="text-sm material-icons">person_add</span> To
+                  set up a contact
+                </button>
+              </li>
+            ))}
+          </ul>
+          <button
+            type="button"
+            className="flex items-center space-x-1 mt-3 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 font-medium text-blue-600 hover:underline"
+          >
+            <span>Expand</span>
+            <span className="text-base material-icons">expand_more</span>
+          </button>
+        </section>
+
+        {/* You may like these courses */}
+        <section className="bg-white shadow p-4 rounded-lg">
+          <h3 className="mb-4 font-semibold text-lg">
+            You may like these courses
+          </h3>
+          <ul className="space-y-4">
+            {courses.map((course) => (
+              <li
+                key={course.id}
+                className="flex items-center gap-3 hover:bg-gray-100 p-2 rounded-md transition cursor-pointer"
+              >
+                <img
+                  src={course.img}
+                  alt={`Course preview thumbnail for ${course.title}`}
+                  className="flex-shrink-0 rounded-md w-28 h-16 object-cover"
+                  onError={(e) => {
+                    e.target.src =
+                      "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/65d2f115-3041-4ed3-9aa7-e9d9e83f0782.png";
+                  }}
+                />
+                <div className="flex flex-col flex-grow">
+                  <p className="font-semibold text-gray-800 text-sm">
+                    {course.title}
+                  </p>
+                  <p className="text-gray-600 text-xs">{course.views}</p>
+                </div>
+                <button
+                  type="button"
+                  aria-label={`Play course ${course.title}`}
+                  className="flex justify-center items-center bg-blue-600 hover:bg-blue-700 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500 w-8 h-8 text-white transition"
+                >
+                  <span className="text-lg select-none material-icons">
+                    play_arrow
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+          <a
+            href="#"
+            className="inline-block mt-3 font-semibold text-blue-600 hover:underline"
+          >
+            SEE ALL RECOMMENDATIONS
+          </a>
+        </section>
+      </aside>
+    </div>
+  );
+}

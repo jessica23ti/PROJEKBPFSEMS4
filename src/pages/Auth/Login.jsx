@@ -54,15 +54,13 @@ export default function Login() {
   return (
     <>
       <div>
-        <div className="flex justify-center items-center bg-gradient-to-r from-purple-500 to-blue-500 px-4 sm:px-6 lg:px-8 py-12 min-h-screen">
+        <div className="flex justify-center items-center bg-gradient-to-r from-white-50 via-indigo-400 to-white-100 px-4 sm:px-6 lg:px-8 py-12 min-h-screen -100">
           <div className="bg-white shadow-lg p-10 rounded-3xl w-full max-w-md">
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="text-center">
-                <h3 className="font-extrabold text-gray-900 text-4xl">
-                  Sign In
-                </h3>
+                <h3 className="font-extrabold text-gray-900 text-4xl">Login</h3>
                 <p className="mt-2 text-gray-600 text-sm">
-                  Enter your email and password
+                  Masukkan Username dan Password
                 </p>
               </div>
 
@@ -75,7 +73,7 @@ export default function Login() {
                   src="https://raw.githubusercontent.com/Loopple/loopple-public-assets/main/motion-tailwind/img/logos/logo-google.png"
                   alt="Google Logo"
                 />
-                Sign in with Google
+                Login dengan Google
               </button>
 
               <div className="flex items-center">
@@ -131,50 +129,32 @@ export default function Login() {
                   />
                   <span className="ml-2 text-gray-700">Keep me logged in</span>
                 </label>
-                <a href="#" className="text-blue-600 hover:underline">
-                  Forgot password?
-                </a>
+                <Link to="/ResetPass">
+                  <a href="#" className="text-blue-600 hover:underline">
+                    Lupa Password?
+                  </a>
+                </Link>
               </div>
 
               <button
                 type="submit"
                 className="bg-gradient-to-r from-purple-600 hover:from-purple-700 to-blue-600 hover:to-blue-700 px-4 py-3 rounded-2xl w-full font-bold text-white text-sm transition duration-300"
               >
-                Sign In
+                Login
               </button>
 
               <p className="text-gray-600 text-sm text-center">
-                Not registered yet?{" "}
-                <a
-                  href="#"
-                  className="font-semibold text-blue-600 hover:underline"
-                >
-                  Create an Account
-                </a>
+                Belum Punya Akun ?{" "}
+                <Link to="/SignUp">
+                  <a
+                    href="#"
+                    className="font-semibold text-blue-600 hover:underline"
+                  >
+                    Buat Account{" "}
+                  </a>
+                </Link>
               </p>
             </form>
-
-            <div className="mt-6 text-gray-400 text-xs text-center">
-              Tailwind CSS Component from{" "}
-              <a
-                href="https://www.loopple.com/theme/motion-landing-library?ref=tailwindcomponents"
-                className="text-gray-500 hover:text-gray-700"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Motion Landing Library
-              </a>{" "}
-              by{" "}
-              <a
-                href="https://www.loopple.com"
-                className="text-gray-500 hover:text-gray-700"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Loopple Builder
-              </a>
-              .
-            </div>
           </div>
         </div>
       </div>

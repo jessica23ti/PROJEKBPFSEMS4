@@ -33,8 +33,20 @@ export default function HeroSection() {
   ];
 
   return (
-    <div>
-      <section className="hero-section">
+    <div className="w-full h-64 bg-white/10 backdrop-blur-3xl border border-gray-300 rounded-lg">
+    <section
+      className="hero-container w-full h-64 rounded-lg shadow-lg"
+      style={{
+        background: `linear-gradient(to top,
+        rgba(190, 172, 249, 0.5) 25%,
+        rgba(158, 141, 252, 0.63) 37%,
+        rgba(126, 111, 255, 0.75) 49%,
+        rgba(110, 119, 243, 0.88) 63%,
+        rgba(94, 114, 245, 0.94) 75%,
+        rgba(41, 84, 231, 1) 100%)`,
+      }}
+    >
+      <div>
         <div className="hero-content">
           <h1>Over 10,000+ jobs to apply</h1>
           <p>
@@ -77,7 +89,8 @@ export default function HeroSection() {
             ))}
           </div>
         </div>
-      </section>
+      </div>
+    </section>
     </div>
   );
 }

@@ -1,0 +1,411 @@
+[33mcommit 80d4f2d164a35569820205294b73f2efa14acc71[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m
+Author: ghifaricode <alghifarifaiz45@gmail.com>
+Date:   Sun Jun 22 16:59:45 2025 +0700
+
+    Nyesuaikan Hero Section Guest
+
+[33mcommit 72322d21580be14f9904635cedc792919e2f39b4[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m
+Author: elsha27 <elsha.davia@gmail.com>
+Date:   Sat Jun 21 13:25:22 2025 +0700
+
+    perbaiki hero container
+
+[33mcommit 9fa7c79364df30231888e75140ac8910a543e58e[m
+Author: jessica <jessica23ti@mahasiswa.pcr.ac.id>
+Date:   Wed Jun 18 21:23:08 2025 +0700
+
+    JessicaSecondCommit
+
+[33mcommit bc80dde25369a60482114bde3aaace157e4c6c79[m
+Author: jessica <jessica23ti@mahasiswa.pcr.ac.id>
+Date:   Wed Jun 18 19:29:53 2025 +0700
+
+    FirstCommit
+
+[33mcommit 173f64183e3f5488e8e22d3a3f6a8de75bf63d7a[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Tue Feb 4 10:54:53 2025 +0100
+
+    fix gradient
+
+[33mcommit 119f351014f5d35c9c2959118cfd7d922081fea9[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Sun Feb 2 10:32:13 2025 +0100
+
+    mc
+
+[33mcommit aae727d42fbc8e5ca5f9e290bbe77a4520fbf4dd[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Sun Feb 2 10:31:04 2025 +0100
+
+    4.0.1
+
+[33mcommit a63a2ac653b9afeab33550d1c69e240d6b072c41[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Sat Feb 1 16:27:25 2025 +0100
+
+    4.0.0
+
+[33mcommit 5d296ba2d7d759110d449bdbe7f92cd091ea33c6[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Sun Dec 8 18:22:04 2024 +0100
+
+    3.1.0
+
+[33mcommit 3eae1acb968bf96ba7a84c4b6ac761bb8dc448b8[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Wed Oct 2 17:10:46 2024 +0200
+
+    mc
+
+[33mcommit 1920a84cef99280678ce97d2feccf49b6ca6c600[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Wed Oct 2 17:10:00 2024 +0200
+
+    Update README
+
+[33mcommit abf10ca8ff9c6912a2c85a62a2de20d97ea7230b[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Fri Aug 9 07:22:12 2024 +0200
+
+    mc
+
+[33mcommit 23a05304eeba14aac8ef7eb811fa30b77c8bc3e6[m
+Merge: 537ef7b 4c47ecf
+Author: Pasquale Vitiello <pasqualevitiello@gmail.com>
+Date:   Sun Jul 21 21:56:19 2024 +0200
+
+    Merge pull request #25 from Shivam03-coder/bug/clear-filters
+    
+    fixed clear filter bug
+
+[33mcommit 4c47ecfa9e45c717a8169b189fda6af4626f8c18[m
+Author: Shivam Anand <shivam850anand@gmail.com>
+Date:   Sun Jul 21 22:55:39 2024 +0530
+
+    fixed clear filter bug
+
+[33mcommit 537ef7b18345289824116531501a3a680b630865[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Fri Jul 5 09:25:53 2024 +0200
+
+    mc
+
+[33mcommit 0023ca1d89e6463d94c8f214d0f156aec8dd9171[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Fri Jul 5 09:22:00 2024 +0200
+
+    mc
+
+[33mcommit 32f24e8f5d1b62b94e2d083a7da6f43feb6f1534[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Fri Jul 5 09:20:07 2024 +0200
+
+    mc
+
+[33mcommit a44ef525ed3d17f4d4441ade9c5c14538d3f3d83[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Fri Jul 5 09:04:26 2024 +0200
+
+    Update dashboard template preview images
+
+[33mcommit 59b4e822f7b46f33b9aedaa24ac27ce0ca6010a3[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Fri Jul 5 08:56:18 2024 +0200
+
+    v3.0.0 - Redesign
+
+[33mcommit 42a303211150ea5de83476fd0bdc1e9358b984c9[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Fri Dec 8 10:42:47 2023 +0100
+
+    2.1.0
+
+[33mcommit cfb72db8fc893659cc91a8f16585fcbbae208ab8[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Wed Oct 4 17:08:32 2023 +0200
+
+    2.0.1
+
+[33mcommit 446e655303ddc8f410bba54f7c604557b85afa0f[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Thu Jul 20 08:36:34 2023 +0200
+
+    fix banner z-index
+
+[33mcommit 349f558a680761bf934ed9b7dc02aecfcf3ea1bf[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Mon Jun 5 19:58:07 2023 +0200
+
+    update README
+
+[33mcommit d11ddd2b9484899174dadd5dcd52730d9e740e4e[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Thu Jun 1 10:41:11 2023 +0200
+
+    2.0.0
+
+[33mcommit 040acdc15a4cd0dbb53e81e6d6dc1ccb5809ac45[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Tue Apr 11 12:06:07 2023 +0200
+
+    1.7.4
+
+[33mcommit f59c3d192f994aafde19d27117cc8e516fe336a7[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Mon Feb 13 15:43:07 2023 +0100
+
+    1.7.3
+
+[33mcommit 77e6748f4f38babae23078ae1c4ce70206d83c09[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Mon Feb 13 15:08:09 2023 +0100
+
+    1.7.2
+
+[33mcommit 8cd7e09d58b11b9545b157d09e6bc811effe5322[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Tue Oct 18 13:20:03 2022 +0200
+
+    mc
+
+[33mcommit 2a45121c7ec475d00249e0c5491f2f92c63fc232[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Mon Sep 26 15:08:47 2022 +0200
+
+    update top-right banner (demo)
+
+[33mcommit edd17055bd916a0768e145eecab9d80915979a19[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Tue Aug 30 13:44:51 2022 +0200
+
+    mc
+
+[33mcommit f3d0abef5d5ac4be0ee7e61f88474a3adb6e729d[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Tue Aug 30 13:38:11 2022 +0200
+
+    mc
+
+[33mcommit 88addaa86d9bf59bbe77b547cbe1807e39d002f3[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Tue Aug 30 13:36:46 2022 +0200
+
+    mc
+
+[33mcommit 5d8fe670a364a15968e5ea155bd41155125750a7[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Tue Aug 30 13:33:32 2022 +0200
+
+    mc
+
+[33mcommit e8bda59664ef1d53ec56d2e0b0cb9c40bafc6a0d[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Tue Aug 30 13:27:00 2022 +0200
+
+    mc
+
+[33mcommit 56a1e87a5a0c0b74ca68e6cc24054ea509e5e53d[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Tue Aug 30 13:20:46 2022 +0200
+
+    1.7.0
+
+[33mcommit aa545dab65779f280243ed7ff3c51ef3f911dabd[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Fri Jul 15 14:51:57 2022 +0200
+
+    1.6.0
+
+[33mcommit 4a1f1f9ca274b390daa537a682e31305dfde9737[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Wed Feb 9 16:28:35 2022 +0100
+
+    update readme
+
+[33mcommit d51898fcc9337a18399aab8e43e86ab29a8cd1e7[m
+Merge: 55c462c 01e016b
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Thu Jan 27 16:23:50 2022 +0100
+
+    Merge branch 'main' of https://github.com/cruip/tailwind-dashboard-template
+
+[33mcommit 55c462c31824aa6c166c74b38038f735b8828a49[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Thu Jan 27 16:23:48 2022 +0100
+
+    1.3.1
+
+[33mcommit 01e016b43f7c5b7ff9e52ffb4c293f88f5dfea7b[m
+Author: Pasquale Vitiello <pasqualevitiello@gmail.com>
+Date:   Wed Jan 26 15:22:42 2022 +0100
+
+    Update README.md
+
+[33mcommit bb44ad5086e90f6c7c06fce5155b6d10a6fafe0d[m
+Author: Pasquale Vitiello <pasqualevitiello@gmail.com>
+Date:   Wed Jan 26 15:05:37 2022 +0100
+
+    Update README
+
+[33mcommit db04f03e8db68ab9dbb01b8eca61970ca35e0d95[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Tue Jan 25 17:16:07 2022 +0100
+
+    1.3.0
+
+[33mcommit db662700e5e9712cdb46c79a81b486a8cd432206[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Mon Dec 13 17:40:42 2021 +0100
+
+    update Tailwind 3
+
+[33mcommit 4a3d01c29a8f68f2e1644d556fe6b6843e10fee3[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Tue Nov 23 17:28:24 2021 +0100
+
+    alignment issue
+
+[33mcommit e8df52a17de6d3419058b0f9162dad9e96bec316[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Mon Nov 22 22:51:24 2021 +0100
+
+    add link to vue version
+
+[33mcommit 512f68341a85e861f6734f29d8fbbef15a9ffcf7[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Wed Nov 17 18:18:04 2021 +0100
+
+    mc
+
+[33mcommit eb9f7cb46f712113eabd044cc6de7ea227116bba[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Tue Nov 16 07:23:21 2021 +0100
+
+    typo
+
+[33mcommit bc083c3c5f2df8741f88660aaaa78dade7183d36[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Mon Nov 15 17:43:31 2021 +0100
+
+    v1.1.0
+
+[33mcommit 070deefba4adf2f8db05312892e1f8aeee970d20[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Thu Apr 29 16:46:08 2021 +0200
+
+    mc
+
+[33mcommit c9e27e445ebd813a69c2eb07da308760dfcfe359[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Thu Apr 29 16:44:13 2021 +0200
+
+    mc
+
+[33mcommit 08c609fd87ec89bbd23d85c92424d97257f4fdf9[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Thu Apr 29 16:27:29 2021 +0200
+
+    remove unneeded comments
+
+[33mcommit 699e80dfb547d17e60e282daf64df3ba49397209[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Thu Apr 29 16:05:55 2021 +0200
+
+    remove unneeded attr
+
+[33mcommit a80d287113828a871ce5e845563bff8742dd86e6[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Thu Apr 29 15:15:40 2021 +0200
+
+    fix focus handling issue
+
+[33mcommit 2a2c5aaf95832dff38a78e8b8470fcefb978c028[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Wed Apr 28 18:06:30 2021 +0200
+
+    minor issue
+
+[33mcommit c3607e8b171af0368a3a9eae2137741ba7d2d384[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Wed Apr 28 15:44:15 2021 +0200
+
+    mc
+
+[33mcommit 0c7d353dde1ca70d55f1255a9584d3805aab9bab[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Tue Apr 27 17:09:29 2021 +0200
+
+    fix z-index issue + set onblur
+
+[33mcommit 53de7a1c6c6621faf6f265b1445da4dc143927a7[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Tue Apr 27 15:22:39 2021 +0200
+
+    mc
+
+[33mcommit 131d898c28228e672a85022e2d4191ff46da8ea5[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Tue Apr 27 15:22:21 2021 +0200
+
+    mc
+
+[33mcommit d70bfbf0124f48d2cb5e1ea98a6ce37ddd6748cf[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Tue Apr 27 15:22:03 2021 +0200
+
+    update banner copy
+
+[33mcommit 3ed5388cb9b76cdac216384ca9ae6afe893b2b9a[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Fri Apr 23 12:24:45 2021 +0200
+
+    minor fix
+
+[33mcommit 23eef765b29e7b05f0fa6c3b260be221668dbd4a[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Thu Apr 22 15:24:35 2021 +0200
+
+    change banner copy
+
+[33mcommit 502ae2f125231413efde3485f8572a2af4562a24[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Thu Apr 22 15:22:48 2021 +0200
+
+    update link
+
+[33mcommit 39749daaec7253c834c067a70b4cb9d1c9491b97[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Thu Apr 22 14:43:09 2021 +0200
+
+    mc
+
+[33mcommit 77b506380465b88a6fef521a18b84260cc0176c3[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Wed Apr 21 13:39:33 2021 +0200
+
+    add banner component
+
+[33mcommit f931b2f0331dcf6ba94da7a8eb99ac5567c2beda[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Tue Apr 20 19:07:56 2021 +0200
+
+    remove yarn file
+
+[33mcommit 30b1b7a95e73f2f37d0dcc26a91839b0c8b0a5bb[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Tue Apr 20 18:57:12 2021 +0200
+
+    horizontal bar chart
+
+[33mcommit b93423aba91bbe07c67e9bf7ddff71583fbf09a1[m
+Author: pasqualevitiello <pasqualevitiello@gmail.com>
+Date:   Tue Apr 20 18:22:01 2021 +0200
+
+    first commit
+
+[33mcommit 1d34972c32d2b7f928257eff1a33eda266902f6f[m
+Author: Pasquale Vitiello <pasqualevitiello@gmail.com>
+Date:   Tue Apr 20 09:49:03 2021 +0200
+
+    Initial commit

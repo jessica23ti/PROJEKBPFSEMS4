@@ -5,7 +5,9 @@ export default function Navigation({ isMobile, onToggleMenu, menuOpen }) {
     <div>
       <header className="header">
         <div className="header__container">
-          <div className="logo">Joblinker</div>
+          <div className="text-3xl font-bold text-purple-700">
+              Job<span className="font-light text-purple-700">linker</span>
+            </div>
           {!isMobile && (
             <nav aria-label="Primary Navigation" className="nav-desktop">
               <NavLink to="/SignUp" className="nav-link">

@@ -34,7 +34,6 @@ export default function Pelamar() {
             menuOpen={menuOpen}
           />
           <Outlet />
-          <Footer />
         </div>
       </div>
     </>

@@ -6,6 +6,7 @@ import "./css/style.css";
 import "./charts/ChartjsConfig";
 
 const Dashboard = React.lazy(() => import("./pages/Dashboard"));
+const DashboardGuest = React.lazy(() => import("./layouts/Dashboard"));
 const Perusahaan = React.lazy(() => import("./layouts/Perusahaan"));
 const Guest = React.lazy(() => import("./layouts/Pelamar"));
 const GuestHome = React.lazy(() => import("./pages/GuestHome"));
@@ -20,6 +21,7 @@ const Profile = React.lazy(() => import("./pages/perusahaan/Profile"));
 const Pengaturan = React.lazy(() => import("./pages/perusahaan/Pengaturan"));
 const SignUp = React.lazy(() => import("./pages/Auth/SignUp"));
 const ResetPassword = React.lazy(() => import("./pages/Auth/ResetPassword"));
+const ProfilGuest = React.lazy(() => import("./pages/ProfileGuest"));
 
 function App() {
   const location = useLocation();
@@ -42,6 +44,9 @@ function App() {
         </Route>
         <Route element={<Guest />}>
           <Route path="/" element={<GuestHome />} />
+        </Route>
+        <Route element={<DashboardGuest />}>
+          <Route path="/ProfilGuest" element={<ProfilGuest />} />
         </Route>
         <Route path="/Login" element={<Login />} />
         <Route path="/SignUp" element={<SignUp />} />

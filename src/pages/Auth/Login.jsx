@@ -1,9 +1,7 @@
 import React from "react";
 import { BsFillExclamationDiamondFill } from "react-icons/bs";
 import { useState, useEffect } from "react";
-import axios from "axios";
 import { Link } from "react-router-dom";
-import { Auth } from "@supabase/auth-ui-react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "../../../supabaseClient";
 export default function Login() {
@@ -19,30 +17,54 @@ export default function Login() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError(false);
+    try {
+      // Step 1: Login
+      const { data: loginData, error: loginError } =
+        await supabase.auth.signInWithPassword({
+          email: dataForm.email,
+          password: dataForm.password,
+        });
 
-    await axios
-      .post("https://dummyjson.com/user/login", {
-        username: dataForm.email,
-        password: dataForm.password,
-      })
-      .then((response) => {
-        // Jika status bukan 200, tampilkan pesan error
-        if (response.status !== 200) {
-          setError(response.data.message);
-          return;
-        }
-        // Redirect ke dashboard jika login sukses
+      if (loginError) {
+        setError(loginError.message);
+        return;
+      }
+
+      // Step 2: Ambil user ID dari loginData
+      const userId = loginData.user.id;
+
+      // Step 3: Query role dari tabel Profile_Perusahaan
+      const { data: userProfile, error: profileError } = await supabase
+        .from("Profile_user")
+        .select("role")
+        .eq("user_id", userId)
+        .single(); // Mengambil 1 data saja
+
+      if (profileError) {
+        setError("Gagal mengambil data profil. Silakan coba lagi.");
+        return;
+      }
+      const {
+        data: { session },
+      } = await supabase.auth.getSession();
+
+      if (!session?.user.email_confirmed_at) {
+        setError("Email belum dikonfirmasi. Silakan cek email kamu.");
+        return;
+      }
+      // Step 4: Redirect berdasarkan role
+      if (userProfile.role === "Pelamar") {
+        navigate("/");
+      } else if (userProfile.role === "Recruiter") {
         navigate("/DashboardPerusahaan");
-      })
-      .catch((err) => {
-        if (err.response) {
-          setError(err.response.data.message || "An error occurred");
-        } else {
-          setError(err.message || "An unknown error occurred");
-        }
-      })
-      .finally(() => {});
+      } else {
+        setError("Role tidak dikenali.");
+      }
+    } catch (err) {
+      setError(err.message || "Terjadi kesalahan saat login.");
+    }
   };
+
   const errorInfo = error ? (
     <div className="flex items-center bg-red-200 mb-5 p-5 rounded font-light text-gray-600 text-sm">
       <BsFillExclamationDiamondFill className="me-2 text-red-600 text-lg" />

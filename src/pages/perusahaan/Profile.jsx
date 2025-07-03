@@ -1,21 +1,26 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState } from "react";
 import Modal from "react-modal";
 
 // Icons (gabung berdasarkan library)
-import {
-  BsArrowDown,
-  BsArrowDownShort,
-  BsFillBarChartFill,
-  BsChevronUp,
-  BsChevronDown,
-} from "react-icons/bs";
+import { BsFillBarChartFill, BsChevronUp, BsChevronDown } from "react-icons/bs";
 import { BiSearchAlt } from "react-icons/bi";
 import { AiOutlineUsergroupAdd, AiFillEye } from "react-icons/ai";
+import {
+  FormPendidikan,
+  FormTentang,
+  FormLayanan,
+  FormKeunggulan,
+} from "../../components/Perusahaan/FormInti/FormTentang";
+import {
+  FormPatnerClient,
+  FormPenghargaan,
+  FormSertifikasi,
+} from "../../components/Perusahaan/FormInti/FormSorotanPerusahaan";
 export default function Profile() {
   const [isIntiOpen, setIntiOpen] = useState(true);
-  const [isRekomOpen, setRekomOpen] = useState(false);
-  const [isTambahanOpen, setTambahanOpen] = useState(false);
-
+  const [isInfoLainOpen, setInfoLainOpen] = useState(false);
+  const [isSorotanOpen, setSorotanOpen] = useState(false);
+  const [activeForm, setActiveForm] = useState(null); // null, 'tentang', 'pendidikan', dll
   const [showMoreActivities, setShowMoreActivities] = useState(false);
   const [showMoreSkills, setShowMoreSkills] = useState(false);
   const [showMorePeople, setShowMorePeople] = useState(false);
@@ -224,7 +229,7 @@ export default function Profile() {
           {/* Experience 1 */}
           <div className="flex items-start space-x-4">
             <div className="flex flex-shrink-0 justify-center items-center bg-yellow-500 rounded-full w-10 h-10 font-bold text-white text-lg select-none">
-              {/* Could use an icon here */}F
+              {/* Could use an icon here */}
             </div>
             <div>
               <h3 className="font-semibold text-md">
@@ -302,14 +307,13 @@ export default function Profile() {
           </button>
         </section>
 
-        {/* Modal Overlay */}
         <Modal
           isOpen={modalIsOpen}
           onRequestClose={() => setIsOpen(false)}
           className="outline-none"
           overlayClassName="fixed inset-0 bg-black/50 flex items-center justify-center"
         >
-          <div className="bg-white shadow-lg rounded-lg w-full max-w-md">
+          <div className="bg-white shadow-lg rounded-lg w-full min-w-[400px] max-w-2xl">
             {/* Header */}
             <div className="flex justify-between items-center p-4 border-b">
               <h1 className="font-semibold text-lg">Tambahkan ke profil</h1>
@@ -320,57 +324,172 @@ export default function Profile() {
                 &times;
               </button>
             </div>
-            {/* Inti Section */}
-            <div className="p-4 border-b">
-              <button
-                className="flex justify-between items-center w-full"
-                onClick={() => setIntiOpen(!isIntiOpen)}
-              >
-                <span className="font-semibold">Inti</span>
-                {isIntiOpen ? <BsChevronUp /> : <BsChevronDown />}
-              </button>
 
-              {isIntiOpen && (
-                <div className="mt-2">
-                  <p className="mb-4 text-gray-600 text-sm">
-                    Mari mulai dari yang mendasar. Mengisi bagian ini akan
-                    membantu Anda ditemukan oleh perekrut dan orang yang mungkin
-                    Anda kenal
-                  </p>
-                  <ul className="space-y-3 font-medium text-blue-700 text-sm">
-                    <li className="pt-2 border-t">Tambahkan tentang</li>
-                    <li className="pt-2 border-t">Tambah pendidikan</li>
-                    <li className="pt-2 border-t">Tambah posisi</li>
-                    <li className="pt-2 border-t">Tambahkan layanan</li>
-                    <li className="pt-2 border-t">
-                      Tambahkan istirahat karier
-                    </li>
-                    <li className="pt-2 border-t">Tambah keahlian</li>
-                  </ul>
-                </div>
+            {/* Konten Modal */}
+            <div className="w-full">
+              {!activeForm && (
+                <>
+                  {/* Inti Section */}
+                  <div className="border-b">
+                    <button
+                      className="flex justify-between items-center p-4 w-full"
+                      onClick={() => setIntiOpen(!isIntiOpen)}
+                    >
+                      <span className="font-semibold">Inti</span>
+                      {isIntiOpen ? <BsChevronUp /> : <BsChevronDown />}
+                    </button>
+
+                    <div
+                      className={`transition-all duration-500 ease-in-out overflow-hidden px-4 ${
+                        isIntiOpen ? "py-4" : "h-0 py-0"
+                      }`}
+                    >
+                      <p className="mb-4 text-gray-600 text-sm">
+                        Mari mulai dari yang mendasar. Mengisi bagian ini akan
+                        membantu Anda ditemukan oleh perekrut dan orang yang
+                        mungkin Anda kenal
+                      </p>
+                      <ul className="space-y-3 font-medium text-blue-700 text-sm">
+                        <li
+                          className="pt-2 border-t cursor-pointer"
+                          onClick={() => setActiveForm("tentang")}
+                        >
+                          Tambahkan tentang
+                        </li>
+                        <li
+                          className="pt-2 border-t cursor-pointer"
+                          onClick={() => setActiveForm("sejarah")}
+                        >
+                          Tambahkan sejarah perusahaan
+                        </li>
+                        <li
+                          className="pt-2 border-t cursor-pointer"
+                          onClick={() => setActiveForm("layanan")}
+                        >
+                          Tambahkan layanan atau produk
+                        </li>{" "}
+                        <li
+                          className="pt-2 border-t cursor-pointer"
+                          onClick={() => setActiveForm("keunggulan")}
+                        >
+                          Tambahkan keunggulan perusahaan
+                        </li>{" "}
+                      </ul>
+                    </div>
+                  </div>
+
+                  {/* Direkomendasikan */}
+                  <div className="p-4 border-b">
+                    <button
+                      className="flex justify-between items-center w-full"
+                      onClick={() => setSorotanOpen(!isSorotanOpen)}
+                    >
+                      <span className="font-semibold">Sorotan Perusahaan</span>
+                      {isSorotanOpen ? <BsChevronUp /> : <BsChevronDown />}
+                    </button>
+                    <div
+                      className={`transition-all duration-500 ease-in-out overflow-hidden px-2 ${
+                        isSorotanOpen ? "max-h-[500px] py-4" : "max-h-0 py-0"
+                      }`}
+                    >
+                      <ul className="space-y-3 font-medium text-blue-700 text-sm">
+                        <li
+                          className="pt-2 border-t cursor-pointer"
+                          onClick={() => setActiveForm("penghargaan")}
+                        >
+                          Tambah Penghargaan
+                        </li>
+                        <li
+                          className="pt-2 border-t cursor-pointer"
+                          onClick={() => setActiveForm("sertifikasi")}
+                        >
+                          Tambah Sertifikasi
+                        </li>
+                        <li
+                          className="pt-2 border-t cursor-pointer"
+                          onClick={() => setActiveForm("partner")}
+                        >
+                          Tambah Partner/Client
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  {/* Informasi Lainnya */}
+                  <div className="p-4">
+                    <button
+                      className="flex justify-between items-center w-full"
+                      onClick={() => setInfoLainOpen(!isInfoLainOpen)}
+                    >
+                      <span className="font-semibold">Informasi Lainnya</span>
+                      {isInfoLainOpen ? <BsChevronUp /> : <BsChevronDown />}
+                    </button>
+                    <div
+                      className={`transition-all duration-500 ease-in-out overflow-hidden px-2 ${
+                        isInfoLainOpen ? "max-h-[500px] py-4" : "max-h-0 py-0"
+                      }`}
+                    >
+                      <ul className="space-y-3 font-medium text-blue-700 text-sm">
+                        <li
+                          className="pt-2 border-t cursor-pointer"
+                          onClick={() => setActiveForm("legalitas")}
+                        >
+                          Tambahkan Legalitas Perusahaan
+                        </li>
+                        <li
+                          className="pt-2 border-t cursor-pointer"
+                          onClick={() => setActiveForm("jumlahKaryawan")}
+                        >
+                          Tambah Jumlah Karyawan
+                        </li>
+                        <li
+                          className="pt-2 border-t cursor-pointer"
+                          onClick={() => setActiveForm("tahunBerdiri")}
+                        >
+                          Tambah Tahun Berdiri
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </>
               )}
-            </div>
+              {/* ACTIVE FORM BAGIAN INTI  */}
 
-            {/* Direkomendasikan */}
-            <div className="p-4 border-b">
-              <button
-                className="flex justify-between items-center w-full"
-                onClick={() => setRekomOpen(!isRekomOpen)}
-              >
-                <span className="font-semibold">Direkomendasikan</span>
-                {isRekomOpen ? <BsChevronUp /> : <BsChevronDown />}
-              </button>
-            </div>
+              {/* Form  Tentang */}
+              {activeForm === "tentang" && (
+                <FormTentang onCancel={() => setActiveForm(null)} />
+              )}
 
-            {/* Tambahan */}
-            <div className="p-4">
-              <button
-                className="flex justify-between items-center w-full"
-                onClick={() => setTambahanOpen(!isTambahanOpen)}
-              >
-                <span className="font-semibold">Tambahan</span>
-                {isTambahanOpen ? <BsChevronUp /> : <BsChevronDown />}
-              </button>
+              {/* Form  FormPendidikan */}
+              {activeForm === "sejarah" && (
+                <FormPendidikan onCancel={() => setActiveForm(null)} />
+              )}
+              {/* Form  Form Layanan */}
+              {activeForm === "layanan" && (
+                <FormLayanan onCancel={() => setActiveForm(null)} />
+              )}
+              {/* Form  Form Keunggulan perusahaan  */}
+              {activeForm === "keunggulan" && (
+                <FormKeunggulan onCancel={() => setActiveForm(null)} />
+              )}
+              {/*  =================================================== */}
+
+              {/* ACTIVE FORM BAGIAN SOROTAN PERUSAHAAN  */}
+              {/* Form  penghargaan */}
+              {activeForm === "penghargaan" && (
+                <FormPenghargaan onCancel={() => setActiveForm(null)} />
+              )}
+
+              {/* Form  sertifikat  */}
+              {activeForm === "sertifikasi" && (
+                <FormSertifikasi onCancel={() => setActiveForm(null)} />
+              )}
+              {/* Form  patner client */}
+              {activeForm === "partner" && (
+                <FormPatnerClient onCancel={() => setActiveForm(null)} />
+              )}
+
+              {/*  =================================================== */}
             </div>
           </div>
         </Modal>

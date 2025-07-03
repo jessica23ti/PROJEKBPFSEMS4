@@ -1,7 +1,7 @@
 import React, { useContext } from 'react';
 import { AppContext } from '../../context/AppContext';
 import cross_icon from '../../assets/cross_icon.svg';
-import { JobCategories, JobLocations } from '../../assets/assets';
+import { JobCategories, JobLocations, jobsData } from '../../assets/assets';
 import JobCard from './JobCard';
 import { useNavigate } from 'react-router-dom';
 
@@ -9,81 +9,24 @@ export default function JobListing() {
   const { isSearched, searchFilter, setSearchFilter } = useContext(AppContext);
   const navigate = useNavigate();
 
-  // Dummy data pekerjaan
-  const jobs = [
-    {
-      id: 1,
-      title: 'Cloud Engineer',
-      company: 'Samsung',
-      location: 'Mumbai',
-      level: 'Intermediate Level',
-      description: 'Membangun dan mengelola solusi cloud.'
-    },
-    {
-      id: 2,
-      title: 'Frontend Developer',
-      company: 'Shopee',
-      location: 'Jakarta',
-      level: 'Entry Level',
-      description: 'Membangun antarmuka pengguna menggunakan React.'
-    },
-    {
-      id: 3,
-      title: 'Data Analyst',
-      company: 'Wardah',
-      location: 'Bandung',
-      level: 'Intermediate Level',
-      description: 'Menganalisis data penjualan untuk wawasan bisnis.'
-    },
-    {
-      id: 4,
-      title: 'Backend Developer',
-      company: 'Tokopedia',
-      location: 'Surabaya',
-      level: 'Senior Level',
-      description: 'Mengembangkan API dan layanan backend.'
-    },
-    {
-      id: 5,
-      title: 'UI/UX Designer',
-      company: 'Gojek',
-      location: 'Yogyakarta',
-      level: 'Entry Level',
-      description: 'Mendesain antarmuka aplikasi mobile yang menarik.'
-    },
-    {
-      id: 6,
-      title: 'Mobile Developer',
-      company: 'Traveloka',
-      location: 'Bali',
-      level: 'Intermediate Level',
-      description: 'Mengembangkan aplikasi mobile Android/iOS.'
-    },
-    {
-      id: 7,
-      title: 'DevOps Engineer',
-      company: 'Bukalapak',
-      location: 'Bekasi',
-      level: 'Intermediate Level',
-      description: 'Menangani deployment dan CI/CD pipeline.'
-    },
-    {
-      id: 8,
-      title: 'Full Stack Developer',
-      company: 'Blibli',
-      location: 'Jakarta',
-      level: 'Senior Level',
-      description: 'Menangani frontend dan backend aplikasi.'
-    },
-    {
-      id: 9,
-      title: 'Data Scientist',
-      company: 'Ruangguru',
-      location: 'Depok',
-      level: 'Intermediate Level',
-      description: 'Menganalisis data besar untuk insight bisnis.'
-    },
-  ];
+  // Gunakan data dari assets.js dan filter sesuai pencarian
+  const jobs = jobsData
+    .filter((job) => {
+      const titleMatch = job.title.toLowerCase().includes(searchFilter.title.toLowerCase());
+      const locationMatch = job.location.toLowerCase().includes(searchFilter.location.toLowerCase());
+      return (
+        (!searchFilter.title || titleMatch) &&
+        (!searchFilter.location || locationMatch)
+      );
+    })
+    .map((job) => ({
+      id: job._id,
+      title: job.title,
+      company: job.companyId.name,
+      location: job.location,
+      level: job.level,
+      description: job.description.replace(/<[^>]+>/g, '').slice(0, 100) + '...',
+    }));
 
   const handleCardClick = (id) => {
     navigate(`/job/${id}`);

@@ -33,7 +33,15 @@ export default function JobListing() {
   };
 
   return (
-    <div className='container 2xl:px-20 px-4 mx-auto py-8'>
+    <div className='w-full px-18 2xl:px-20 py-10 mx-auto' style={{
+          background: `linear-gradient(to top,
+        rgba(190, 172, 249, 0.5) 25%,
+        rgba(158, 141, 252, 0.63) 37%,
+        rgba(126, 111, 255, 0.75) 49%,
+        rgba(110, 119, 243, 0.88) 63%,
+        rgba(94, 114, 245, 0.94) 75%,
+        rgba(41, 84, 231, 1) 100%)`,
+        }}>
       <div className='flex flex-col lg:flex-row gap-8'>
         {/* Sidebar kiri */}
         <aside className='w-full lg:w-1/4 bg-white p-6 rounded-lg shadow-md h-fit'>
@@ -96,8 +104,8 @@ export default function JobListing() {
 
           {/* Latest Jobs */}
           <section>
-            <h2 className='text-2xl font-semibold mb-2'>Latest jobs</h2>
-            <p className='text-gray-500 mb-6'>Get your desired job from top companies</p>
+            <h2 className='text-white text-2xl font-semibold mb-2'>Latest jobs</h2>
+            <p className='text-white mb-6'>Get your desired job from top companies</p>
 
             <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'>
               {jobs.map((job) => (

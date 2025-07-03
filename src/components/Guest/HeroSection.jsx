@@ -31,57 +31,81 @@ export default function HeroSection() {
       location: locationRef.current.value,
     });
     setIsSearched(true);
-    
   };
 
   return (
-    <div>
-      <section className="hero-section">
-        <div className="hero-content">
-          <h1>Over 10,000+ jobs to apply</h1>
-          <p>
-            Your Next Big Career Move Starts Right Here – Eksplore the Best Job
-            Opportunities and Take the First Step Toward Your Future!
-          </p>
-          <form className="search-form" onSubmit={onSearch}>
-            <input
-              type="search"
-              placeholder="Search by Job Title, Skill, or Company"
-              className="search-input"
-              ref={titleRef}
-            />
-            <input
-              type="search"
-              placeholder="Location"
-              className="search-input location-input"
-              ref={locationRef}
-            />
-            <button type="submit" className="btn-search">
-              Search
-            </button>
-          </form>
-        </div>
-
-        <div className="trusted-by">
-          <p>Trusted By</p>
-          <div className="trusted-logos-container">
-            <div className="trusted-logos">
-              {recruiters.map(({ name, logo }) => (
-                <img
-                  key={name}
-                  src={logo}
-                  alt={`${name} logo`}
-                  className="trusted-logo"
-                  loading="lazy"
-                />
-              ))}
-            </div>
+    <div className="py-9 px-20 bg-transparent">
+      <section
+        className="w-full rounded-lg shadow-lg overflow-hidden backdrop-blur-3xl border border-gray-100 bg-white/10"
+        style={{
+          background: `linear-gradient(to top,
+        rgba(190, 172, 249, 0.5) 25%,
+        rgba(158, 141, 252, 0.63) 37%,
+        rgba(126, 111, 255, 0.75) 49%,
+        rgba(110, 119, 243, 0.88) 63%,
+        rgba(94, 114, 245, 0.94) 75%,
+        rgba(41, 84, 231, 1) 100%)`,
+        }}
+      >
+        <div className="px-6 py-10 bg-gradient-to-r from-white/30 to-gray-300/20 backdrop-blur-lg rounded-lg border border-white/20 shadow-lg">
+          <div className="hero-content text-center max-w-4xl mx-auto">
+            <h1 className="text-3xl font-bold text-white mb-2">
+              Over 10,000+ jobs to apply
+            </h1>
+            <p className="text-white">
+              Your Next Big Career Move Starts Right Here – Eksplore the Best
+              Job Opportunities and Take the First Step Toward Your Future!
+            </p>
+            <form className="search-form" onSubmit={onSearch}>
+              <input
+                type="search"
+                placeholder="Search by Job Title, Skill, or Company"
+                className="search-input"
+                ref={titleRef}
+              />
+              <input
+                type="search"
+                placeholder="Location"
+                className="search-input location-input"
+                ref={locationRef}
+              />
+              <button
+                type="submit"
+                className="bg-blue-600 text-white border border-blue-600 px-4 py-2 rounded-md hover:bg-white hover:text-blue-600 transition"
+              >
+                Search
+              </button>
+            </form>
           </div>
         </div>
       </section>
+      <div className="bg-white/20 backdrop-blur-lg rounded-lg border border-white/20 shadow-lg px-5 py-6 mt-5">
+        <div className="flex flex-wrap items-center justify-center gap-6">
+          {/* Tulisan Trusted By */}
+          <span className="text-gray-600 font-semibold text-lg whitespace-nowrap">
+            Trusted By
+          </span>
+
+          {/* Logo-logo perusahaan */}
+          {recruiters.map(({ name, logo }) => (
+            <img
+              key={name}
+              src={logo}
+              alt={`${name} logo`}
+              style={{
+                maxHeight: "25px",
+                maxWidth: "100px",
+                width: "auto",
+                height: "auto",
+              }}
+              loading="lazy"
+            />
+          ))}
+        </div>
+      </div>
 
       {/* style jsx (atau kamu bisa pindahkan ke CSS module / file CSS terpisah) */}
-      <style jsx>{`
+      {/* <style jsx>{`
         .hero-section {
           padding: 60px 20px;
           background: linear-gradient(to bottom, #6e7df3, #d1c4fd);
@@ -198,7 +222,7 @@ export default function HeroSection() {
         .trusted-logo:hover {
           transform: scale(1.1);
         }
-      `}</style>
+      `}</style> */}
     </div>
   );
 }

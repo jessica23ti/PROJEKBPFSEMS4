@@ -1,5 +1,6 @@
 import React from "react";
-import JobCard from "../../components/Guest/JobCard";
+import JobCard from "./JobCard";
+
 export default function LatestJobsSection() {
   const jobDataSample = {
     company: "Samsung",

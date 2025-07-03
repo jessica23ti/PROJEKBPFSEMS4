@@ -9,7 +9,7 @@ export default function JobListing() {
   const { isSearched, searchFilter, setSearchFilter } = useContext(AppContext);
   const navigate = useNavigate();
 
-  // Data pekerjaan dummy
+  // Dummy data pekerjaan
   const jobs = [
     {
       id: 1,
@@ -37,27 +37,51 @@ export default function JobListing() {
     },
     {
       id: 4,
-      title: 'Data Analyst',
-      company: 'Wardah',
-      location: 'Bandung',
-      level: 'Intermediate Level',
-      description: 'Menganalisis data penjualan untuk wawasan bisnis.'
+      title: 'Backend Developer',
+      company: 'Tokopedia',
+      location: 'Surabaya',
+      level: 'Senior Level',
+      description: 'Mengembangkan API dan layanan backend.'
     },
     {
       id: 5,
-      title: 'Data Analyst',
-      company: 'Wardah',
-      location: 'Bandung',
-      level: 'Intermediate Level',
-      description: 'Menganalisis data penjualan untuk wawasan bisnis.'
+      title: 'UI/UX Designer',
+      company: 'Gojek',
+      location: 'Yogyakarta',
+      level: 'Entry Level',
+      description: 'Mendesain antarmuka aplikasi mobile yang menarik.'
     },
     {
       id: 6,
-      title: 'Data Analyst',
-      company: 'Wardah',
-      location: 'Bandung',
+      title: 'Mobile Developer',
+      company: 'Traveloka',
+      location: 'Bali',
       level: 'Intermediate Level',
-      description: 'Menganalisis data penjualan untuk wawasan bisnis.'
+      description: 'Mengembangkan aplikasi mobile Android/iOS.'
+    },
+    {
+      id: 7,
+      title: 'DevOps Engineer',
+      company: 'Bukalapak',
+      location: 'Bekasi',
+      level: 'Intermediate Level',
+      description: 'Menangani deployment dan CI/CD pipeline.'
+    },
+    {
+      id: 8,
+      title: 'Full Stack Developer',
+      company: 'Blibli',
+      location: 'Jakarta',
+      level: 'Senior Level',
+      description: 'Menangani frontend dan backend aplikasi.'
+    },
+    {
+      id: 9,
+      title: 'Data Scientist',
+      company: 'Ruangguru',
+      location: 'Depok',
+      level: 'Intermediate Level',
+      description: 'Menganalisis data besar untuk insight bisnis.'
     },
   ];
 
@@ -132,9 +156,9 @@ export default function JobListing() {
             <h2 className='text-2xl font-semibold mb-2'>Latest jobs</h2>
             <p className='text-gray-500 mb-6'>Get your desired job from top companies</p>
 
-            <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6'>
-              {jobs.map((job, index) => (
-                <JobCard key={index} {...job} onClick={() => handleCardClick(job.id)} />
+            <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'>
+              {jobs.map((job) => (
+                <JobCard key={job.id} {...job} onClick={() => handleCardClick(job.id)} />
               ))}
             </div>
           </section>

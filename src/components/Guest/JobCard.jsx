@@ -1,11 +1,13 @@
 import React from "react";
 
 export default function JobCard({
+  id,
   company,
   title,
   location,
   level,
   description,
+  onClick, // Terima fungsi onClick dari parent
 }) {
   return (
     <div>
@@ -27,9 +29,14 @@ export default function JobCard({
           {level}
         </div>
         <p className="job-description">{description}</p>
+
         <div className="job-card__actions">
-          <button className="btn-apply">Apply Now</button>
-          <button className="btn-learn-more">Learn More</button>
+          <button onClick={onClick} className="btn-apply">
+            Apply Now
+          </button>
+          <button onClick={onClick} className="btn-learn-more">
+            Learn More
+          </button>
         </div>
       </article>
     </div>

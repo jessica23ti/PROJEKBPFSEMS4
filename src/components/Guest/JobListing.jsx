@@ -3,13 +3,16 @@ import { AppContext } from '../../context/AppContext';
 import cross_icon from '../../assets/cross_icon.svg';
 import { JobCategories, JobLocations } from '../../assets/assets';
 import JobCard from './JobCard';
+import { useNavigate } from 'react-router-dom';
 
 export default function JobListing() {
   const { isSearched, searchFilter, setSearchFilter } = useContext(AppContext);
+  const navigate = useNavigate();
 
-  // Data pekerjaan dummy
+  // Dummy data pekerjaan
   const jobs = [
     {
+      id: 1,
       title: 'Cloud Engineer',
       company: 'Samsung',
       location: 'Mumbai',
@@ -17,6 +20,7 @@ export default function JobListing() {
       description: 'Membangun dan mengelola solusi cloud.'
     },
     {
+      id: 2,
       title: 'Frontend Developer',
       company: 'Shopee',
       location: 'Jakarta',
@@ -24,14 +28,7 @@ export default function JobListing() {
       description: 'Membangun antarmuka pengguna menggunakan React.'
     },
     {
-      title: 'Data Analyst',
-      company: 'Wardah',
-      location: 'Bandung',
-      level: 'Intermediate Level',
-      description: 'Menganalisis data penjualan untuk wawasan bisnis.'
-    },
-    // Tambahkan job lain sesuai kebutuhan
-    {
+      id: 3,
       title: 'Data Analyst',
       company: 'Wardah',
       location: 'Bandung',
@@ -39,26 +36,62 @@ export default function JobListing() {
       description: 'Menganalisis data penjualan untuk wawasan bisnis.'
     },
     {
-      title: 'Data Analyst',
-      company: 'Wardah',
-      location: 'Bandung',
-      level: 'Intermediate Level',
-      description: 'Menganalisis data penjualan untuk wawasan bisnis.'
+      id: 4,
+      title: 'Backend Developer',
+      company: 'Tokopedia',
+      location: 'Surabaya',
+      level: 'Senior Level',
+      description: 'Mengembangkan API dan layanan backend.'
     },
     {
-      title: 'Data Analyst',
-      company: 'Wardah',
-      location: 'Bandung',
+      id: 5,
+      title: 'UI/UX Designer',
+      company: 'Gojek',
+      location: 'Yogyakarta',
+      level: 'Entry Level',
+      description: 'Mendesain antarmuka aplikasi mobile yang menarik.'
+    },
+    {
+      id: 6,
+      title: 'Mobile Developer',
+      company: 'Traveloka',
+      location: 'Bali',
       level: 'Intermediate Level',
-      description: 'Menganalisis data penjualan untuk wawasan bisnis.'
+      description: 'Mengembangkan aplikasi mobile Android/iOS.'
+    },
+    {
+      id: 7,
+      title: 'DevOps Engineer',
+      company: 'Bukalapak',
+      location: 'Bekasi',
+      level: 'Intermediate Level',
+      description: 'Menangani deployment dan CI/CD pipeline.'
+    },
+    {
+      id: 8,
+      title: 'Full Stack Developer',
+      company: 'Blibli',
+      location: 'Jakarta',
+      level: 'Senior Level',
+      description: 'Menangani frontend dan backend aplikasi.'
+    },
+    {
+      id: 9,
+      title: 'Data Scientist',
+      company: 'Ruangguru',
+      location: 'Depok',
+      level: 'Intermediate Level',
+      description: 'Menganalisis data besar untuk insight bisnis.'
     },
   ];
 
+  const handleCardClick = (id) => {
+    navigate(`/job/${id}`);
+  };
+
   return (
     <div className='container 2xl:px-20 px-4 mx-auto py-8'>
-      {/* Flex kiri-kanan */}
       <div className='flex flex-col lg:flex-row gap-8'>
-
         {/* Sidebar kiri */}
         <aside className='w-full lg:w-1/4 bg-white p-6 rounded-lg shadow-md h-fit'>
           <h4 className='font-medium text-lg pb-4'>Search by Categories</h4>
@@ -84,7 +117,6 @@ export default function JobListing() {
 
         {/* Konten kanan */}
         <main className='w-full lg:w-3/4'>
-          {/* Filter aktif */}
           {isSearched && (searchFilter.title || searchFilter.location) && (
             <>
               <h3 className='font-medium text-lg mb-4'>Current Search</h3>
@@ -124,9 +156,9 @@ export default function JobListing() {
             <h2 className='text-2xl font-semibold mb-2'>Latest jobs</h2>
             <p className='text-gray-500 mb-6'>Get your desired job from top companies</p>
 
-            <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6'>
-              {jobs.map((job, index) => (
-                <JobCard key={index} {...job} />
+            <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'>
+              {jobs.map((job) => (
+                <JobCard key={job.id} {...job} onClick={() => handleCardClick(job.id)} />
               ))}
             </div>
           </section>

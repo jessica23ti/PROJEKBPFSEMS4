@@ -80,6 +80,7 @@ export const JobCategories = [
     "Management",
     "Marketing",
     "Cybersecurity",
+    "Cloud Computing"
 ]
 
 export const JobLocations = [

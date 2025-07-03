@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useContext, useRef } from "react";
+import { AppContext } from "../../context/AppContext";
 
 // Import logo dari folder assets
 import microsoftLogo from "../../assets/microsoft.png";
@@ -20,6 +21,19 @@ export default function HeroSection() {
     { name: "MNC Group", logo: mncLogo },
   ];
 
+  const { setSearchFilter, setIsSearched } = useContext(AppContext);
+  const titleRef = useRef(null);
+  const locationRef = useRef(null);
+
+  const onSearch = () => {
+    setSearchFilter({
+      title: titleRef.current.value,
+      location: locationRef.current.value,
+    });
+    setIsSearched(true);
+    
+  };
+
   return (
     <div>
       <section className="hero-section">
@@ -29,18 +43,18 @@ export default function HeroSection() {
             Your Next Big Career Move Starts Right Here – Eksplore the Best Job
             Opportunities and Take the First Step Toward Your Future!
           </p>
-          <form className="search-form" role="search" aria-label="Job Search Form">
+          <form className="search-form" onSubmit={onSearch}>
             <input
               type="search"
               placeholder="Search by Job Title, Skill, or Company"
-              aria-label="Search job title, skill, or company"
               className="search-input"
+              ref={titleRef}
             />
             <input
               type="search"
-              placeholder=" Location"
-              aria-label="Search location"
+              placeholder="Location"
               className="search-input location-input"
+              ref={locationRef}
             />
             <button type="submit" className="btn-search">
               Search
@@ -51,7 +65,7 @@ export default function HeroSection() {
         <div className="trusted-by">
           <p>Trusted By</p>
           <div className="trusted-logos-container">
-            <div className="trusted-logos" aria-label="Trusted companies logos">
+            <div className="trusted-logos">
               {recruiters.map(({ name, logo }) => (
                 <img
                   key={name}
@@ -66,17 +80,12 @@ export default function HeroSection() {
         </div>
       </section>
 
+      {/* style jsx (atau kamu bisa pindahkan ke CSS module / file CSS terpisah) */}
       <style jsx>{`
         .hero-section {
           padding: 60px 20px;
-          background: linear-gradient(
-            to bottom,
-            #6e7df3 0%,
-            #7e6fff 25%,
-            #9e8dfc 50%,
-            #d1c4fd 100%
-          );
-          color: white;
+          background: linear-gradient(to bottom, #6e7df3, #d1c4fd);
+          color: black;
           text-align: center;
         }
 
@@ -119,7 +128,7 @@ export default function HeroSection() {
 
         .btn-search {
           background-color: #007bff;
-          color: white;
+          color: black;
           border: none;
           padding: 10px 20px;
           font-size: 14px;
@@ -168,7 +177,6 @@ export default function HeroSection() {
 
         .trusted-logos-container {
           overflow: hidden;
-          position: relative;
           width: 100%;
         }
 
@@ -178,7 +186,6 @@ export default function HeroSection() {
           justify-content: center;
           gap: 30px;
           padding: 10px 0;
-          animation: scroll 20s linear infinite;
         }
 
         .trusted-logo {
@@ -190,15 +197,6 @@ export default function HeroSection() {
 
         .trusted-logo:hover {
           transform: scale(1.1);
-        }
-
-        @keyframes scroll {
-          0% {
-            transform: translateX(0);
-          }
-          100% {
-            transform: translateX(-50%);
-          }
         }
       `}</style>
     </div>

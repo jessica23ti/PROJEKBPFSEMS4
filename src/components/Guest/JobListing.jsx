@@ -1,0 +1,137 @@
+import React, { useContext } from 'react';
+import { AppContext } from '../../context/AppContext';
+import cross_icon from '../../assets/cross_icon.svg';
+import { JobCategories, JobLocations } from '../../assets/assets';
+import JobCard from './JobCard';
+
+export default function JobListing() {
+  const { isSearched, searchFilter, setSearchFilter } = useContext(AppContext);
+
+  // Data pekerjaan dummy
+  const jobs = [
+    {
+      title: 'Cloud Engineer',
+      company: 'Samsung',
+      location: 'Mumbai',
+      level: 'Intermediate Level',
+      description: 'Membangun dan mengelola solusi cloud.'
+    },
+    {
+      title: 'Frontend Developer',
+      company: 'Shopee',
+      location: 'Jakarta',
+      level: 'Entry Level',
+      description: 'Membangun antarmuka pengguna menggunakan React.'
+    },
+    {
+      title: 'Data Analyst',
+      company: 'Wardah',
+      location: 'Bandung',
+      level: 'Intermediate Level',
+      description: 'Menganalisis data penjualan untuk wawasan bisnis.'
+    },
+    // Tambahkan job lain sesuai kebutuhan
+    {
+      title: 'Data Analyst',
+      company: 'Wardah',
+      location: 'Bandung',
+      level: 'Intermediate Level',
+      description: 'Menganalisis data penjualan untuk wawasan bisnis.'
+    },
+    {
+      title: 'Data Analyst',
+      company: 'Wardah',
+      location: 'Bandung',
+      level: 'Intermediate Level',
+      description: 'Menganalisis data penjualan untuk wawasan bisnis.'
+    },
+    {
+      title: 'Data Analyst',
+      company: 'Wardah',
+      location: 'Bandung',
+      level: 'Intermediate Level',
+      description: 'Menganalisis data penjualan untuk wawasan bisnis.'
+    },
+  ];
+
+  return (
+    <div className='container 2xl:px-20 px-4 mx-auto py-8'>
+      {/* Flex kiri-kanan */}
+      <div className='flex flex-col lg:flex-row gap-8'>
+
+        {/* Sidebar kiri */}
+        <aside className='w-full lg:w-1/4 bg-white p-6 rounded-lg shadow-md h-fit'>
+          <h4 className='font-medium text-lg pb-4'>Search by Categories</h4>
+          <ul className='space-y-4 text-gray-600'>
+            {JobCategories.map((category, index) => (
+              <li key={index} className='flex gap-3 items-center'>
+                <input className='scale-125' type='checkbox' />
+                {category}
+              </li>
+            ))}
+          </ul>
+
+          <h4 className='font-medium text-lg py-4 mt-6'>Search by Location</h4>
+          <ul className='space-y-4 text-gray-600'>
+            {JobLocations.map((location, index) => (
+              <li key={index} className='flex gap-3 items-center'>
+                <input className='scale-125' type='checkbox' />
+                {location}
+              </li>
+            ))}
+          </ul>
+        </aside>
+
+        {/* Konten kanan */}
+        <main className='w-full lg:w-3/4'>
+          {/* Filter aktif */}
+          {isSearched && (searchFilter.title || searchFilter.location) && (
+            <>
+              <h3 className='font-medium text-lg mb-4'>Current Search</h3>
+              <div className='mb-6 text-gray-600 flex gap-3 flex-wrap'>
+                {searchFilter.title && (
+                  <span className='inline-flex items-center gap-2.5 bg-blue-50 border border-blue-200 px-4 py-1.5 rounded'>
+                    {searchFilter.title}
+                    <img
+                      onClick={() =>
+                        setSearchFilter((prev) => ({ ...prev, title: '' }))
+                      }
+                      className='cursor-pointer w-4 h-4'
+                      src={cross_icon}
+                      alt='Remove title filter'
+                    />
+                  </span>
+                )}
+                {searchFilter.location && (
+                  <span className='inline-flex items-center gap-2.5 bg-red-50 border border-red-200 px-4 py-1.5 rounded'>
+                    {searchFilter.location}
+                    <img
+                      onClick={() =>
+                        setSearchFilter((prev) => ({ ...prev, location: '' }))
+                      }
+                      className='cursor-pointer w-4 h-4'
+                      src={cross_icon}
+                      alt='Remove location filter'
+                    />
+                  </span>
+                )}
+              </div>
+            </>
+          )}
+
+          {/* Latest Jobs */}
+          <section>
+            <h2 className='text-2xl font-semibold mb-2'>Latest jobs</h2>
+            <p className='text-gray-500 mb-6'>Get your desired job from top companies</p>
+
+            <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6'>
+              {jobs.map((job, index) => (
+                <JobCard key={index} {...job} />
+              ))}
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+  );
+}

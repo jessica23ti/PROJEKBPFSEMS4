@@ -10,7 +10,6 @@ export default function GuestHome() {
         <main>
           <HeroSection />
           <JobListing />
-          <LatestJobsSection />
           <TestimonialsSection />
         </main>
       </div>

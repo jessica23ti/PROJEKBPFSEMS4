@@ -1,7 +1,7 @@
 import React from "react";
 import facebookIcon from "../../assets/facebook_icon.svg";
 import instagramIcon from "../../assets/instagram_icon.svg";
-import twitterIcon from "../../assets/twitter_icon.svg"; // atau ganti dengan `x_icon.svg` jika kamu punya
+import twitterIcon from "../../assets/twitter_icon.svg";
 
 export default function Footer() {
   return (

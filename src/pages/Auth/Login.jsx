@@ -1,18 +1,21 @@
 import React from "react";
 import { BsFillExclamationDiamondFill } from "react-icons/bs";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import axios from "axios";
-import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
-
+import { Auth } from "@supabase/auth-ui-react";
+import { useNavigate } from "react-router-dom";
+import { supabase } from "../../../supabaseClient";
 export default function Login() {
   const navigate = useNavigate();
+  const [session, setSession] = useState(null);
 
   const [error, setError] = useState("");
   const [dataForm, setDataForm] = useState({
     email: "",
     password: "",
   });
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError(false);
@@ -46,11 +49,41 @@ export default function Login() {
       {error}
     </div>
   ) : null;
+  // logika login google
 
   const handleChange = (evt) => {
     const { name, value } = evt.target;
     setDataForm({ ...dataForm, [name]: value });
   };
+
+  const handleLoginGoogle = async () => {
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+    });
+
+    if (error) {
+      setError(error.message);
+    }
+  };
+
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      setSession(session);
+    });
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      setSession(session);
+    });
+    return () => subscription.unsubscribe();
+  }, []);
+
+  useEffect(() => {
+    if (session) {
+      return navigate("/");
+    }
+  }, [session]);
+
   return (
     <>
       <div>
@@ -67,6 +100,7 @@ export default function Login() {
               <button
                 type="button"
                 className="flex justify-center items-center bg-gray-200 hover:bg-gray-300 px-4 py-3 rounded-2xl w-full font-medium text-gray-800 text-sm"
+                onClick={handleLoginGoogle}
               >
                 <img
                   className="mr-2 h-5"
@@ -130,9 +164,9 @@ export default function Login() {
                   <span className="ml-2 text-gray-700">Keep me logged in</span>
                 </label>
                 <Link to="/ResetPass">
-                  <a href="#" className="text-blue-600 hover:underline">
+                  <p className="text-blue-600 hover:underline">
                     Lupa Password?
-                  </a>
+                  </p>
                 </Link>
               </div>
 
@@ -146,12 +180,9 @@ export default function Login() {
               <p className="text-gray-600 text-sm text-center">
                 Belum Punya Akun ?{" "}
                 <Link to="/SignUp">
-                  <a
-                    href="#"
-                    className="font-semibold text-blue-600 hover:underline"
-                  >
+                  <p className="font-semibold text-blue-600 hover:underline">
                     Buat Account{" "}
-                  </a>
+                  </p>
                 </Link>
               </p>
             </form>

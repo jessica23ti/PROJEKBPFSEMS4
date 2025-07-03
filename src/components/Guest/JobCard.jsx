@@ -12,7 +12,7 @@ export default function JobCard({
   return (
     <div>
       <article
-        className="job-card"
+        className="py-5 px-5 bg-gradient-to-r from-white/30 to-gray-300/20 backdrop-blur-lg rounded-lg border border-white/20 shadow-lg"
         role="article"
         tabIndex="0"
         aria-label={`Job opening: ${title} at ${company}`}
@@ -21,13 +21,18 @@ export default function JobCard({
           <span className="material-icons company-icon" aria-hidden="true">
             business
           </span>
-          <h3 className="job-title">{title}</h3>
         </div>
-        <div className="job-company">{company}</div>
-        <div className="job-location">{location}</div>
-        <div className="job-level" aria-label="Experience level">
-          {level}
+        <h3 className="job-title">{title}</h3>
+        {/* <div className="job-company">{company}</div> */}
+        <div className="flex items-center gap-3">
+          <div className="bg-blue-600/50 text-xl text-white px-3 py-0.5 rounded-md text-sm">
+            {location}
+          </div>
+          <div className="job-level" aria-label="Experience level">
+            {level}
+          </div>
         </div>
+
         <p className="job-description">{description}</p>
 
         <div className="job-card__actions">

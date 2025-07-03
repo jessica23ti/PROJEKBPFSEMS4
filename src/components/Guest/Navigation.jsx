@@ -8,17 +8,17 @@ export default function Navigation({ isMobile, onToggleMenu, menuOpen }) {
           <div className="logo">Joblinker</div>
           {!isMobile && (
             <nav aria-label="Primary Navigation" className="nav-desktop">
-              <a href="#signup" className="nav-link">
+              <NavLink to="/SignUp" className="nav-link">
                 Sign up
-              </a>
-              <NavLink to="/Login">
-                <a href="#signin" className="nav-link">
-                  Sign in
-                </a>
               </NavLink>
-              <button className="btn-recruiter" aria-label="For Recruiter">
-                For Recruiter
-              </button>
+              <NavLink to="/Login">
+                <p>Sign in</p>
+              </NavLink>
+              <NavLink to="/SignUp">
+                <button className="btn-recruiter" aria-label="For Recruiter">
+                  For Recruiter
+                </button>
+              </NavLink>
             </nav>
           )}
           {isMobile && (

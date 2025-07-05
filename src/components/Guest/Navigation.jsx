@@ -3,7 +3,7 @@ import { NavLink } from "react-router-dom";
 export default function Navigation({ isMobile, onToggleMenu, menuOpen }) {
   return (
     <div>
-      <header className="h-15 px-8 bg-white shadow-xl shadow-purple-400/25 z-20 mt-4">
+      <header className="px-6 py-3 bg-white shadow-xl shadow-purple-400/40 z-20">
         <div className="header__container">
           <div className="text-3xl font-bold text-purple-700">
             Job<span className="font-light text-purple-700">linker</span>

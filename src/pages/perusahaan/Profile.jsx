@@ -1,75 +1,37 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState } from "react";
 import Modal from "react-modal";
 
 // Icons (gabung berdasarkan library)
-import {
-  BsArrowDown,
-  BsArrowDownShort,
-  BsFillBarChartFill,
-  BsChevronUp,
-  BsChevronDown,
-} from "react-icons/bs";
+import { BsFillBarChartFill, BsChevronUp, BsChevronDown } from "react-icons/bs";
 import { BiSearchAlt } from "react-icons/bi";
 import { AiOutlineUsergroupAdd, AiFillEye } from "react-icons/ai";
+import {
+  FormStrukturOrganisasi,
+  FormLegalitas,
+} from "../../components/Perusahaan/FormInti/FormLegalitas";
+import {
+  FormPendidikan,
+  FormTentang,
+  FormLayanan,
+  FormKeunggulan,
+} from "../../components/Perusahaan/FormInti/FormTentang";
+import {
+  FormPatnerClient,
+  FormPenghargaan,
+  FormSertifikasi,
+} from "../../components/Perusahaan/FormInti/FormSorotanPerusahaan";
+import PerusahaanSejenis from "../../components/Perusahaan/PerusahaanSejenis";
+import FollowersPerusahaan from "../../components/Perusahaan/FollowersPerusahaan";
+import Karyawan from "../../components/Perusahaan/Karyawan";
+import SumberInformasiDropdown from "../../components/Perusahaan/SumberInformasiDropdown";
 export default function Profile() {
   const [isIntiOpen, setIntiOpen] = useState(true);
-  const [isRekomOpen, setRekomOpen] = useState(false);
-  const [isTambahanOpen, setTambahanOpen] = useState(false);
-
+  const [isInfoLainOpen, setInfoLainOpen] = useState(false);
+  const [isSorotanOpen, setSorotanOpen] = useState(false);
+  const [activeForm, setActiveForm] = useState(null); // null, 'tentang', 'pendidikan', dll
   const [showMoreActivities, setShowMoreActivities] = useState(false);
   const [showMoreSkills, setShowMoreSkills] = useState(false);
-  const [showMorePeople, setShowMorePeople] = useState(false);
   const [modalIsOpen, setIsOpen] = useState(false);
-
-  // untuk data sample ini nanti akan jes ganti dengan data dari table
-  // Sample data for the right sidebar lists
-  const otherMembers = [
-    {
-      id: 1,
-      name: "Marie Clark",
-      info: "User Information",
-      img: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/4edf9cc2-c661-4984-9161-c10d6d4372f4.png",
-    },
-    {
-      id: 2,
-      name: "Tom Karen",
-      info: "User Information",
-      img: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/6b884b34-349f-46af-bcd3-e27bbefc049b.png",
-    },
-    {
-      id: 3,
-      name: "Marie Clark",
-      info: "User Information",
-      img: "https://placehold.co/40x40?text=MC&bg=bbb&fg=fff",
-    },
-    {
-      id: 4,
-      name: "Tom Karen",
-      info: "User Information",
-      img: "https://placehold.co/40x40?text=TK&bg=666&fg=fff",
-    },
-  ];
-
-  const peopleYouMayKnow = [
-    {
-      id: 1,
-      name: "Karl Mill",
-      info: "User Information",
-      img: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/6d7928c3-7031-4cc0-87e2-ec65eaad5efe.png",
-    },
-    {
-      id: 2,
-      name: "Tom Karen",
-      info: "User Information",
-      img: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2f0f7892-b590-417c-aafa-36d137338205.png",
-    },
-    {
-      id: 3,
-      name: "Mila Teren",
-      info: "User Information",
-      img: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/f884b2f5-5799-4f61-85a2-2a41fab7e0ce.png",
-    },
-  ];
 
   const courses = [
     {
@@ -141,10 +103,10 @@ export default function Profile() {
                 type="button"
                 className="flex items-center space-x-2 bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded-md font-semibold text-gray-700 text-sm transition"
                 aria-label="More actions"
+                onClick={() => setmodalInformasiKontakOpen(true)}
+                variant="gradient"
               >
-                <span className="text-base material-icons">
-                  Informasi Kontak{" "}
-                </span>
+                <SumberInformasiDropdown />
               </button>
             </div>
           </div>
@@ -224,7 +186,7 @@ export default function Profile() {
           {/* Experience 1 */}
           <div className="flex items-start space-x-4">
             <div className="flex flex-shrink-0 justify-center items-center bg-yellow-500 rounded-full w-10 h-10 font-bold text-white text-lg select-none">
-              {/* Could use an icon here */}F
+              {/* Could use an icon here */}
             </div>
             <div>
               <h3 className="font-semibold text-md">
@@ -302,14 +264,14 @@ export default function Profile() {
           </button>
         </section>
 
-        {/* Modal Overlay */}
+        {/* MODAL */}
         <Modal
           isOpen={modalIsOpen}
           onRequestClose={() => setIsOpen(false)}
           className="outline-none"
           overlayClassName="fixed inset-0 bg-black/50 flex items-center justify-center"
         >
-          <div className="bg-white shadow-lg rounded-lg w-full max-w-md">
+          <div className="bg-white shadow-lg rounded-lg w-full min-w-[400px] max-w-2xl">
             {/* Header */}
             <div className="flex justify-between items-center p-4 border-b">
               <h1 className="font-semibold text-lg">Tambahkan ke profil</h1>
@@ -320,121 +282,183 @@ export default function Profile() {
                 &times;
               </button>
             </div>
-            {/* Inti Section */}
-            <div className="p-4 border-b">
-              <button
-                className="flex justify-between items-center w-full"
-                onClick={() => setIntiOpen(!isIntiOpen)}
-              >
-                <span className="font-semibold">Inti</span>
-                {isIntiOpen ? <BsChevronUp /> : <BsChevronDown />}
-              </button>
 
-              {isIntiOpen && (
-                <div className="mt-2">
-                  <p className="mb-4 text-gray-600 text-sm">
-                    Mari mulai dari yang mendasar. Mengisi bagian ini akan
-                    membantu Anda ditemukan oleh perekrut dan orang yang mungkin
-                    Anda kenal
-                  </p>
-                  <ul className="space-y-3 font-medium text-blue-700 text-sm">
-                    <li className="pt-2 border-t">Tambahkan tentang</li>
-                    <li className="pt-2 border-t">Tambah pendidikan</li>
-                    <li className="pt-2 border-t">Tambah posisi</li>
-                    <li className="pt-2 border-t">Tambahkan layanan</li>
-                    <li className="pt-2 border-t">
-                      Tambahkan istirahat karier
-                    </li>
-                    <li className="pt-2 border-t">Tambah keahlian</li>
-                  </ul>
-                </div>
+            {/* Konten Modal */}
+            <div className="w-full">
+              {!activeForm && (
+                <>
+                  {/* Inti Section */}
+                  <div className="border-b">
+                    <button
+                      className="flex justify-between items-center p-4 w-full"
+                      onClick={() => setIntiOpen(!isIntiOpen)}
+                    >
+                      <span className="font-semibold">Inti</span>
+                      {isIntiOpen ? <BsChevronUp /> : <BsChevronDown />}
+                    </button>
+
+                    <div
+                      className={`transition-all duration-500 ease-in-out overflow-hidden px-4 ${
+                        isIntiOpen ? "py-4" : "h-0 py-0"
+                      }`}
+                    >
+                      <p className="mb-4 text-gray-600 text-sm">
+                        Mari mulai dari yang mendasar. Mengisi bagian ini akan
+                        membantu Anda ditemukan oleh perekrut dan orang yang
+                        mungkin Anda kenal
+                      </p>
+                      <ul className="space-y-3 font-medium text-blue-700 text-sm">
+                        <li
+                          className="pt-2 border-t cursor-pointer"
+                          onClick={() => setActiveForm("tentang")}
+                        >
+                          Tambahkan tentang
+                        </li>
+                        <li
+                          className="pt-2 border-t cursor-pointer"
+                          onClick={() => setActiveForm("sejarah")}
+                        >
+                          Tambahkan sejarah perusahaan
+                        </li>
+                        <li
+                          className="pt-2 border-t cursor-pointer"
+                          onClick={() => setActiveForm("layanan")}
+                        >
+                          Tambahkan layanan atau produk
+                        </li>{" "}
+                        <li
+                          className="pt-2 border-t cursor-pointer"
+                          onClick={() => setActiveForm("keunggulan")}
+                        >
+                          Tambahkan keunggulan perusahaan
+                        </li>{" "}
+                      </ul>
+                    </div>
+                  </div>
+
+                  {/* Direkomendasikan */}
+                  <div className="p-4 border-b">
+                    <button
+                      className="flex justify-between items-center w-full"
+                      onClick={() => setSorotanOpen(!isSorotanOpen)}
+                    >
+                      <span className="font-semibold">Sorotan Perusahaan</span>
+                      {isSorotanOpen ? <BsChevronUp /> : <BsChevronDown />}
+                    </button>
+                    <div
+                      className={`transition-all duration-500 ease-in-out overflow-hidden px-2 ${
+                        isSorotanOpen ? "max-h-[500px] py-4" : "max-h-0 py-0"
+                      }`}
+                    >
+                      <ul className="space-y-3 font-medium text-blue-700 text-sm">
+                        <li
+                          className="pt-2 border-t cursor-pointer"
+                          onClick={() => setActiveForm("penghargaan")}
+                        >
+                          Tambah Penghargaan
+                        </li>
+                        <li
+                          className="pt-2 border-t cursor-pointer"
+                          onClick={() => setActiveForm("sertifikasi")}
+                        >
+                          Tambah Sertifikasi
+                        </li>
+                        <li
+                          className="pt-2 border-t cursor-pointer"
+                          onClick={() => setActiveForm("partner")}
+                        >
+                          Tambah Partner/Client
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  {/* Informasi Lainnya */}
+                  <div className="p-4">
+                    <button
+                      className="flex justify-between items-center w-full"
+                      onClick={() => setInfoLainOpen(!isInfoLainOpen)}
+                    >
+                      <span className="font-semibold">Informasi Lainnya</span>
+                      {isInfoLainOpen ? <BsChevronUp /> : <BsChevronDown />}
+                    </button>
+                    <div
+                      className={`transition-all duration-500 ease-in-out overflow-hidden px-2 ${
+                        isInfoLainOpen ? "max-h-[500px] py-4" : "max-h-0 py-0"
+                      }`}
+                    >
+                      <ul className="space-y-3 font-medium text-blue-700 text-sm">
+                        <li
+                          className="pt-2 border-t cursor-pointer"
+                          onClick={() => setActiveForm("legalitas")}
+                        >
+                          Tambahkan Legalitas Perusahaan
+                        </li>
+                        <li
+                          className="pt-2 border-t cursor-pointer"
+                          onClick={() => setActiveForm("StrukturOrganisasi")}
+                        >
+                          Struktur Organisasi
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </>
               )}
-            </div>
+              {/* ACTIVE FORM BAGIAN INTI  */}
 
-            {/* Direkomendasikan */}
-            <div className="p-4 border-b">
-              <button
-                className="flex justify-between items-center w-full"
-                onClick={() => setRekomOpen(!isRekomOpen)}
-              >
-                <span className="font-semibold">Direkomendasikan</span>
-                {isRekomOpen ? <BsChevronUp /> : <BsChevronDown />}
-              </button>
-            </div>
+              {/* Form  Tentang */}
+              {activeForm === "tentang" && (
+                <FormTentang onCancel={() => setActiveForm(null)} />
+              )}
 
-            {/* Tambahan */}
-            <div className="p-4">
-              <button
-                className="flex justify-between items-center w-full"
-                onClick={() => setTambahanOpen(!isTambahanOpen)}
-              >
-                <span className="font-semibold">Tambahan</span>
-                {isTambahanOpen ? <BsChevronUp /> : <BsChevronDown />}
-              </button>
+              {/* Form  FormPendidikan */}
+              {activeForm === "sejarah" && (
+                <FormPendidikan onCancel={() => setActiveForm(null)} />
+              )}
+              {/* Form  Form Layanan */}
+              {activeForm === "layanan" && (
+                <FormLayanan onCancel={() => setActiveForm(null)} />
+              )}
+              {/* Form  Form Keunggulan perusahaan  */}
+              {activeForm === "keunggulan" && (
+                <FormKeunggulan onCancel={() => setActiveForm(null)} />
+              )}
+              {/*  =================================================== */}
+
+              {/* ACTIVE FORM BAGIAN SOROTAN PERUSAHAAN  */}
+              {/* Form  penghargaan */}
+              {activeForm === "penghargaan" && (
+                <FormPenghargaan onCancel={() => setActiveForm(null)} />
+              )}
+
+              {/* Form  sertifikat  */}
+              {activeForm === "sertifikasi" && (
+                <FormSertifikasi onCancel={() => setActiveForm(null)} />
+              )}
+              {/* Form  patner client */}
+              {activeForm === "partner" && (
+                <FormPatnerClient onCancel={() => setActiveForm(null)} />
+              )}
+
+              {/*  =================================================== */}
+              {/* ACTIVE FORM INFORMASI LAINNYA  */}
+              {/* Form  Legalitas */}
+              {activeForm === "legalitas" && (
+                <FormLegalitas onCancel={() => setActiveForm(null)} />
+              )}
+
+              {/* Struktur Organisasi  */}
+              {activeForm === "StrukturOrganisasi" && (
+                <FormStrukturOrganisasi onCancel={() => setActiveForm(null)} />
+              )}
+
+              {/*  =================================================== */}
             </div>
           </div>
         </Modal>
 
-        {/* Interests */}
-        <section className="bg-white shadow p-4 rounded-lg">
-          <h2 className="mb-2 font-semibold text-lg">Karyawan</h2>
-
-          <div className="gap-4 grid grid-cols-1 sm:grid-cols-2">
-            {/* Interest 1 */}
-            <div className="flex items-center gap-4 bg-gray-100 p-3 rounded-md">
-              <img
-                src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1fac6b19-964c-4688-a6af-d83a5272d56d.png"
-                alt="Company interest image showing Lorem ipsum dolor sit"
-                className="flex-shrink-0 rounded-md w-20 h-16 object-cover"
-                onError={(e) => {
-                  e.target.src =
-                    "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/200f4ef2-87cb-48e9-8f28-b0debc5048af.png";
-                }}
-              />
-              <div className="flex flex-col">
-                <span className="mb-1 font-semibold text-gray-900 text-sm">
-                  Lorem ipsum dolor sit
-                </span>
-                <span className="mb-1 text-gray-600 text-xs">
-                  10,258 followers
-                </span>
-                <button className="bg-white hover:bg-gray-200 px-3 py-1 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-700 text-xs transition">
-                  Tracking
-                </button>
-              </div>
-            </div>
-
-            {/* Interest 2 */}
-            <div className="flex items-center gap-4 bg-gray-100 p-3 rounded-md">
-              <img
-                src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/7d840139-ac30-482b-bc84-1cb0d7a8fb43.png"
-                alt="Company interest image showing Lorem ipsum dolor sit"
-                className="flex-shrink-0 rounded-md w-20 h-16 object-cover"
-                onError={(e) => {
-                  e.target.src =
-                    "https://placehold.co/80x60?text=No+Image&bg=cccccc&fg=666666";
-                }}
-              />
-              <div className="flex flex-col">
-                <span className="mb-1 font-semibold text-gray-900 text-sm">
-                  Lorem ipsum dolor sit
-                </span>
-                <span className="mb-1 text-gray-600 text-xs">
-                  10,258 followers
-                </span>
-                <button className="bg-white hover:bg-gray-200 px-3 py-1 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-700 text-xs transition">
-                  Tracking
-                </button>
-              </div>
-            </div>
-          </div>
-          <button
-            type="button"
-            className="flex items-center space-x-1 mt-3 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 font-medium text-blue-600 hover:underline"
-          >
-            <span>Lihat Semua</span>
-          </button>
-        </section>
+        <Karyawan />
       </main>
 
       {/* RIGHT SIDEBAR */}
@@ -452,157 +476,9 @@ export default function Profile() {
           />
         </div>
 
-        {/* Other members also viewed */}
-        <section className="bg-white shadow p-4 rounded-lg">
-          <h3 className="mb-3 font-semibold text-lg">
-            Other members also viewed
-          </h3>
-          <ul className="space-y-4 max-h-80 overflow-y-auto">
-            {(showMorePeople ? otherMembers : otherMembers.slice(0, 3)).map(
-              (member, idx) => (
-                <li
-                  key={member.id}
-                  className="flex justify-between items-center"
-                >
-                  <div className="flex items-center gap-3">
-                    <img
-                      src={member.img}
-                      alt={`${member.name} profile picture`}
-                      className="flex-shrink-0 rounded-full w-10 h-10 object-cover"
-                      onError={(e) => {
-                        e.target.src =
-                          "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/6c96bb53-6ace-4e30-9c4e-bead343347ad.png";
-                      }}
-                    />
-                    <div>
-                      <p className="font-semibold text-sm">{member.name}</p>
-                      <p className="text-gray-600 text-xs">{member.info}</p>
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    className="flex items-center gap-1 bg-white hover:bg-gray-100 px-2 py-1 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-700 text-xs transition"
-                    aria-label={`Send message or set up contact with ${member.name}`}
-                  >
-                    {idx % 2 === 0 ? (
-                      <>
-                        <span className="text-sm material-icons">
-                          mail_outline
-                        </span>{" "}
-                        send a message
-                      </>
-                    ) : (
-                      <>
-                        <span className="text-sm material-icons">
-                          person_add
-                        </span>{" "}
-                        To set up a contact
-                      </>
-                    )}
-                  </button>
-                </li>
-              )
-            )}
-          </ul>
-          <button
-            type="button"
-            className="flex items-center space-x-1 mt-3 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 font-medium text-blue-600 hover:underline"
-            onClick={() => setShowMorePeople(!showMorePeople)}
-            aria-expanded={showMorePeople}
-          >
-            <span>{showMorePeople ? "Collapse" : "Expand"}</span>
-            <span className="text-base material-icons">
-              {showMorePeople ? "expand_less" : "expand_more"}
-            </span>
-          </button>
-        </section>
+        <PerusahaanSejenis />
 
-        {/* People you may know */}
-        <section className="bg-white shadow p-4 rounded-lg">
-          <h3 className="mb-3 font-semibold text-lg">People you may know</h3>
-          <ul className="space-y-4 max-h-64 overflow-y-auto">
-            {peopleYouMayKnow.map((person) => (
-              <li key={person.id} className="flex justify-between items-center">
-                <div className="flex items-center gap-3">
-                  <img
-                    src={person.img}
-                    alt={`${person.name} profile picture`}
-                    className="flex-shrink-0 rounded-full w-10 h-10 object-cover"
-                    onError={(e) => {
-                      e.target.src =
-                        "https://placehold.co/40x40?text=No+Img&bg=cccccc&fg=666666";
-                    }}
-                  />
-                  <div>
-                    <p className="font-semibold text-sm">{person.name}</p>
-                    <p className="text-gray-600 text-xs">{person.info}</p>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  className="flex items-center gap-1 bg-white hover:bg-gray-100 px-2 py-1 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-700 text-xs transition"
-                  aria-label={`Set up a contact with ${person.name}`}
-                >
-                  <span className="text-sm material-icons">person_add</span> To
-                  set up a contact
-                </button>
-              </li>
-            ))}
-          </ul>
-          <button
-            type="button"
-            className="flex items-center space-x-1 mt-3 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 font-medium text-blue-600 hover:underline"
-          >
-            <span>Expand</span>
-            <span className="text-base material-icons">expand_more</span>
-          </button>
-        </section>
-
-        {/* You may like these courses */}
-        <section className="bg-white shadow p-4 rounded-lg">
-          <h3 className="mb-4 font-semibold text-lg">
-            You may like these courses
-          </h3>
-          <ul className="space-y-4">
-            {courses.map((course) => (
-              <li
-                key={course.id}
-                className="flex items-center gap-3 hover:bg-gray-100 p-2 rounded-md transition cursor-pointer"
-              >
-                <img
-                  src={course.img}
-                  alt={`Course preview thumbnail for ${course.title}`}
-                  className="flex-shrink-0 rounded-md w-28 h-16 object-cover"
-                  onError={(e) => {
-                    e.target.src =
-                      "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/65d2f115-3041-4ed3-9aa7-e9d9e83f0782.png";
-                  }}
-                />
-                <div className="flex flex-col flex-grow">
-                  <p className="font-semibold text-gray-800 text-sm">
-                    {course.title}
-                  </p>
-                  <p className="text-gray-600 text-xs">{course.views}</p>
-                </div>
-                <button
-                  type="button"
-                  aria-label={`Play course ${course.title}`}
-                  className="flex justify-center items-center bg-blue-600 hover:bg-blue-700 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500 w-8 h-8 text-white transition"
-                >
-                  <span className="text-lg select-none material-icons">
-                    play_arrow
-                  </span>
-                </button>
-              </li>
-            ))}
-          </ul>
-          <a
-            href="#"
-            className="inline-block mt-3 font-semibold text-blue-600 hover:underline"
-          >
-            SEE ALL RECOMMENDATIONS
-          </a>
-        </section>
+        <FollowersPerusahaan />
       </aside>
     </div>
   );

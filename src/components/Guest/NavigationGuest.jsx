@@ -12,7 +12,7 @@ export default function Navigation({ isMobile, onToggleMenu, menuOpen }) {
 
   return (
     <>
-      <header className="bg-white px-6 py-3 shadow-xl shadow-purple-400/70">
+      <header className="bg-white px-6 py-3 shadow-xl shadow-purple-400/40">
         <div className="flex items-center justify-between">
           {/* KIRI: Logo + Search */}
           <div className="flex items-center gap-4">

@@ -4,6 +4,7 @@ import { Navigate, useNavigate } from "react-router-dom";
 export default function SignUp() {
   const navigate = useNavigate(); //deklarasi navigate
   const [loading, setLoading] = useState(false); // loading state
+  const [emailSent, setEmailSent] = useState(false); // baru
 
   const [formData, setFormData] = useState({
     email: "",
@@ -38,7 +39,7 @@ export default function SignUp() {
 
       // CEK APAKAH user_id SUDAH ADA DI TABEL
       const { data: existingUser, error: checkError } = await supabase
-        .from("Profile_Perusahaan")
+        .from("Profile_user")
         .select("user_id")
         .eq("user_id", userId)
         .single();
@@ -53,10 +54,10 @@ export default function SignUp() {
 
       // SIMPAN KE TABEL Profile_Perusahaan
       const { error: insertError } = await supabase
-        .from("Profile_Perusahaan")
+        .from("Profile_user")
         .insert({
           user_id: userId,
-          nama_perusahaan: formData.name,
+          nama: formData.name,
           role: formData.role,
         });
 
@@ -141,7 +142,7 @@ export default function SignUp() {
                   name="role"
                   className="block mt-1 px-3 py-2 border border-gray-300 rounded-md w-full"
                   onChange={handleChange}
-                  value={formData.role} 
+                  value={formData.role}
                 >
                   <option disabled value="">
                     Pilih Opsi

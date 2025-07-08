@@ -1,72 +1,65 @@
 import React from "react";
+import { useParams, useNavigate } from "react-router-dom";
+import { jobsData } from "../../assets/assets";
 import JobCard from "./JobCard";
 
 export default function JobDetail() {
-  // Dummy data job
-  const job = {
-    title: "Cloud Engineer",
-    company: "Google",
-    location: "Hyderabad",
-    level: "Intermediate Level",
-    description:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed maximus eu erat id dignissim. Cras vitae rutrum erat. Aenean porta ante id augue tristique, at imperdiet lectus porttitor. Mauris vel aliquam orci. Vivamus eget urna et ante rhoncus hendrerit eget eget tellus. Quisque sed interdum urna. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos.",
-  };
+  const { id } = useParams();
+  const navigate = useNavigate();
 
-  const responsibilities = [
-    "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-    "Sed maximus eu erat id dignissim.",
-    "Cras vitae rutrum erat.",
-    "Aenean porta ante id augue tristique, at imperdiet lectus porttitor.",
-    "Mauris vel aliquam orci. Vivamus eget urna et ante rhoncus hendrerit eget eget tellus.",
-  ];
+  // GANTI PARSEINT dengan perbandingan string
+  const job = jobsData.find((job) => job._id === id);
 
-  const skills = [
-    "Lorem ipsum dolor sit amet.",
-    "Sed maximus eu erat id dignissim.",
-    "Cras vitae rutrum erat.",
-    "Aenean porta ante id augue tristique.",
-    "Mauris vel aliquam orci.",
-  ];
+  if (!job) {
+    return (
+      <div className="text-center text-red-600 mt-10 text-xl font-semibold">
+        Job not found
+      </div>
+    );
+  }
 
   return (
     <div className="container 2xl:px-20 px-4 mx-auto py-12">
-      {/* Banner */}
       <div className="bg-[#e2e8ff] rounded-xl p-8 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 mb-12">
         <div className="flex items-center gap-4">
           <img
-            src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg"
-            alt="Google"
-            className="w-16 h-16"
+            src={job.companyId?.image || ""}
+            alt={job.companyId?.name || ""}
+            className="w-16 h-16 object-contain"
           />
           <div>
             <h1 className="text-2xl font-bold">{job.title}</h1>
             <div className="flex flex-wrap gap-4 text-sm text-gray-700 mt-2">
-              <span> {job.company}</span>
-              <span> {job.location}</span>
-              <span> {job.level}</span>
-              <span> CTC : 102K</span>
+              <span>{job.companyId?.name}</span>
+              <span>{job.location}</span>
+              <span>{job.level}</span>
+              <span>CTC : 102K</span>
             </div>
           </div>
         </div>
         <div className="flex flex-col items-start lg:items-end gap-2">
-          <button className="bg-blue-600 text-white px-4 py-2 rounded">Apply Now</button>
-          <span className="text-sm text-gray-600">Posted 6 months ago</span>
+          <button className="bg-blue-600 text-white px-4 py-2 rounded">
+            Apply Now
+          </button>
+          <span className="text-sm text-gray-600">Posted 1 day ago</span>
         </div>
       </div>
 
-      {/* Konten utama */}
+      {/* Detail Konten */}
       <div className="flex flex-col lg:flex-row gap-8">
-        {/* Kiri: Detail Pekerjaan */}
         <main className="w-full lg:w-3/4">
           <section className="mb-8">
             <h2 className="text-xl font-semibold mb-3">Job description</h2>
-            <p className="text-gray-700 leading-relaxed">{job.description}</p>
+            <div
+              className="text-gray-700 leading-relaxed"
+              dangerouslySetInnerHTML={{ __html: job.description }}
+            />
           </section>
 
           <section className="mb-8">
             <h2 className="text-xl font-semibold mb-3">Key Responsibilities</h2>
             <ul className="list-decimal list-inside text-gray-700 space-y-1">
-              {responsibilities.map((item, idx) => (
+              {job.responsibilities?.map((item, idx) => (
                 <li key={idx}>{item}</li>
               ))}
             </ul>
@@ -74,30 +67,31 @@ export default function JobDetail() {
 
           <section>
             <h2 className="text-xl font-semibold mb-3">Skills Required</h2>
-            <ul className="list-decimal list-inside text-gray-700 space-y-1">
-              {skills.map((item, idx) => (
+            <ul className="list-disc list-inside text-gray-700 space-y-1">
+              {job.skills?.map((item, idx) => (
                 <li key={idx}>{item}</li>
               ))}
             </ul>
           </section>
         </main>
 
-        {/* Kanan: Rekomendasi Job */}
         <aside className="w-full lg:w-1/4 flex flex-col gap-6">
-          <JobCard
-            title="Cloud Engineer"
-            company="Samsung"
-            location="Mumbai"
-            level="Intermediate Level"
-            description="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed maximus eu erat id dignissim."
-          />
-          <JobCard
-            title="Cloud Engineer"
-            company="Samsung"
-            location="Mumbai"
-            level="Intermediate Level"
-            description="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed maximus eu erat id dignissim."
-          />
+          {jobsData
+            .filter((j) => j._id !== job._id)
+            .slice(0, 2)
+            .map((j) => (
+              <JobCard
+                key={j._id}
+                id={j._id}
+                company={j.companyId.name}
+                title={j.title}
+                location={j.location}
+                level={j.level}
+                description={j.description.replace(/<[^>]+>/g, '').slice(0, 100) + '...'}
+                logo={j.companyId.image}
+                onClick={() => navigate(`/job/${j._id}`)}
+              />
+            ))}
         </aside>
       </div>
     </div>

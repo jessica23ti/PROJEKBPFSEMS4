@@ -11,11 +11,47 @@ export default function JobListing() {
   const [currentPage, setCurrentPage] = useState(1);
   const jobsPerPage = 6;
 
+  // State baru untuk ceklis categories dan locations
+  const [selectedCategories, setSelectedCategories] = useState([]);
+  const [selectedLocations, setSelectedLocations] = useState([]);
+
+  // Handle checkbox logic
+  const handleCategoryChange = (category) => {
+    setSelectedCategories((prev) =>
+      prev.includes(category)
+        ? prev.filter((c) => c !== category)
+        : [...prev, category]
+    );
+    setCurrentPage(1); // reset ke halaman 1 setelah filter
+  };
+
+  const handleLocationChange = (location) => {
+    setSelectedLocations((prev) =>
+      prev.includes(location)
+        ? prev.filter((l) => l !== location)
+        : [...prev, location]
+    );
+    setCurrentPage(1); // reset ke halaman 1 setelah filter
+  };
+
+  // Filter semua job berdasarkan search input dan checkbox
   const filteredJobs = jobsData
     .filter((job) => {
       const titleMatch = job.title.toLowerCase().includes(searchFilter.title.toLowerCase());
       const locationMatch = job.location.toLowerCase().includes(searchFilter.location.toLowerCase());
-      return (!searchFilter.title || titleMatch) && (!searchFilter.location || locationMatch);
+
+      const categoryMatch =
+        selectedCategories.length === 0 || selectedCategories.includes(job.category);
+
+      const locationCheckboxMatch =
+        selectedLocations.length === 0 || selectedLocations.includes(job.location);
+
+      return (
+        (!searchFilter.title || titleMatch) &&
+        (!searchFilter.location || locationMatch) &&
+        categoryMatch &&
+        locationCheckboxMatch
+      );
     })
     .map((job) => ({
       id: job._id,
@@ -63,7 +99,12 @@ export default function JobListing() {
           <ul className="space-y-4 text-white">
             {JobCategories.map((category, index) => (
               <li key={index} className="flex gap-3 items-center">
-                <input className="scale-125 border border-gray-300 rounded-sm" type="checkbox" />
+                <input
+                  className="scale-125 border border-gray-300 rounded-sm"
+                  type="checkbox"
+                  checked={selectedCategories.includes(category)}
+                  onChange={() => handleCategoryChange(category)}
+                />
                 {category}
               </li>
             ))}
@@ -73,7 +114,12 @@ export default function JobListing() {
           <ul className="space-y-4 text-white">
             {JobLocations.map((location, index) => (
               <li key={index} className="flex gap-3 items-center">
-                <input className="scale-125 border border-gray-300 rounded-sm" type="checkbox" />
+                <input
+                  className="scale-125 border border-gray-300 rounded-sm"
+                  type="checkbox"
+                  checked={selectedLocations.includes(location)}
+                  onChange={() => handleLocationChange(location)}
+                />
                 {location}
               </li>
             ))}
@@ -125,7 +171,6 @@ export default function JobListing() {
             {/* Pagination */}
             {totalPages > 1 && (
               <div className="flex justify-center mt-10 space-x-2">
-                {/* Prev */}
                 <button
                   onClick={() => handlePageChange(currentPage - 1)}
                   disabled={currentPage === 1}
@@ -152,7 +197,6 @@ export default function JobListing() {
                   </button>
                 ))}
 
-                {/* Next */}
                 <button
                   onClick={() => handlePageChange(currentPage + 1)}
                   disabled={currentPage === totalPages}

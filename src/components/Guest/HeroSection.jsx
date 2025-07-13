@@ -25,7 +25,8 @@ export default function HeroSection() {
   const titleRef = useRef(null);
   const locationRef = useRef(null);
 
-  const onSearch = () => {
+  const onSearch = (e) => {
+    e.preventDefault();
     setSearchFilter({
       title: titleRef.current.value,
       location: locationRef.current.value,
@@ -79,33 +80,39 @@ export default function HeroSection() {
           </div>
         </div>
       </section>
+
+      {/* Bagian Trusted By dengan logo berjalan */}
       <div className="bg-white/20 backdrop-blur-lg rounded-lg border border-white/20 shadow-lg px-5 py-6 mt-5">
-        <div className="flex flex-wrap items-center justify-center gap-6">
+        <div className="flex items-center gap-4 overflow-hidden">
           {/* Tulisan Trusted By */}
-          <span className="text-gray-600 font-semibold text-lg whitespace-nowrap">
+          <span className="text-gray-600 font-semibold text-lg whitespace-nowrap min-w-fit">
             Trusted By
           </span>
 
-          {/* Logo-logo perusahaan */}
-          {recruiters.map(({ name, logo }) => (
-            <img
-              key={name}
-              src={logo}
-              alt={`${name} logo`}
-              style={{
-                maxHeight: "25px",
-                maxWidth: "100px",
-                width: "auto",
-                height: "auto",
-              }}
-              loading="lazy"
-            />
-          ))}
+          {/* Logo perusahaan berjalan di sebelah kanan */}
+          <div className="relative overflow-hidden w-full">
+            <div className="scroll-content flex gap-10">
+              {recruiters.concat(recruiters).map(({ name, logo }, idx) => (
+                <img
+                  key={`${name}-${idx}`}
+                  src={logo}
+                  alt={`${name} logo`}
+                  style={{
+                    maxHeight: "25px",
+                    maxWidth: "100px",
+                    width: "auto",
+                    height: "auto",
+                  }}
+                  loading="lazy"
+                />
+              ))}
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* style jsx (atau kamu bisa pindahkan ke CSS module / file CSS terpisah) */}
-      {/* <style jsx>{`
+      {/* style jsx (bisa pindah ke CSS module) */}
+      <style jsx>{`
         .hero-section {
           padding: 60px 20px;
           background: linear-gradient(to bottom, #6e7df3, #d1c4fd);
@@ -222,7 +229,20 @@ export default function HeroSection() {
         .trusted-logo:hover {
           transform: scale(1.1);
         }
-      `}</style> */}
+
+        .scroll-content {
+          animation: scroll-left 25s linear infinite;
+        }
+
+        @keyframes scroll-left {
+          0% {
+            transform: translateX(0%);
+          }
+          100% {
+            transform: translateX(-50%);
+          }
+        }
+      `}</style>
     </div>
   );
 }

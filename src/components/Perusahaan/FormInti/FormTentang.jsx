@@ -70,7 +70,9 @@ export const FormPendidikan = ({ onCancel }) => (
   <div className="px-6 py-4 w-full">
     {" "}
     {/* Padding horizontal biar rapi */}
-    <h3 className="mb-2 font-semibold text-gray-800">Form Tambah Tentang</h3>
+    <h3 className="mb-2 font-semibold text-gray-800">
+      Form Sejarah Perusahaan
+    </h3>
     <form className="w-full">
       <label className="block mb-1 font-medium text-gray-700 text-sm">
         Tahun Berdiri
@@ -94,7 +96,7 @@ export const FormPendidikan = ({ onCancel }) => (
       <textarea
         rows="4"
         placeholder="Ceritakan bagaimana perusahaan ini berdiri dan berkembang..."
-        className="p-2 border rounded-md focus:outline-none focus:ring focus:ring-blue-300 w-full text-sm resize-none"
+        className="p-2 border-gray-700 rounded-md focus:outline-none w-full text-sm resize-none"
       ></textarea>
 
       <label className="block mb-1 font-medium text-gray-700 text-sm">
@@ -126,14 +128,12 @@ export const FormPendidikan = ({ onCancel }) => (
 );
 export const FormLayanan = ({ onCancel }) => (
   <div className="px-6 py-4 w-full">
-    <h3 className="mb-2 font-semibold text-gray-800">
-      Form Tambahkan Layanan / Produk
-    </h3>
+    <h3 className="mb-2 font-semibold text-gray-800">Form Tambahkan Layanan</h3>
     <form className="w-full">
       {/* Nama Layanan / Produk */}
       <div className="mb-3">
         <label className="block mb-1 font-medium text-gray-700 text-sm">
-          Nama Layanan / Produk
+          Nama Layanan
         </label>
         <input
           type="text"
@@ -232,11 +232,7 @@ export const FormKeunggulan = ({ onCancel }) => (
         <label className="block mb-1 font-medium text-gray-700 text-sm">
           Ikon atau Simbol (opsional)
         </label>
-        <input
-          type="text"
-          placeholder="Contoh: 🚀, 💼, 🛡️"
-          className="p-2 border rounded-md w-full text-sm"
-        />
+        <input type="text" className="p-2 border rounded-md w-full text-sm" />
       </div>
 
       {/* Tombol */}

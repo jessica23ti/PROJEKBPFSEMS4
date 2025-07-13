@@ -24,6 +24,9 @@ import PerusahaanSejenis from "../../components/Perusahaan/PerusahaanSejenis";
 import FollowersPerusahaan from "../../components/Perusahaan/FollowersPerusahaan";
 import Karyawan from "../../components/Perusahaan/Karyawan";
 import SumberInformasiDropdown from "../../components/Perusahaan/SumberInformasiDropdown";
+import { useRef } from "react";
+import EditProfile from "../../components/Perusahaan/EditProfile";
+import Aktivitas from "../../components/Perusahaan/Aktivitas";
 export default function Profile() {
   const [isIntiOpen, setIntiOpen] = useState(true);
   const [isInfoLainOpen, setInfoLainOpen] = useState(false);
@@ -32,7 +35,10 @@ export default function Profile() {
   const [showMoreActivities, setShowMoreActivities] = useState(false);
   const [showMoreSkills, setShowMoreSkills] = useState(false);
   const [modalIsOpen, setIsOpen] = useState(false);
+  const [modal2IsOpen, setIs2Open] = useState(false);
+  const [modalAktivitas, setModalAktivitas] = useState(false);
 
+  const [preview, setPreview] = useState(null);
   const courses = [
     {
       id: 1,
@@ -53,6 +59,25 @@ export default function Profile() {
       img: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/12ba96d0-437e-4f62-924b-eb969f2d7682.png",
     },
   ];
+  const handleChange = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      setImage(file);
+      setPreview(URL.createObjectURL(file)); // tampilkan preview
+    }
+  };
+  const fileInputRef = useRef(null);
+
+  const handleImageClick = () => {
+    fileInputRef.current.click(); // klik file input tersembunyi
+  };
+
+  const handleFileChange = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      setPreview(URL.createObjectURL(file));
+    }
+  };
 
   return (
     <div className="gap-8 grid grid-cols-1 md:grid-cols-3 bg-gray-50 mx-auto px-4 py-8 max-w-[1440px] min-h-screen font-sans text-gray-900">
@@ -63,9 +88,17 @@ export default function Profile() {
           {/* Profile Image */}
           <div className="flex-shrink-0">
             <img
-              src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/9e63b33f-5d83-4f37-859a-604fe0eb6d2c.png"
-              alt="Profile picture of Username"
-              className="shadow-lg border-4 border-white rounded-full w-24 h-24 object-cover"
+              src={preview || "https://via.placeholder.com/150?text=Profile"}
+              alt="Foto Profile"
+              onClick={handleImageClick}
+              className="hover:opacity-80 shadow-lg border-4 border-white rounded-full w-32 h-32 object-cover transition duration-200 cursor-pointer"
+            />
+            <input
+              type="file"
+              accept="image/*"
+              ref={fileInputRef}
+              onChange={handleFileChange}
+              style={{ display: "none" }}
             />
           </div>
           {/* Profile Info */}
@@ -96,8 +129,9 @@ export default function Profile() {
                 type="button"
                 className="flex items-center space-x-2 bg-blue-100 hover:bg-blue-200 px-4 py-2 rounded-md font-semibold text-blue-700 text-sm transition"
                 aria-label="Send a message to Username"
+                onClick={() => setIs2Open(true)}
               >
-                <span>Sumber Informasi</span>
+                <span>Edit Profile</span>
               </button>
               <button
                 type="button"
@@ -154,8 +188,12 @@ export default function Profile() {
               type="button"
               className="flex items-center bg-blue-200 hover:bg-blue-300 text-shadow-white px-4 rounded-md font-semibold text-sm transition"
               aria-label="More actions"
+              onClick={() => {
+                setModalAktivitas(true);
+                setActiveForm("AktivitasModal");
+              }}
             >
-              <span className="text-base material-icons">Tambah Aktivitas</span>
+              Tambah Aktivitas
             </button>
           </span>
 
@@ -263,8 +301,18 @@ export default function Profile() {
             </span>
           </button>
         </section>
+        {/* MODAL 2 */}
+        <EditProfile modal2isOpen={modal2IsOpen} />
+        {/* MODAL 3*/}
+        <Aktivitas
+          modalAktivitas={modalAktivitas}
+          setModalAktivitas={setModalAktivitas}
+          activeForm={activeForm}
+          setActiveForm={setActiveForm}
+        />
 
-        {/* MODAL */}
+        {/* MODAL  1 */}
+
         <Modal
           isOpen={modalIsOpen}
           onRequestClose={() => setIsOpen(false)}

@@ -52,6 +52,7 @@ export const FormLegalitas = ({ onCancel }) => {
     </div>
   );
 };
+
 export const FormStrukturOrganisasi = ({ onCancel }) => {
   const [divisiList, setDivisiList] = useState([{ nama: "", jumlah: "" }]);
   const [fileDiagram, setFileDiagram] = useState(null);

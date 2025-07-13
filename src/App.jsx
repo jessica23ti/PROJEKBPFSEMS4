@@ -1,10 +1,9 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { Routes, Route, useLocation, useNavigate } from "react-router-dom";
-import { useEffect, useState } from "react";
-import { supabase } from "../../../supabaseClient";
+import { supabase } from "../supabaseClient";
 
-// import "./css/style.css";
-// import "./charts/ChartjsConfig";
+import "./css/style.css";
+import "./charts/ChartjsConfig";
 
 // =================== LAZY IMPORT ===================
 const Dashboard = React.lazy(() => import("./pages/Dashboard"));

@@ -30,23 +30,29 @@ const UpdatePassword = React.lazy(() => import("./pages/Auth/UpdatePassword")); 
 
 function App() {
   const location = useLocation();
-
-  useEffect(() => {
-    document.querySelector("html").style.scrollBehavior = "auto";
-    window.scroll({ top: 0 });
-    document.querySelector("html").style.scrollBehavior = "";
-  }, [location.pathname]);
   const navigate = useNavigate();
-  const [initialChecked, setInitialChecked] = useState(false); // agar router tidak flicker
+  const [initialChecked, setInitialChecked] = useState(false); // ⬅️ agar router tidak flicker
 
+  /* ------------------------------------------------------------------
+     Scroll to top on route change (tetap seperti kode Anda semula)
+  ------------------------------------------------------------------ */
   useEffect(() => {
-    // cek session saat pertama render
-    supabase.auth.getSession().then(async ({ data: { session } }) => {
-      await handleSession(session);
+    document.documentElement.style.scrollBehavior = "auto";
+    window.scroll({ top: 0 });
+    document.documentElement.style.scrollBehavior = "";
+  }, [location.pathname]);
+
+  /* ------------------------------------------------------------------
+     Cek session pertama + listener Supabase
+  ------------------------------------------------------------------ */
+  useEffect(() => {
+    // 1) Cek session saat first render
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      handleSession(session);
       setInitialChecked(true);
     });
 
-    // listener realtime
+    // 2) Listener realtime token refresh / sign‑in / sign‑out
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, session) => {
@@ -54,13 +60,15 @@ function App() {
     });
 
     return () => subscription.unsubscribe();
-  }, [navigate]);
+  }, [location.pathname]); // ← depend on pathname, bukan navigate
 
-  // fungsi util —> arahkan sesuai role
+  /* ------------------------------------------------------------------
+     Arahkan sesuai role — hanya jika path belum cocok
+  ------------------------------------------------------------------ */
   const handleSession = async (session) => {
     if (!session) return;
 
-    // ambil role
+    // Ambil role user
     const { data: profile, error } = await supabase
       .from("Profile_user")
       .select("role")
@@ -72,26 +80,45 @@ function App() {
       return;
     }
 
+    const nowPath = location.pathname; // ← path saat ini
+
     if (profile?.role === "Recruiter") {
-      navigate("/DashboardPerusahaan", { replace: true });
+      // Sudah di jalur recruiter?
+      if (!nowPath.startsWith("/DashboardPerusahaan")) {
+        navigate("/DashboardPerusahaan", { replace: true });
+      }
     } else {
-      navigate("/", { replace: true });
+      // Role pelamar → pastikan bukan di jalur recruiter
+      if (nowPath.startsWith("/DashboardPerusahaan")) {
+        navigate("/", { replace: true });
+      }
     }
   };
 
-  /* jangan render router sampai pemeriksaan pertama selesai,
-     supaya tidak tampil '/' lalu langsung pindah */
+  /* ------------------------------------------------------------------
+     Jangan render <Routes> sebelum pengecekan pertama selesai
+  ------------------------------------------------------------------ */
   if (!initialChecked) return null;
   return (
     <>
       <Routes>
         {/* Route untuk layout Perusahaan */}
-        <Route element={<Perusahaan />}>
-          <Route path="/DashboardPerusahaan" element={<Dashboard />} />
-          <Route path="/TablePerusahaan" element={<TablePerusahaan />} />
-          <Route path="/TablePelamar" element={<TablePelamar />} />
-          <Route path="/Profile" element={<Profile />} />
-          <Route path="/Pengaturan" element={<Pengaturan />} />
+        {/* ==== Layout Recruiter ==== */}
+        <Route path="/DashboardPerusahaan" element={<Perusahaan />}>
+          {/* /DashboardPerusahaan  →  Dashboard */}
+          <Route index element={<Dashboard />} />
+
+          {/* /DashboardPerusahaan/table-perusahaan */}
+          <Route path="table-perusahaan" element={<TablePerusahaan />} />
+
+          {/* /DashboardPerusahaan/table-pelamar */}
+          <Route path="table-pelamar" element={<TablePelamar />} />
+
+          {/* /DashboardPerusahaan/profile */}
+          <Route path="profile" element={<Profile />} />
+
+          {/* /DashboardPerusahaan/pengaturan */}
+          <Route path="pengaturan" element={<Pengaturan />} />
         </Route>
 
         {/* Route untuk layout Guest */}

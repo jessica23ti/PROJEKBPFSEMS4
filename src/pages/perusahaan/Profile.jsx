@@ -1,6 +1,7 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import Modal from "react-modal";
-
+import { toast } from "react-toastify";
+import { useNavigate } from "react-router-dom";
 // Icons (gabung berdasarkan library)
 import { BsFillBarChartFill, BsChevronUp, BsChevronDown } from "react-icons/bs";
 import { BiSearchAlt } from "react-icons/bi";
@@ -13,7 +14,6 @@ import {
   FormPendidikan,
   FormTentang,
   FormLayanan,
-  FormKeunggulan,
 } from "../../components/Perusahaan/FormInti/FormTentang";
 import {
   FormPatnerClient,
@@ -37,8 +37,9 @@ export default function Profile() {
   const [modalIsOpen, setIsOpen] = useState(false);
   const [modal2IsOpen, setIs2Open] = useState(false);
   const [modalAktivitas, setModalAktivitas] = useState(false);
-
   const [preview, setPreview] = useState(null);
+
+  const navigate = useNavigate();
   const courses = [
     {
       id: 1,
@@ -374,12 +375,6 @@ export default function Profile() {
                         >
                           Tambahkan layanan atau produk
                         </li>{" "}
-                        <li
-                          className="pt-2 border-t cursor-pointer"
-                          onClick={() => setActiveForm("keunggulan")}
-                        >
-                          Tambahkan keunggulan perusahaan
-                        </li>{" "}
                       </ul>
                     </div>
                   </div>
@@ -457,36 +452,73 @@ export default function Profile() {
 
               {/* Form  Tentang */}
               {activeForm === "tentang" && (
-                <FormTentang onCancel={() => setActiveForm(null)} />
+                <FormTentang
+                  onCancel={() => setActiveForm(null)}
+                  onSaved={() => {
+                    toast.success("Data berhasil disimpan!");
+                    setActiveForm(null);
+                    navigate("/DashboardPerusahaan/profile");
+                  }}
+                />
               )}
 
               {/* Form  FormPendidikan */}
               {activeForm === "sejarah" && (
-                <FormPendidikan onCancel={() => setActiveForm(null)} />
+                <FormPendidikan
+                  onCancel={() => setActiveForm(null)}
+                  onSaved={() => {
+                    toast.success("Data berhasil disimpan!");
+                    setActiveForm(null);
+                    navigate("/DashboardPerusahaan/profile");
+                  }}
+                />
               )}
               {/* Form  Form Layanan */}
               {activeForm === "layanan" && (
-                <FormLayanan onCancel={() => setActiveForm(null)} />
+                <FormLayanan
+                  onCancel={() => setActiveForm(null)}
+                  onSaved={() => {
+                    toast.success("Data berhasil disimpan!");
+                    setActiveForm(null);
+                    navigate("/DashboardPerusahaan/profile");
+                  }}
+                />
               )}
-              {/* Form  Form Keunggulan perusahaan  */}
-              {activeForm === "keunggulan" && (
-                <FormKeunggulan onCancel={() => setActiveForm(null)} />
-              )}
-              {/*  =================================================== */}
 
               {/* ACTIVE FORM BAGIAN SOROTAN PERUSAHAAN  */}
               {/* Form  penghargaan */}
               {activeForm === "penghargaan" && (
-                <FormPenghargaan onCancel={() => setActiveForm(null)} />
+                <FormPenghargaan
+                  onCancel={() => setActiveForm(null)}
+                  onSaved={() => {
+                    toast.success("Data berhasil disimpan!");
+                    setActiveForm(null);
+                    navigate("/DashboardPerusahaan/profile");
+                  }}
+                />
               )}
 
               {/* Form  sertifikat  */}
               {activeForm === "sertifikasi" && (
-                <FormSertifikasi onCancel={() => setActiveForm(null)} />
+                <FormSertifikasi
+                  onCancel={() => setActiveForm(null)}
+                  onSaved={() => {
+                    toast.success("Data berhasil disimpan!");
+                    setActiveForm(null);
+                    navigate("/DashboardPerusahaan/profile");
+                  }}
+                />
               )}
               {/* Form  patner client */}
               {activeForm === "partner" && (
-                <FormPatnerClient onCancel={() => setActiveForm(null)} />
+                <FormPatnerClient
+                  onCancel={() => setActiveForm(null)}
+                  onSaved={() => {
+                    toast.success("Data berhasil disimpan!");
+                    setActiveForm(null);
+                    navigate("/DashboardPerusahaan/profile");
+                  }}
+                />
               )}
 
               {/*  =================================================== */}

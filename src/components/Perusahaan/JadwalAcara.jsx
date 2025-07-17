@@ -1,9 +1,13 @@
-import { MdError } from "react-icons/md";
 import { useState, React } from "react";
 import { getCurrentUserId } from "../../../model/userModel.js"; //  ini cara importnya
 import { useNavigate } from "react-router-dom";
 import { supabase } from "../../../supabaseClient.js";
-export default function JadwalAcara({ handleCloseModal, setActiveForm }) {
+import { toast } from "react-toastify";
+export default function JadwalAcara({
+  handleCloseModal,
+  setActiveForm,
+  onSaved,
+}) {
   const [images, setImages] = useState([]);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false); // loading state
@@ -35,6 +39,7 @@ export default function JadwalAcara({ handleCloseModal, setActiveForm }) {
     const { name, value } = e.target;
     // console.log("Name:", name, "Value:", value);
     setFormData({ ...formData, [name]: value });
+    console.log(formData.tanggal_berakhir);
   };
 
   const handleSubmit = async (e) => {
@@ -82,8 +87,10 @@ export default function JadwalAcara({ handleCloseModal, setActiveForm }) {
       if (insertError) throw insertError;
 
       // 4. Redirect atau sukses
-      navigate("/");
+      navigate("/DashboardPerusahaan/profile");
+      onSaved(); //  panggil callback sukses
     } catch (err) {
+      toast.error(err.message || "Gagal menyimpan data!");
       console.error("ERROR SAAT SIMPAN:", err);
       setError(err.message || "Gagal menyimpan acara");
     } finally {
@@ -157,6 +164,7 @@ export default function JadwalAcara({ handleCloseModal, setActiveForm }) {
               name="nama_acara"
               placeholder=" CSIRT WORKSHOP CYBER SECURITY"
               className="p-2 border rounded-md focus:outline-none focus:ring focus:ring-blue-300 w-full text-sm resize-none"
+              onChange={handleChange}
             />
             <label className="block mt-1 mb-1 font-medium text-gray-700 text-sm">
               Deskripsi
@@ -166,6 +174,7 @@ export default function JadwalAcara({ handleCloseModal, setActiveForm }) {
               placeholder="This program is celebrated by CSRIT"
               name="deskripsi"
               className="p-2 border rounded-md focus:outline-none focus:ring focus:ring-blue-300 w-full text-sm resize-none"
+              onChange={handleChange}
             />
             <div className="flex gap-x-2 py-2">
               <div className="w-1/2">
@@ -174,9 +183,9 @@ export default function JadwalAcara({ handleCloseModal, setActiveForm }) {
                 </label>
                 <input
                   type="date"
-                  placeholder="14/07/2025"
                   className="p-2 border rounded-md focus:outline-none focus:ring focus:ring-blue-300 w-full text-sm resize-none"
                   name="tanggal_mulai"
+                  onChange={handleChange}
                 />
               </div>
               <div className="w-1/2">
@@ -185,9 +194,9 @@ export default function JadwalAcara({ handleCloseModal, setActiveForm }) {
                 </label>
                 <input
                   type="time"
-                  placeholder="14/07/2025"
                   className="p-2 border rounded-md focus:outline-none focus:ring focus:ring-blue-300 w-full text-sm resize-none"
                   name="waktu_mulai"
+                  onChange={handleChange}
                 />
               </div>
             </div>
@@ -201,6 +210,7 @@ export default function JadwalAcara({ handleCloseModal, setActiveForm }) {
                   placeholder="14/07/2025"
                   className="p-2 border rounded-md focus:outline-none focus:ring focus:ring-blue-300 w-full text-sm resize-none"
                   name="tanggal_berakhir"
+                  onChange={handleChange}
                 />
               </div>
               <div className="w-1/2">
@@ -212,6 +222,7 @@ export default function JadwalAcara({ handleCloseModal, setActiveForm }) {
                   placeholder="14/07/2025"
                   className="p-2 border rounded-md focus:outline-none focus:ring focus:ring-blue-300 w-full text-sm resize-none"
                   name="waktu_akhir"
+                  onChange={handleChange}
                 />
               </div>
             </div>

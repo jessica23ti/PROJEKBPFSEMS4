@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Routes, Route, useLocation, useNavigate } from "react-router-dom";
 import { supabase } from "../supabaseClient";
-
+import { ToastContainer } from "react-toastify";
 import "./css/style.css";
 import "./charts/ChartjsConfig";
 
@@ -137,6 +137,15 @@ function App() {
         <Route path="/ResetPass" element={<ResetPassword />} />
         <Route path="/update-password" element={<UpdatePassword />} />
       </Routes>
+      <ToastContainer
+        position="top-right"
+        autoClose={3000}
+        hideProgressBar={false}
+        newestOnTop
+        closeOnClick
+        pauseOnHover
+        draggable
+      />
     </>
   );
 }

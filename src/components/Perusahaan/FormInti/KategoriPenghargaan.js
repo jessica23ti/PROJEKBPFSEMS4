@@ -1,0 +1,23 @@
+export const kategoriPenghargaan = [
+  "Inovasi Terbaik",
+  "Kinerja Keuangan Unggul",
+  "Perusahaan Ramah Lingkungan",
+  "Pelayanan Pelanggan Terbaik",
+  "Penghargaan CSR (Tanggung Jawab Sosial)",
+  "Perusahaan Teknologi Terdepan",
+  "Kepemimpinan Terbaik",
+  "Perusahaan Berkembang Pesat",
+  "Kepatuhan Hukum & Regulasi",
+  "Penghargaan Keselamatan & Kesehatan Kerja",
+  "Penghargaan Kualitas Produk",
+  "Employer of Choice",
+  "Digital Transformation Award",
+  "Top Brand Award",
+  "Penghargaan Kepedulian Sosial",
+  "Sertifikasi ISO (9001, 14001, dll)",
+  "Sustainability Award",
+  "Penghargaan Industri 4.0",
+  "Green Company Award",
+  "Penghargaan Etika Bisnis",
+];
+

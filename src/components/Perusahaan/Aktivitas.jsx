@@ -7,7 +7,8 @@ import Modal from "react-modal";
 import EmojiPicker from "emoji-picker-react";
 import "../../../public/aktivitas.css";
 import JadwalAcara from "./JadwalAcara";
-
+import { toast } from "react-toastify";
+import { useNavigate } from "react-router-dom";
 export default function Aktivitas({
   modalAktivitas,
   setModalAktivitas,
@@ -15,6 +16,7 @@ export default function Aktivitas({
   setActiveForm,
 }) {
   const fileInputRef = useRef(null);
+  const navigate = useNavigate(); //deklarasi navigate
   const [textAreaValue, setTextAreaValue] = useState("");
   const [preview, setPreview] = useState(null);
   const [showPicker, setShowPicker] = useState(false);
@@ -212,6 +214,11 @@ export default function Aktivitas({
           <JadwalAcara
             handleCloseModal={handleCloseModal}
             setActiveForm={setActiveForm}
+            onSaved={() => {
+              toast.success("Data berhasil disimpan!");
+              handleCloseModal();
+              navigate("/DashboardPerusahaan/profile");
+            }}
           />
         )}
       </Modal>

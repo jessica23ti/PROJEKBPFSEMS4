@@ -26,24 +26,39 @@ export const fetchByUserId = async (userId, tableName) => {
   return data;
 };
 export const uploadImageToSupabase = async (file, userId) => {
-  const fileExt = file.name.split(".").pop();
-  const fileName = `${userId}-${Date.now()}.${fileExt}`;
-  const filePath = `profile/${fileName}`;
-
-  const { data, error } = await supabase.storage
-    .from("gambar-profiles") // Nama bucket kamu
-    .upload(filePath, file);
-
-  if (error) {
-    console.error("Upload gagal:", error.message);
+  if (!file || !userId) {
+    console.error("File dan userId wajib diisi.");
     return null;
   }
 
-  const { data: publicUrlData } = supabase.storage
-    .from("gambar-profiles")
-    .getPublicUrl(filePath);
+  try {
+    const fileExt = file.name.split(".").pop();
+    const fileName = `${userId}-${Date.now()}.${fileExt}`;
+    const filePath = `profile/${fileName}`;
 
-  return publicUrlData.publicUrl;
+    const { data, error } = await supabase.storage
+      .from("gambar-profiles")
+      .upload(filePath, file);
+
+    if (error) {
+      console.error("Upload gagal:", error.message);
+      return null;
+    }
+
+    const { data: publicUrlData, error: urlError } = supabase.storage
+      .from("gambar-profiles")
+      .getPublicUrl(filePath);
+
+    if (urlError) {
+      console.error("Gagal mendapatkan public URL:", urlError.message);
+      return null;
+    }
+
+    return publicUrlData.publicUrl;
+  } catch (err) {
+    console.error("Terjadi kesalahan saat upload:", err);
+    return null;
+  }
 };
 export function subscribeToTable(tableName, userId, callback) {
   return supabase
@@ -68,4 +83,55 @@ export async function deleteData(table, condition) {
   }
 
   return data;
+}
+export const getProfileImageUrl = async (userId, bucketName) => {
+  if (!userId) {
+    console.error("userId tidak boleh kosong.");
+    return null;
+  }
+
+  const { data: list, error } = await supabase.storage
+    .from(bucketName)
+    .list("profile", { limit: 100 }); // kamu bisa naikkan limit jika perlu
+
+  if (error) {
+    console.error("Gagal mengambil daftar file:", error.message);
+    return null;
+  }
+
+  const file = list.find((item) => item.name.startsWith(userId));
+
+  if (!file) {
+    console.warn("Tidak ditemukan gambar untuk userId:", userId);
+    return null;
+  }
+
+  const filePath = `profile/${file.name}`;
+
+  const { data: publicUrlData, error: urlError } = supabase.storage
+    .from(bucketName)
+    .getPublicUrl(filePath);
+
+  if (urlError) {
+    console.error("Gagal mendapatkan public URL:", urlError.message);
+    return null;
+  }
+
+  return publicUrlData.publicUrl;
+};
+export async function updateDataSupabase({ table, formData, user_id_column }) {
+  const user_id = await getCurrentUserId();
+  if (!user_id) return { error: "User belum login" };
+
+  const { id, ...fieldsToUpdate } = formData;
+
+  const { data, error } = await supabase
+    .from(table)
+    .update(fieldsToUpdate)
+    .match({
+      id,
+      [user_id_column]: user_id,
+    });
+
+  return { data, error };
 }

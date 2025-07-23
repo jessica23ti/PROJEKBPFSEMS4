@@ -150,6 +150,50 @@ export default function Profile() {
             </div>
           </div>
         </section>
+        {/* Panel Latest */}
+        <section className="bg-white shadow p-4 rounded-lg">
+          <h3 className="text-sm font-semibold text-gray-800 mb-2">Latest</h3>
+          <ul className="space-y-2 text-sm text-gray-700">
+            {[...Array(5)].map((_, i) => (
+              <li key={i} className="flex items-center gap-2">
+                <span className="text-lg material-icons">groups</span>
+                <span>Lorem ipsum dolor sit</span>
+              </li>
+            ))}
+          </ul>
+
+          <h4 className="text-sm font-semibold text-gray-800 mt-4 mb-2">
+            Groups
+          </h4>
+          <ul className="space-y-2 text-sm text-gray-700">
+            {[...Array(3)].map((_, i) => (
+              <li key={i} className="flex items-center gap-2">
+                <span className="text-lg material-icons">groups</span>
+                <span>Lorem ipsum dolor sit</span>
+              </li>
+            ))}
+          </ul>
+
+          <div className="text-center mt-2">
+            <button className="text-sm text-gray-500 hover:underline flex items-center justify-center gap-1">
+              show more <BsChevronDown />
+            </button>
+          </div>
+
+          <div className="mt-4 border-t pt-2 text-sm space-y-2">
+            <div className="flex justify-between items-center text-purple-600 font-medium cursor-pointer hover:underline">
+              <span>Events</span>
+              <span className="text-lg material-icons">add</span>
+            </div>
+            <div className="text-blue-600 cursor-pointer hover:underline">
+              Tracked hashtags
+            </div>
+          </div>
+
+          <button className="w-full mt-4 py-1.5 bg-gray-100 rounded-md text-sm text-gray-700 hover:bg-gray-200">
+            Search for new
+          </button>
+        </section>
       </aside>
 
       {/* MAIN LEFT + CENTER COLUMN */}

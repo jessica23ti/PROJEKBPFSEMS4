@@ -20,27 +20,27 @@ export default function Tentang({ data }) {
     <>
       <section className="bg-white shadow p-4 rounded-lg">
         <span className="flex justify-between">
-          <h2 className="mb-2 font-semibold text-lg">Tentang </h2>
-          <div className="flex justify-between gap-2">
+          <h1 className="mb-2 font-semibold text-lg">Tentang </h1>
+          <div className="flex justify-between">
             <button
               type="button"
-              className="bg-blue-200 hover:bg-blue-300 text-shadow-white px-4 rounded-md font-semibold text-xl transition"
+              className="text-shadow-white px-2 rounded-md font-semibold text-xl transition"
               aria-label="More actions"
               onClick={() => {
                 setIsOpen(true);
               }}
             >
-              <AiOutlineEdit />
+              <AiOutlineEdit className="text-blue-600" />
             </button>
             <button
               type="button"
-              className="bg-red-300 hover:bg-red-500 text-shadow-white px-4 rounded-md font-semibold text-xl transition"
+              className="text-shadow-white px-2 rounded-md font-semibold text-xl transition"
               aria-label="More actions"
               onClick={() => {
                 handleDelete();
               }}
             >
-              <MdDelete />
+              <MdDelete className="text-red-600" />
             </button>
           </div>
         </span>

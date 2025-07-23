@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Modal from "react-modal";
 import { toast } from "react-toastify";
 import { useNavigate } from "react-router-dom";
@@ -7,7 +7,7 @@ import { BsFillBarChartFill, BsChevronUp, BsChevronDown } from "react-icons/bs";
 import { BiSearchAlt } from "react-icons/bi";
 import { AiOutlineUsergroupAdd, AiFillEye } from "react-icons/ai";
 import {
-  FormStrukturOrganisasi,
+  // FormStrukturOrganisasi,
   FormLegalitas,
 } from "../../components/Perusahaan/FormInti/FormLegalitas";
 import {
@@ -27,6 +27,13 @@ import SumberInformasiDropdown from "../../components/Perusahaan/SumberInformasi
 import { useRef } from "react";
 import EditProfile from "../../components/Perusahaan/EditProfile";
 import Aktivitas from "../../components/Perusahaan/Aktivitas";
+import {
+  fetchByUserId,
+  getCurrentUserId,
+  uploadImageToSupabase,
+} from "../../../model/userModel";
+import { supabase } from "../../../supabaseClient";
+
 export default function Profile() {
   const [isIntiOpen, setIntiOpen] = useState(true);
   const [isInfoLainOpen, setInfoLainOpen] = useState(false);
@@ -38,36 +45,51 @@ export default function Profile() {
   const [modal2IsOpen, setIs2Open] = useState(false);
   const [modalAktivitas, setModalAktivitas] = useState(false);
   const [preview, setPreview] = useState(null);
+  const [dataProfileUser, setData] = useState(null);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      const userId = await getCurrentUserId();
+      if (!userId) {
+        console.warn("User belum login");
+        return;
+      }
+
+      const data = await fetchByUserId(userId, "Profile_user");
+      if (data?.length > 0) {
+        setData(data[0]);
+      } else {
+        console.warn("Data profile tidak ditemukan");
+      }
+    };
+
+    fetchData();
+  }, []);
 
   const navigate = useNavigate();
-  const courses = [
-    {
-      id: 1,
-      title: "Lorem ipsum dolor sit amet",
-      views: "72,450 viewers",
-      img: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/02e22e5f-d524-4e5d-8377-5cfb240376ab.png",
-    },
-    {
-      id: 2,
-      title: "Lorem ipsum dolor sit amet",
-      views: "4,658 viewers",
-      img: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/071ec918-6313-4ad9-993c-1ff5264f72ca.png",
-    },
-    {
-      id: 3,
-      title: "Lorem ipsum dolor sit amet",
-      views: "31,296 viewers",
-      img: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/12ba96d0-437e-4f62-924b-eb969f2d7682.png",
-    },
-  ];
-  const handleChange = (e) => {
+  const fileInputRef = useRef(null);
+  const handleImageChange = async (e) => {
     const file = e.target.files[0];
-    if (file) {
-      setImage(file);
-      setPreview(URL.createObjectURL(file)); // tampilkan preview
+    if (!file) return;
+
+    const userId = await getCurrentUserId(); // Pastikan kamu punya ini
+    const imageUrl = await uploadImageToSupabase(file, userId);
+
+    if (imageUrl) {
+      // Simpan URL ke DB
+      const { error } = await supabase
+        .from("Profile_user")
+        .update({ foto_profil: imageUrl })
+        .eq("user_id", userId);
+
+      if (error) {
+        console.error("Gagal update profile:", error.message);
+      } else {
+        setPreview(imageUrl); // Update preview
+        alert("Foto profil berhasil diperbarui!");
+      }
     }
   };
-  const fileInputRef = useRef(null);
 
   const handleImageClick = () => {
     fileInputRef.current.click(); // klik file input tersembunyi
@@ -89,30 +111,46 @@ export default function Profile() {
           {/* Profile Image */}
           <div className="flex-shrink-0">
             <img
-              src={preview || "https://via.placeholder.com/150?text=Profile"}
+              src={
+                preview ||
+                dataProfileUser?.foto_profil ||
+                "https://via.placeholder.com/150?text=Profile"
+              }
               alt="Foto Profile"
               onClick={handleImageClick}
               className="hover:opacity-80 shadow-lg border-4 border-white rounded-full w-32 h-32 object-cover transition duration-200 cursor-pointer"
             />
+
             <input
               type="file"
               accept="image/*"
+              onChange={handleImageChange}
               ref={fileInputRef}
-              onChange={handleFileChange}
               style={{ display: "none" }}
             />
           </div>
           {/* Profile Info */}
+
           <div className="flex flex-col flex-grow justify-center md:text-left text-center">
-            <h1 className="mb-1 font-semibold text-2xl">Username</h1>{" "}
+            <h1 className="mb-1 font-semibold text-2xl">
+              {dataProfileUser?.Nama_Perusahaan ||
+                "Nama perusahaan belum tersedia"}
+            </h1>{" "}
             {/* Ganti dengan data dari user */}
             <p className="mb-2 font-medium text-gray-600 text-sm">
-              IT Specialist {/* Ganti dengan data dari Perusahaan */}
+              {dataProfileUser?.Moto_Profesional ||
+                " Moto Profesional belum tersedia"}{" "}
+            </p>
+            <p className="mb-1 max-w-lg text-gray-600 text-sm">
+              Website URL :{" "}
+              {dataProfileUser?.Website_Perusahaan ||
+                " Website Perusahaan belum tersedia"}{" "}
             </p>
             <p className="mb-4 max-w-lg text-gray-600 text-sm">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
-              dapibus eros eu vehicula interdum.{" "}
-              {/* Ganti dengan data dari Perusahaan */}
+              {" "}
+              {dataProfileUser?.Lokasi || " Lokasi belum tersedia"} |{" "}
+              {dataProfileUser?.Nomor_Telepon_Perusahaan ||
+                " Nomor_Telepon_Perusahaan belum tersedia"}{" "}
             </p>
             {/* Buttons */}
             <div className="flex flex-wrap justify-center md:justify-start gap-3">
@@ -303,7 +341,15 @@ export default function Profile() {
           </button>
         </section>
         {/* MODAL 2 */}
-        <EditProfile modal2isOpen={modal2IsOpen} />
+        <EditProfile
+          modal2isOpen={modal2IsOpen}
+          onCancel={() => setIs2Open(false)}
+          onSaved={() => {
+            toast.success("Data berhasil disimpan!");
+            setActiveForm(null);
+            navigate("/DashboardPerusahaan/profile");
+          }}
+        />
         {/* MODAL 3*/}
         <Aktivitas
           modalAktivitas={modalAktivitas}
@@ -437,12 +483,12 @@ export default function Profile() {
                         >
                           Tambahkan Legalitas Perusahaan
                         </li>
-                        <li
+                        {/* <li
                           className="pt-2 border-t cursor-pointer"
                           onClick={() => setActiveForm("StrukturOrganisasi")}
                         >
                           Struktur Organisasi
-                        </li>
+                        </li> */}
                       </ul>
                     </div>
                   </div>
@@ -525,13 +571,20 @@ export default function Profile() {
               {/* ACTIVE FORM INFORMASI LAINNYA  */}
               {/* Form  Legalitas */}
               {activeForm === "legalitas" && (
-                <FormLegalitas onCancel={() => setActiveForm(null)} />
+                <FormLegalitas
+                  onCancel={() => setActiveForm(null)}
+                  onSaved={() => {
+                    toast.success("Data berhasil disimpan!");
+                    setActiveForm(null);
+                    navigate("/DashboardPerusahaan/profile");
+                  }}
+                />
               )}
 
-              {/* Struktur Organisasi  */}
+              {/* Struktur Organisasi 
               {activeForm === "StrukturOrganisasi" && (
                 <FormStrukturOrganisasi onCancel={() => setActiveForm(null)} />
-              )}
+              )} */}
 
               {/*  =================================================== */}
             </div>

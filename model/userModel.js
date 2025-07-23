@@ -11,3 +11,37 @@ export async function getCurrentUserId() {
   }
   return user?.id || null;
 }
+export const fetchByUserId = async (userId, tableName) => {
+  const { data, error } = await supabase
+    .from(tableName)
+    .select("*")
+    .eq("user_id", userId); // ambil data yang user_id = userId
+
+  if (error) {
+    console.error("Error:", error.message);
+    return;
+  }
+
+  console.log("Data user:", data);
+  return data;
+};
+export const uploadImageToSupabase = async (file, userId) => {
+  const fileExt = file.name.split(".").pop();
+  const fileName = `${userId}-${Date.now()}.${fileExt}`;
+  const filePath = `profile/${fileName}`;
+
+  const { data, error } = await supabase.storage
+    .from("gambar-profiles") // Nama bucket kamu
+    .upload(filePath, file);
+
+  if (error) {
+    console.error("Upload gagal:", error.message);
+    return null;
+  }
+
+  const { data: publicUrlData } = supabase.storage
+    .from("gambar-profiles")
+    .getPublicUrl(filePath);
+
+  return publicUrlData.publicUrl;
+};

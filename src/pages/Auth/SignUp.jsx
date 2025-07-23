@@ -29,6 +29,7 @@ export default function SignUp() {
     setFormData({ ...formData, [name]: value });
   };
 
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
@@ -45,32 +46,49 @@ export default function SignUp() {
 
       const userId = signUpData.user.id;
 
-      // 2. Cek profil
-      const { data: exists, error: existsErr } = await supabase
+      // 2. Cek apakah sudah punya profil
+      const { data: existingProfile, error: profileErr } = await supabase
         .from("Profile_user")
         .select("user_id")
         .eq("user_id", userId)
         .single();
-      if (existsErr && existsErr.code !== "PGRST116") throw existsErr;
-      if (exists) throw new Error("Akun sudah pernah dibuat dengan email ini.");
 
-      // 3. Simpan profil
+      if (existingProfile) {
+        setError("You already have an account.");
+        return;
+      }
+
+      // 3. Insert ke Profile_user
       const { error: insertErr } = await supabase.from("Profile_user").insert({
         user_id: userId,
         nama: formData.name,
         role: formData.role,
       });
-      if (insertErr) throw insertErr;
 
-      // 4. Tampilkan kartu verifikasi
+      if (insertErr) {
+        // Deteksi error foreign key
+        if (insertErr.message.includes("foreign key constraint")) {
+          setError("Data user tidak lengkap. Coba daftar ulang nanti.");
+        } else {
+          throw insertErr;
+        }
+        return;
+      }
+
+      // 4. Tampilkan notifikasi verifikasi
       setNeedsVerify(true);
     } catch (err) {
       console.error("REGISTRATION ERROR:", err);
-      setError(err.message || "Gagal registrasi");
+      if (err.message.includes("User already registered")) {
+        setError("You already have an account.");
+      } else {
+        setError(err.message || "Gagal registrasi.");
+      }
     } finally {
       setLoading(false);
     }
   };
+
   if (needsVerify) return <VerificationNotice email={formData.email} />;
 
   return (

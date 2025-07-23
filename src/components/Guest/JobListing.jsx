@@ -11,18 +11,16 @@ export default function JobListing() {
   const [currentPage, setCurrentPage] = useState(1);
   const jobsPerPage = 6;
 
-  // State baru untuk ceklis categories dan locations
   const [selectedCategories, setSelectedCategories] = useState([]);
   const [selectedLocations, setSelectedLocations] = useState([]);
 
-  // Handle checkbox logic
   const handleCategoryChange = (category) => {
     setSelectedCategories((prev) =>
       prev.includes(category)
         ? prev.filter((c) => c !== category)
         : [...prev, category]
     );
-    setCurrentPage(1); // reset ke halaman 1 setelah filter
+    setCurrentPage(1);
   };
 
   const handleLocationChange = (location) => {
@@ -31,10 +29,9 @@ export default function JobListing() {
         ? prev.filter((l) => l !== location)
         : [...prev, location]
     );
-    setCurrentPage(1); // reset ke halaman 1 setelah filter
+    setCurrentPage(1);
   };
 
-  // Filter semua job berdasarkan search input dan checkbox
   const filteredJobs = jobsData
     .filter((job) => {
       const titleMatch = job.title.toLowerCase().includes(searchFilter.title.toLowerCase());
@@ -162,9 +159,14 @@ export default function JobListing() {
             <h2 className="text-white text-2xl font-semibold mb-2">Latest jobs</h2>
             <p className="text-white mb-6">Get your desired job from top companies</p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {/* Grid layout with equal-height cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
               {currentJobs.map((job) => (
-                <JobCard key={job.id} {...job} onClick={() => handleCardClick(job.id)} />
+                <JobCard
+                  key={job.id}
+                  {...job}
+                  onClick={() => handleCardClick(job.id)}
+                />
               ))}
             </div>
 

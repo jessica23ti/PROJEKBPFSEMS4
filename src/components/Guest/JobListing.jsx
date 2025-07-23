@@ -101,7 +101,7 @@ export default function JobListing() {
         }}>
       <div className='flex flex-col lg:flex-row gap-8'>
         {/* Sidebar kiri */}
-        <aside className='w-full lg:w-1/4 bg-gradient-to-r from-white/40 to-gray-300/20 backdrop-blur-lg rounded-lg border border-white/20 shadow-lg p-6 rounded-lg shadow-md h-fit'>
+        <aside className='w-full lg:w-1/4 bg-gradient-to-r from-white/40 to-gray-300/20 backdrop-blur-lg rounded-lg border border-white/20 shadow-lg p-6 h-fit'>
           <h4 className='font-medium text-lg pb-4 text-white'>Search by Categories</h4>
           <ul className='space-y-4 text-gray-700'>
             {JobCategories.map((category, index) => (

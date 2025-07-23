@@ -1,89 +1,76 @@
-import React, { useContext } from 'react';
+import React, { useContext, useState } from 'react';
 import { AppContext } from '../../context/AppContext';
+import { JobCategories, JobLocations, jobsData } from '../../assets/assets';
 import cross_icon from '../../assets/cross_icon.svg';
-import { JobCategories, JobLocations } from '../../assets/assets';
 import JobCard from './JobCard';
 import { useNavigate } from 'react-router-dom';
 
 export default function JobListing() {
   const { isSearched, searchFilter, setSearchFilter } = useContext(AppContext);
   const navigate = useNavigate();
+  const [currentPage, setCurrentPage] = useState(1);
+  const jobsPerPage = 6;
 
-  // Dummy data pekerjaan
-  const jobs = [
-    {
-      id: 1,
-      title: 'Cloud Engineer',
-      company: 'Samsung',
-      location: 'Mumbai',
-      level: 'Intermediate Level',
-      description: 'Membangun dan mengelola solusi cloud.'
-    },
-    {
-      id: 2,
-      title: 'Frontend Developer',
-      company: 'Shopee',
-      location: 'Jakarta',
-      level: 'Entry Level',
-      description: 'Membangun antarmuka pengguna menggunakan React.'
-    },
-    {
-      id: 3,
-      title: 'Data Analyst',
-      company: 'Wardah',
-      location: 'Bandung',
-      level: 'Intermediate Level',
-      description: 'Menganalisis data penjualan untuk wawasan bisnis.'
-    },
-    {
-      id: 4,
-      title: 'Backend Developer',
-      company: 'Tokopedia',
-      location: 'Surabaya',
-      level: 'Senior Level',
-      description: 'Mengembangkan API dan layanan backend.'
-    },
-    {
-      id: 5,
-      title: 'UI/UX Designer',
-      company: 'Gojek',
-      location: 'Yogyakarta',
-      level: 'Entry Level',
-      description: 'Mendesain antarmuka aplikasi mobile yang menarik.'
-    },
-    {
-      id: 6,
-      title: 'Mobile Developer',
-      company: 'Traveloka',
-      location: 'Bali',
-      level: 'Intermediate Level',
-      description: 'Mengembangkan aplikasi mobile Android/iOS.'
-    },
-    {
-      id: 7,
-      title: 'DevOps Engineer',
-      company: 'Bukalapak',
-      location: 'Bekasi',
-      level: 'Intermediate Level',
-      description: 'Menangani deployment dan CI/CD pipeline.'
-    },
-    {
-      id: 8,
-      title: 'Full Stack Developer',
-      company: 'Blibli',
-      location: 'Jakarta',
-      level: 'Senior Level',
-      description: 'Menangani frontend dan backend aplikasi.'
-    },
-    {
-      id: 9,
-      title: 'Data Scientist',
-      company: 'Ruangguru',
-      location: 'Depok',
-      level: 'Intermediate Level',
-      description: 'Menganalisis data besar untuk insight bisnis.'
-    },
-  ];
+  const [selectedCategories, setSelectedCategories] = useState([]);
+  const [selectedLocations, setSelectedLocations] = useState([]);
+
+  const handleCategoryChange = (category) => {
+    setSelectedCategories((prev) =>
+      prev.includes(category)
+        ? prev.filter((c) => c !== category)
+        : [...prev, category]
+    );
+    setCurrentPage(1);
+  };
+
+  const handleLocationChange = (location) => {
+    setSelectedLocations((prev) =>
+      prev.includes(location)
+        ? prev.filter((l) => l !== location)
+        : [...prev, location]
+    );
+    setCurrentPage(1);
+  };
+
+  const filteredJobs = jobsData
+    .filter((job) => {
+      const titleMatch = job.title.toLowerCase().includes(searchFilter.title.toLowerCase());
+      const locationMatch = job.location.toLowerCase().includes(searchFilter.location.toLowerCase());
+
+      const categoryMatch =
+        selectedCategories.length === 0 || selectedCategories.includes(job.category);
+
+      const locationCheckboxMatch =
+        selectedLocations.length === 0 || selectedLocations.includes(job.location);
+
+      return (
+        (!searchFilter.title || titleMatch) &&
+        (!searchFilter.location || locationMatch) &&
+        categoryMatch &&
+        locationCheckboxMatch
+      );
+    })
+    .map((job) => ({
+      id: job._id,
+      title: job.title,
+      company: job.companyId.name,
+      location: job.location,
+      level: job.level,
+      description: job.description.replace(/<[^>]+>/g, '').slice(0, 100) + '...',
+      logo: job.companyId.image,
+    }));
+
+  const totalPages = Math.ceil(filteredJobs.length / jobsPerPage);
+  const indexOfLastJob = currentPage * jobsPerPage;
+  const indexOfFirstJob = indexOfLastJob - jobsPerPage;
+  const currentJobs = filteredJobs.slice(indexOfFirstJob, indexOfLastJob);
+
+  const handlePageChange = (pageNumber) => {
+    if (pageNumber >= 1 && pageNumber <= totalPages) {
+      setCurrentPage(pageNumber);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
 
   const handleCardClick = (id) => {
     navigate(`/job/${id}`);
@@ -101,57 +88,63 @@ export default function JobListing() {
         }}>
       <div className='flex flex-col lg:flex-row gap-8'>
         {/* Sidebar kiri */}
-        <aside className='w-full lg:w-1/4 bg-gradient-to-r from-white/40 to-gray-300/20 backdrop-blur-lg rounded-lg border border-white/20 shadow-lg p-6 h-fit'>
+        <aside className='w-full lg:w-1/4 bg-gradient-to-r from-white/40 to-gray-300/20 backdrop-blur-lg border border-white/20 shadow-lg p-6 rounded-lg h-fit'>
           <h4 className='font-medium text-lg pb-4 text-white'>Search by Categories</h4>
           <ul className='space-y-4 text-gray-700'>
             {JobCategories.map((category, index) => (
-              <li key={index} className='flex gap-3 items-center'>
-                <input className='scale-125 border border-gray-300 rounded-sm' type='checkbox' />
+              <li key={index} className="flex gap-3 items-center">
+                <input
+                  className="scale-125 border border-gray-300 rounded-sm"
+                  type="checkbox"
+                  checked={selectedCategories.includes(category)}
+                  onChange={() => handleCategoryChange(category)}
+                />
                 {category}
               </li>
             ))}
           </ul>
 
-          <h4 className='font-medium text-lg py-4 mt-6 text-white'>Search by Location</h4>
-          <ul className='space-y-4 text-gray-600'>
+          <h4 className="font-medium text-lg py-4 mt-6 text-white">Search by Location</h4>
+          <ul className="space-y-4 text-white">
             {JobLocations.map((location, index) => (
-              <li key={index} className='flex gap-3 items-center'>
-                <input className='scale-125 border border-gray-300 rounded-sm' type='checkbox' />
+              <li key={index} className="flex gap-3 items-center">
+                <input
+                  className="scale-125 border border-gray-300 rounded-sm"
+                  type="checkbox"
+                  checked={selectedLocations.includes(location)}
+                  onChange={() => handleLocationChange(location)}
+                />
                 {location}
               </li>
             ))}
           </ul>
         </aside>
 
-        {/* Konten kanan */}
-        <main className='w-full lg:w-3/4'>
+        {/* Main Content */}
+        <main className="w-full lg:w-3/4">
           {isSearched && (searchFilter.title || searchFilter.location) && (
             <>
-              <h3 className='font-medium text-lg mb-4'>Current Search</h3>
-              <div className='mb-6 text-gray-600 flex gap-3 flex-wrap'>
+              <h3 className="font-medium text-lg mb-4 text-white">Current Search</h3>
+              <div className="mb-6 text-white flex gap-3 flex-wrap">
                 {searchFilter.title && (
-                  <span className='inline-flex items-center gap-2.5 bg-blue-50 border border-blue-200 px-4 py-1.5 rounded'>
+                  <span className="inline-flex items-center gap-2.5 bg-blue-50 border border-blue-200 px-4 py-1.5 rounded">
                     {searchFilter.title}
                     <img
-                      onClick={() =>
-                        setSearchFilter((prev) => ({ ...prev, title: '' }))
-                      }
-                      className='cursor-pointer w-4 h-4'
+                      onClick={() => setSearchFilter((prev) => ({ ...prev, title: '' }))}
+                      className="cursor-pointer w-4 h-4"
                       src={cross_icon}
-                      alt='Remove title filter'
+                      alt="Remove title filter"
                     />
                   </span>
                 )}
                 {searchFilter.location && (
-                  <span className='inline-flex items-center gap-2.5 bg-red-50 border border-red-200 px-4 py-1.5 rounded'>
+                  <span className="inline-flex items-center gap-2.5 bg-red-50 border border-red-200 px-4 py-1.5 rounded">
                     {searchFilter.location}
                     <img
-                      onClick={() =>
-                        setSearchFilter((prev) => ({ ...prev, location: '' }))
-                      }
-                      className='cursor-pointer w-4 h-4'
+                      onClick={() => setSearchFilter((prev) => ({ ...prev, location: '' }))}
+                      className="cursor-pointer w-4 h-4"
                       src={cross_icon}
-                      alt='Remove location filter'
+                      alt="Remove location filter"
                     />
                   </span>
                 )}
@@ -159,16 +152,63 @@ export default function JobListing() {
             </>
           )}
 
-          {/* Latest Jobs */}
           <section>
-            <h2 className='text-white text-2xl font-semibold mb-2'>Latest jobs</h2>
-            <p className='text-white mb-6'>Get your desired job from top companies</p>
+            <h2 className="text-white text-2xl font-semibold mb-2">Latest jobs</h2>
+            <p className="text-white mb-6">Get your desired job from top companies</p>
 
-            <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'>
-              {jobs.map((job) => (
-                <JobCard key={job.id} {...job} onClick={() => handleCardClick(job.id)} />
+            {/* Grid layout with equal-height cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+              {currentJobs.map((job) => (
+                <JobCard
+                  key={job.id}
+                  {...job}
+                  onClick={() => handleCardClick(job.id)}
+                />
               ))}
             </div>
+
+            {/* Pagination */}
+            {totalPages > 1 && (
+              <div className="flex justify-center mt-10 space-x-2">
+                <button
+                  onClick={() => handlePageChange(currentPage - 1)}
+                  disabled={currentPage === 1}
+                  className={`w-10 h-10 flex items-center justify-center rounded-full border transition duration-300 ${
+                    currentPage === 1
+                      ? 'bg-gray-300 text-gray-600 cursor-not-allowed'
+                      : 'bg-white hover:bg-blue-100 text-blue-600 border-blue-500'
+                  }`}
+                >
+                  &#8592;
+                </button>
+
+                {[...Array(totalPages)].map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => handlePageChange(i + 1)}
+                    className={`w-10 h-10 rounded-full font-semibold transition duration-300 ${
+                      currentPage === i + 1
+                        ? 'bg-blue-600 text-white'
+                        : 'bg-white text-blue-600 hover:bg-blue-100 border border-blue-500'
+                    }`}
+                  >
+                    {i + 1}
+                  </button>
+                ))}
+
+                <button
+                  onClick={() => handlePageChange(currentPage + 1)}
+                  disabled={currentPage === totalPages}
+                  className={`w-10 h-10 flex items-center justify-center rounded-full border transition duration-300 ${
+                    currentPage === totalPages
+                      ? 'bg-gray-300 text-gray-600 cursor-not-allowed'
+                      : 'bg-white hover:bg-blue-100 text-blue-600 border-blue-500'
+                  }`}
+                >
+                  &#8594;
+                </button>
+              </div>
+            )}
           </section>
         </main>
       </div>

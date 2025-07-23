@@ -1,19 +1,17 @@
-import React, { useState } from "react";
+import { useState, useEffect, useMemo } from "react";
 import Modal from "react-modal";
-
+import { toast } from "react-toastify";
+import { useNavigate } from "react-router-dom";
 // Icons (gabung berdasarkan library)
-import { BsFillBarChartFill, BsChevronUp, BsChevronDown } from "react-icons/bs";
-import { BiSearchAlt } from "react-icons/bi";
-import { AiOutlineUsergroupAdd, AiFillEye } from "react-icons/ai";
+import { BsChevronUp, BsChevronDown } from "react-icons/bs";
 import {
-  FormStrukturOrganisasi,
+  // FormStrukturOrganisasi,
   FormLegalitas,
 } from "../../components/Perusahaan/FormInti/FormLegalitas";
 import {
   FormPendidikan,
   FormTentang,
   FormLayanan,
-  FormKeunggulan,
 } from "../../components/Perusahaan/FormInti/FormTentang";
 import {
   FormPatnerClient,
@@ -24,6 +22,19 @@ import PerusahaanSejenis from "../../components/Perusahaan/PerusahaanSejenis";
 import FollowersPerusahaan from "../../components/Perusahaan/FollowersPerusahaan";
 import Karyawan from "../../components/Perusahaan/Karyawan";
 import SumberInformasiDropdown from "../../components/Perusahaan/SumberInformasiDropdown";
+import { useRef } from "react";
+import EditProfile from "../../components/Perusahaan/EditProfile";
+import Aktivitas from "../../components/Perusahaan/Aktivitas";
+import {
+  fetchByUserId,
+  getCurrentUserId,
+  uploadImageToSupabase,
+  subscribeToTable,
+} from "../../../model/userModel";
+import { supabase } from "../../../supabaseClient";
+import GeneralInformation from "../../components/Perusahaan/UI_Profile_Perusahaan/GeneralInformation";
+import Tentang from "../../components/Perusahaan/UI_Profile_Perusahaan/Tentang";
+import Sejarah_Perusahaan from "../../components/Perusahaan/UI_Profile_Perusahaan/Sejarah_Perusahaan";
 export default function Profile() {
   const [isIntiOpen, setIntiOpen] = useState(true);
   const [isInfoLainOpen, setInfoLainOpen] = useState(false);
@@ -32,27 +43,117 @@ export default function Profile() {
   const [showMoreActivities, setShowMoreActivities] = useState(false);
   const [showMoreSkills, setShowMoreSkills] = useState(false);
   const [modalIsOpen, setIsOpen] = useState(false);
+  const [modal2IsOpen, setIs2Open] = useState(false);
+  const [modalAktivitas, setModalAktivitas] = useState(false);
+  const [preview, setPreview] = useState(null);
+  const navigate = useNavigate();
+  const fileInputRef = useRef(null);
 
-  const courses = [
-    {
-      id: 1,
-      title: "Lorem ipsum dolor sit amet",
-      views: "72,450 viewers",
-      img: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/02e22e5f-d524-4e5d-8377-5cfb240376ab.png",
-    },
-    {
-      id: 2,
-      title: "Lorem ipsum dolor sit amet",
-      views: "4,658 viewers",
-      img: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/071ec918-6313-4ad9-993c-1ff5264f72ca.png",
-    },
-    {
-      id: 3,
-      title: "Lorem ipsum dolor sit amet",
-      views: "31,296 viewers",
-      img: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/12ba96d0-437e-4f62-924b-eb969f2d7682.png",
-    },
-  ];
+  function LoadingOverlay() {
+    return (
+      <div className="z-10 absolute inset-0 flex justify-center items-center bg-white/70 backdrop-blur-sm">
+        <div className="border-4 border-indigo-600 border-t-transparent rounded-full w-12 h-12 animate-spin" />
+      </div>
+    );
+  }
+  function useFetchByUserId() {
+    const [data, setData] = useState({
+      dataProfileUser: null,
+      deskProfile: null,
+      DataSejarahPerusahaan: null,
+    });
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+      let profileSub, deskSub, sejarahSub;
+      let isMounted = true;
+
+      const fetchData = async () => {
+        setLoading(true);
+        try {
+          const userId = await getCurrentUserId();
+          if (!userId) throw new Error("User ID tidak ditemukan.");
+
+          const [profileRes, deskRes, deskSejarah] = await Promise.all([
+            fetchByUserId(userId, "Profile_user"),
+            fetchByUserId(userId, "Desk_profile_perusahaan"),
+            fetchByUserId(userId, "Sejarah_Perusahaan"),
+          ]);
+
+          if (isMounted) {
+            setData({
+              dataProfileUser: profileRes?.[0] || null,
+              deskProfile: deskRes?.[0] || null,
+              DataSejarahPerusahaan: deskSejarah?.[0] || null,
+            });
+          }
+        } catch (err) {
+          console.error("Gagal fetch data:", err.message);
+        } finally {
+          if (isMounted) setLoading(false);
+        }
+      };
+
+      const setupRealtime = async () => {
+        const userId = await getCurrentUserId();
+        if (!userId) return;
+
+        // Setiap tabel harus disubscribe hanya sekali
+        profileSub = subscribeToTable("Profile_user", userId, fetchData);
+
+        deskSub = subscribeToTable(
+          "Desk_profile_perusahaan",
+          userId,
+          fetchData
+        );
+        sejarahSub = subscribeToTable("Sejarah_Perusahaan", userId, fetchData);
+      };
+
+      fetchData();
+      setupRealtime();
+
+      return () => {
+        isMounted = false;
+        if (profileSub) supabase.removeChannel(profileSub);
+        if (deskSub) supabase.removeChannel(deskSub);
+        if (sejarahSub) supabase.removeChannel(sejarahSub);
+      };
+    }, []);
+
+    return { ...data, loading };
+  }
+
+  const handleImageChange = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    const userId = await getCurrentUserId(); // Pastikan kamu punya ini
+    const imageUrl = await uploadImageToSupabase(file, userId);
+
+    if (imageUrl) {
+      // Simpan URL ke DB
+      const { error } = await supabase
+        .from("Profile_user")
+        .update({ foto_profil: imageUrl })
+        .eq("user_id", userId);
+
+      if (error) {
+        console.error("Gagal update profile:", error.message);
+      } else {
+        setPreview(imageUrl); // Update preview
+        alert("Foto profil berhasil diperbarui!");
+      }
+    }
+  };
+
+  const handleImageClick = () => {
+    fileInputRef.current.click(); // klik file input tersembunyi
+  };
+  const { deskProfile, dataProfileUser, loading, DataSejarahPerusahaan } =
+    useFetchByUserId();
+
+  if (loading) return <LoadingOverlay />;
+  // if (!dataProfileUser || !deskProfile) return <p>Tidak ada data</p>;
 
   return (
     <div className="gap-8 grid grid-cols-1 md:grid-cols-3 bg-gray-50 mx-auto px-4 py-8 max-w-[1440px] min-h-screen font-sans text-gray-900">
@@ -63,22 +164,49 @@ export default function Profile() {
           {/* Profile Image */}
           <div className="flex-shrink-0">
             <img
-              src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/9e63b33f-5d83-4f37-859a-604fe0eb6d2c.png"
-              alt="Profile picture of Username"
-              className="shadow-lg border-4 border-white rounded-full w-24 h-24 object-cover"
+              src={
+                preview ||
+                dataProfileUser?.foto_profil ||
+                "https://via.placeholder.com/150?text=Profile"
+              }
+              alt="Foto Profile"
+              onClick={handleImageClick}
+              className="hover:opacity-80 shadow-lg border-4 border-white rounded-full w-32 h-32 object-cover transition duration-200 cursor-pointer"
+            />
+
+            <input
+              type="file"
+              accept="image/*"
+              onChange={handleImageChange}
+              ref={fileInputRef}
+              style={{ display: "none" }}
             />
           </div>
           {/* Profile Info */}
+
           <div className="flex flex-col flex-grow justify-center md:text-left text-center">
-            <h1 className="mb-1 font-semibold text-2xl">Username</h1>{" "}
+            <h1 className="mb-1 font-semibold text-2xl">
+              {dataProfileUser?.Nama_Perusahaan ||
+                "Nama perusahaan belum tersedia"}
+            </h1>{" "}
             {/* Ganti dengan data dari user */}
             <p className="mb-2 font-medium text-gray-600 text-sm">
-              IT Specialist {/* Ganti dengan data dari Perusahaan */}
+              CEO : {dataProfileUser?.nama || " nama belum tersedia"}{" "}
+            </p>
+            <p className="mb-2 font-medium text-gray-600 text-sm">
+              {dataProfileUser?.Moto_Profesional ||
+                " Moto Profesional belum tersedia"}{" "}
+            </p>
+            <p className="mb-1 max-w-lg text-gray-600 text-sm">
+              Website URL :{" "}
+              {dataProfileUser?.Website_Perusahaan ||
+                " Website Perusahaan belum tersedia"}{" "}
             </p>
             <p className="mb-4 max-w-lg text-gray-600 text-sm">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
-              dapibus eros eu vehicula interdum.{" "}
-              {/* Ganti dengan data dari Perusahaan */}
+              {" "}
+              {dataProfileUser?.Lokasi || " Lokasi belum tersedia"} |{" "}
+              {dataProfileUser?.Nomor_Telepon_Perusahaan ||
+                " Nomor_Telepon_Perusahaan belum tersedia"}{" "}
             </p>
             {/* Buttons */}
             <div className="flex flex-wrap justify-center md:justify-start gap-3">
@@ -96,8 +224,9 @@ export default function Profile() {
                 type="button"
                 className="flex items-center space-x-2 bg-blue-100 hover:bg-blue-200 px-4 py-2 rounded-md font-semibold text-blue-700 text-sm transition"
                 aria-label="Send a message to Username"
+                onClick={() => setIs2Open(true)}
               >
-                <span>Sumber Informasi</span>
+                <span>Edit Profile</span>
               </button>
               <button
                 type="button"
@@ -111,41 +240,18 @@ export default function Profile() {
             </div>
           </div>
         </section>
+
         {/* General Information */}
-        <section className="bg-white shadow p-4 rounded-lg">
-          <h2 className="mb-2 font-semibold text-lg">Disarankan Untuk Anda </h2>
-          <span className="flex justify-baseline mb-2">
-            <p className="mt-1 mr-2 text-gray-500">
-              <AiFillEye />
-            </p>
-            <h4 className="mt-0 mb-2 font-semibold text-gray-500"> Pribadi</h4>
-          </span>
-          <div className="flex justify-between text-gray-600">
-            <span className="flex justify-baseline">
-              <p className="mt-1 mr-2 text-500 text-3xl">
-                {" "}
-                <AiOutlineUsergroupAdd />
-              </p>
-              <p className="mt-1 text-gray-700 text-sm">112 Kunjungan Profil</p>
-            </span>
-            <span className="flex justify-baseline">
-              <p className="mt-1 mr-2 text-gray-400 text-3xl">
-                {" "}
-                <BsFillBarChartFill />{" "}
-              </p>
-              <p className="mt-1 text-gray-700 text-sm">0 Tanyangan Posting</p>
-            </span>
-            <span className="flex justify-baseline">
-              <p className="mt-1 mr-2 text-gray-600 text-3xl">
-                {" "}
-                <BiSearchAlt />
-              </p>
-              <p className="mt-1 text-gray-600 text-sm">
-                3 Tampilan dalam hasil pencarian
-              </p>
-            </span>
-          </div>
-        </section>
+        <GeneralInformation />
+
+        {/* Tentang */}
+        {deskProfile && <Tentang data={deskProfile} />}
+
+        {/* Sejarah Perusahaan */}
+        {DataSejarahPerusahaan && (
+          <Sejarah_Perusahaan data={DataSejarahPerusahaan} />
+        )}
+
         {/* Actions */}
         <section className="bg-white shadow p-4 rounded-lg">
           <span className="flex justify-between">
@@ -154,8 +260,12 @@ export default function Profile() {
               type="button"
               className="flex items-center bg-blue-200 hover:bg-blue-300 text-shadow-white px-4 rounded-md font-semibold text-sm transition"
               aria-label="More actions"
+              onClick={() => {
+                setModalAktivitas(true);
+                setActiveForm("AktivitasModal");
+              }}
             >
-              <span className="text-base material-icons">Tambah Aktivitas</span>
+              Tambah Aktivitas
             </button>
           </span>
 
@@ -263,8 +373,26 @@ export default function Profile() {
             </span>
           </button>
         </section>
+        {/* MODAL 2 */}
+        <EditProfile
+          modal2isOpen={modal2IsOpen}
+          onCancel={() => setIs2Open(false)}
+          onSaved={() => {
+            toast.success("Data berhasil disimpan!");
+            setActiveForm(null);
+            navigate("/DashboardPerusahaan/profile");
+          }}
+        />
+        {/* MODAL 3*/}
+        <Aktivitas
+          modalAktivitas={modalAktivitas}
+          setModalAktivitas={setModalAktivitas}
+          activeForm={activeForm}
+          setActiveForm={setActiveForm}
+        />
 
-        {/* MODAL */}
+        {/* MODAL  1 */}
+
         <Modal
           isOpen={modalIsOpen}
           onRequestClose={() => setIsOpen(false)}
@@ -308,29 +436,27 @@ export default function Profile() {
                         mungkin Anda kenal
                       </p>
                       <ul className="space-y-3 font-medium text-blue-700 text-sm">
-                        <li
-                          className="pt-2 border-t cursor-pointer"
-                          onClick={() => setActiveForm("tentang")}
-                        >
-                          Tambahkan tentang
-                        </li>
-                        <li
-                          className="pt-2 border-t cursor-pointer"
-                          onClick={() => setActiveForm("sejarah")}
-                        >
-                          Tambahkan sejarah perusahaan
-                        </li>
+                        {!deskProfile && (
+                          <li
+                            className="pt-2 border-t cursor-pointer"
+                            onClick={() => setActiveForm("tentang")}
+                          >
+                            Tambahkan tentang
+                          </li>
+                        )}
+                        {!DataSejarahPerusahaan && (
+                          <li
+                            className="pt-2 border-t cursor-pointer"
+                            onClick={() => setActiveForm("sejarah")}
+                          >
+                            Tambahkan sejarah perusahaan
+                          </li>
+                        )}
                         <li
                           className="pt-2 border-t cursor-pointer"
                           onClick={() => setActiveForm("layanan")}
                         >
                           Tambahkan layanan atau produk
-                        </li>{" "}
-                        <li
-                          className="pt-2 border-t cursor-pointer"
-                          onClick={() => setActiveForm("keunggulan")}
-                        >
-                          Tambahkan keunggulan perusahaan
                         </li>{" "}
                       </ul>
                     </div>
@@ -394,12 +520,12 @@ export default function Profile() {
                         >
                           Tambahkan Legalitas Perusahaan
                         </li>
-                        <li
+                        {/* <li
                           className="pt-2 border-t cursor-pointer"
                           onClick={() => setActiveForm("StrukturOrganisasi")}
                         >
                           Struktur Organisasi
-                        </li>
+                        </li> */}
                       </ul>
                     </div>
                   </div>
@@ -409,49 +535,93 @@ export default function Profile() {
 
               {/* Form  Tentang */}
               {activeForm === "tentang" && (
-                <FormTentang onCancel={() => setActiveForm(null)} />
+                <FormTentang
+                  onCancel={() => setActiveForm(null)}
+                  onSaved={() => {
+                    toast.success("Data berhasil disimpan!");
+                    setActiveForm(null);
+                    navigate("/DashboardPerusahaan/profile");
+                  }}
+                />
               )}
 
               {/* Form  FormPendidikan */}
               {activeForm === "sejarah" && (
-                <FormPendidikan onCancel={() => setActiveForm(null)} />
+                <FormPendidikan
+                  onCancel={() => setActiveForm(null)}
+                  onSaved={() => {
+                    toast.success("Data berhasil disimpan!");
+                    setActiveForm(null);
+                    navigate("/DashboardPerusahaan/profile");
+                  }}
+                />
               )}
               {/* Form  Form Layanan */}
               {activeForm === "layanan" && (
-                <FormLayanan onCancel={() => setActiveForm(null)} />
+                <FormLayanan
+                  onCancel={() => setActiveForm(null)}
+                  onSaved={() => {
+                    toast.success("Data berhasil disimpan!");
+                    setActiveForm(null);
+                    navigate("/DashboardPerusahaan/profile");
+                  }}
+                />
               )}
-              {/* Form  Form Keunggulan perusahaan  */}
-              {activeForm === "keunggulan" && (
-                <FormKeunggulan onCancel={() => setActiveForm(null)} />
-              )}
-              {/*  =================================================== */}
 
               {/* ACTIVE FORM BAGIAN SOROTAN PERUSAHAAN  */}
               {/* Form  penghargaan */}
               {activeForm === "penghargaan" && (
-                <FormPenghargaan onCancel={() => setActiveForm(null)} />
+                <FormPenghargaan
+                  onCancel={() => setActiveForm(null)}
+                  onSaved={() => {
+                    toast.success("Data berhasil disimpan!");
+                    setActiveForm(null);
+                    navigate("/DashboardPerusahaan/profile");
+                  }}
+                />
               )}
 
               {/* Form  sertifikat  */}
               {activeForm === "sertifikasi" && (
-                <FormSertifikasi onCancel={() => setActiveForm(null)} />
+                <FormSertifikasi
+                  onCancel={() => setActiveForm(null)}
+                  onSaved={() => {
+                    toast.success("Data berhasil disimpan!");
+                    setActiveForm(null);
+                    navigate("/DashboardPerusahaan/profile");
+                  }}
+                />
               )}
               {/* Form  patner client */}
               {activeForm === "partner" && (
-                <FormPatnerClient onCancel={() => setActiveForm(null)} />
+                <FormPatnerClient
+                  onCancel={() => setActiveForm(null)}
+                  onSaved={() => {
+                    toast.success("Data berhasil disimpan!");
+                    setActiveForm(null);
+                    navigate("/DashboardPerusahaan/profile");
+                  }}
+                />
               )}
 
               {/*  =================================================== */}
               {/* ACTIVE FORM INFORMASI LAINNYA  */}
               {/* Form  Legalitas */}
               {activeForm === "legalitas" && (
-                <FormLegalitas onCancel={() => setActiveForm(null)} />
+                <FormLegalitas
+                  onCancel={() => setActiveForm(null)}
+                  onSaved={() => {
+                    toast.success("Data berhasil disimpan!");
+                    setActiveForm(null);
+                    navigate("/DashboardPerusahaan/profile");
+                  }}
+                />
               )}
 
-              {/* Struktur Organisasi  */}
+              {/* Struktur Organisasi 
               {activeForm === "StrukturOrganisasi" && (
                 <FormStrukturOrganisasi onCancel={() => setActiveForm(null)} />
-              )}
+              )} */}
 
               {/*  =================================================== */}
             </div>

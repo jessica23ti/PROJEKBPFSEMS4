@@ -1,11 +1,11 @@
 import React from "react";
 
-export default function TestimonialCard({ text, name, role, imageAlt }) {
+export default function TestimonialCard({ text, name, role, imageAlt, imageUrl }) {
   return (
-    <div className="bg-white shadow-md rounded-xl p-6 text-center flex flex-col items-center">
+    <div className="bg-white shadow-md rounded-xl p-6 text-center flex flex-col items-center transform transition-transform duration-300 ease-in-out hover:-translate-y-2 hover:shadow-xl">
       <div className="w-24 h-24 rounded-full overflow-hidden mb-4">
         <img
-          src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c1e4f866-b3e8-4057-8c5c-994c480ba242.png"
+          src={imageUrl}
           alt={imageAlt}
           loading="lazy"
           className="w-full h-full object-cover"

@@ -1,0 +1,22 @@
+export const bidangPerusahaan = [
+  "Teknologi Informasi",
+  "Kesehatan & Farmasi",
+  "Pendidikan",
+  "Keuangan & Perbankan",
+  "Industri Manufaktur",
+  "Konstruksi & Properti",
+  "Transportasi & Logistik",
+  "Makanan & Minuman",
+  "Retail & E-commerce",
+  "Telekomunikasi",
+  "Media & Hiburan",
+  "Pertambangan & Energi",
+  "Agrikultur & Perkebunan",
+  "Pemerintahan & Layanan Publik",
+  "Hukum & Konsultasi",
+  "Pariwisata & Perhotelan",
+  "Fashion & Gaya Hidup",
+  "Organisasi Nirlaba",
+  "Keamanan & Pertahanan",
+  "Lingkungan & Keberlanjutan"
+];

@@ -27,7 +27,7 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen }) {
   }, [sidebarExpanded]);
 
   const menuClass = ({ isActive }) =>
-    `flex items-center p-3 rounded-lg transition-colors ${
+    `flex items-center sp-3 rounded-lg transition-colors ${
       isActive
         ? "bg-violet-100 text-violet-600 font-medium"
         : "text-gray-600 hover:bg-gray-100"
@@ -61,8 +61,8 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen }) {
               <MdClose size={24} />
             </button>
             <NavLink to="/DashboardPerusahaan" className="block">
-              <div className="flex justify-center items-center bg-violet-500 rounded-md w-8 h-8 font-bold text-white">
-                L
+              <div className="flex justify-center items-center bg-violet-500 rounded w-8 font-bold text-white">
+                JOB
               </div>
             </NavLink>
           </div>
@@ -80,7 +80,10 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen }) {
               </li>
 
               <li>
-                <NavLink to="/TablePelamar" className={menuClass}>
+                <NavLink
+                  to="/DashboardPerusahaan/table-pelamar"
+                  className={menuClass}
+                >
                   <MdInbox size={20} />
                   <span className={`ml-3 ${!sidebarExpanded && "lg:hidden"}`}>
                     Table Pelamar
@@ -91,7 +94,7 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen }) {
               <li>
                 {/* Elemen <li> untuk item daftar menu */}
                 <NavLink
-                  to="/TablePerusahaan" // Path tujuan saat menu diklik
+                  to="/DashboardPerusahaan/table-perusahaan" // Path tujuan saat menu diklik
                   className={menuClass} // Menggunakan fungsi menuClass untuk styling dinamis
                 >
                   {/* Icon Calendar dari react-icons */}
@@ -110,7 +113,10 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen }) {
               </li>
 
               <li>
-                <NavLink to="/Profile" className={menuClass}>
+                <NavLink
+                  to="/DashboardPerusahaan/profile"
+                  className={menuClass}
+                >
                   <MdSettings size={20} />
                   <span className={`ml-3 ${!sidebarExpanded && "lg:hidden"}`}>
                     Profile
@@ -118,7 +124,10 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen }) {
                 </NavLink>
               </li>
               <li>
-                <NavLink to="/Pengaturan" className={menuClass}>
+                <NavLink
+                  to="/DashboardPerusahaan/pengaturan"
+                  className={menuClass}
+                >
                   <MdSettings size={20} />
                   <span className={`ml-3 ${!sidebarExpanded && "lg:hidden"}`}>
                     Pengaturan

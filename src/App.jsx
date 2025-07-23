@@ -1,6 +1,7 @@
-import React, { useEffect } from "react";
-import { Routes, Route, useLocation } from "react-router-dom";
-
+import React, { useEffect, useState } from "react";
+import { Routes, Route, useLocation, useNavigate } from "react-router-dom";
+import { supabase } from "../supabaseClient";
+import { ToastContainer } from "react-toastify";
 import "./css/style.css";
 import "./charts/ChartjsConfig";
 
@@ -25,45 +26,126 @@ const ResetPassword = React.lazy(() => import("./pages/Auth/ResetPassword"));
 const ProfilGuest = React.lazy(() => import("./pages/ProfileGuest"));
 
 const JobDetail = React.lazy(() => import("./components/Guest/JobDetail")); // ✅ Tambahkan ini
-
+const UpdatePassword = React.lazy(() => import("./pages/Auth/UpdatePassword")); // ✅ Tambahkan ini
 
 function App() {
   const location = useLocation();
+  const navigate = useNavigate();
+  const [initialChecked, setInitialChecked] = useState(false); // ⬅️ agar router tidak flicker
 
+  /* ------------------------------------------------------------------
+     Scroll to top on route change (tetap seperti kode Anda semula)
+  ------------------------------------------------------------------ */
   useEffect(() => {
-    document.querySelector("html").style.scrollBehavior = "auto";
+    document.documentElement.style.scrollBehavior = "auto";
     window.scroll({ top: 0 });
-    document.querySelector("html").style.scrollBehavior = "";
+    document.documentElement.style.scrollBehavior = "";
   }, [location.pathname]);
 
+  /* ------------------------------------------------------------------
+     Cek session pertama + listener Supabase
+  ------------------------------------------------------------------ */
+  useEffect(() => {
+    // 1) Cek session saat first render
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      handleSession(session);
+      setInitialChecked(true);
+    });
+
+    // 2) Listener realtime token refresh / sign‑in / sign‑out
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      handleSession(session);
+    });
+
+    return () => subscription.unsubscribe();
+  }, [location.pathname]); // ← depend on pathname, bukan navigate
+
+  /* ------------------------------------------------------------------
+     Arahkan sesuai role — hanya jika path belum cocok
+  ------------------------------------------------------------------ */
+  const handleSession = async (session) => {
+    if (!session) return;
+
+    // Ambil role user
+    const { data: profile, error } = await supabase
+      .from("Profile_user")
+      .select("role")
+      .eq("user_id", session.user.id)
+      .single();
+
+    if (error) {
+      console.error("Fetch role error:", error.message);
+      return;
+    }
+
+    const nowPath = location.pathname; // ← path saat ini
+
+    if (profile?.role === "Recruiter") {
+      // Sudah di jalur recruiter?
+      if (!nowPath.startsWith("/DashboardPerusahaan")) {
+        navigate("/DashboardPerusahaan", { replace: true });
+      }
+    } else {
+      // Role pelamar → pastikan bukan di jalur recruiter
+      if (nowPath.startsWith("/DashboardPerusahaan")) {
+        navigate("/", { replace: true });
+      }
+    }
+  };
+
+  /* ------------------------------------------------------------------
+     Jangan render <Routes> sebelum pengecekan pertama selesai
+  ------------------------------------------------------------------ */
+  if (!initialChecked) return null;
   return (
     <>
       <Routes>
         {/* Route untuk layout Perusahaan */}
-        <Route element={<Perusahaan />}>
-          <Route path="/DashboardPerusahaan" element={<Dashboard />} />
-          <Route path="/TablePerusahaan" element={<TablePerusahaan />} />
-          <Route path="/TablePelamar" element={<TablePelamar />} />
-          <Route path="/Profile" element={<Profile />} />
-          <Route path="/Pengaturan" element={<Pengaturan />} />
+        {/* ==== Layout Recruiter ==== */}
+        <Route path="/DashboardPerusahaan" element={<Perusahaan />}>
+          {/* /DashboardPerusahaan  →  Dashboard */}
+          <Route index element={<Dashboard />} />
+
+          {/* /DashboardPerusahaan/table-perusahaan */}
+          <Route path="table-perusahaan" element={<TablePerusahaan />} />
+
+          {/* /DashboardPerusahaan/table-pelamar */}
+          <Route path="table-pelamar" element={<TablePelamar />} />
+
+          {/* /DashboardPerusahaan/profile */}
+          <Route path="profile" element={<Profile />} />
+
+          {/* /DashboardPerusahaan/pengaturan */}
+          <Route path="pengaturan" element={<Pengaturan />} />
         </Route>
 
         {/* Route untuk layout Guest */}
         <Route element={<Guest />}>
           <Route path="/" element={<GuestHome />} />
-          <Route path="/job/:id" element={<JobDetail />} /> {/* ✅ Ini route untuk halaman detail */}
+          <Route path="/job/:id" element={<JobDetail />} />
         </Route>
 
         <Route element={<DashboardGuest />}>
           <Route path="/ProfilGuest" element={<ProfilGuest />} />
         </Route>
 
-
         {/* Route auth */}
         <Route path="/Login" element={<Login />} />
         <Route path="/SignUp" element={<SignUp />} />
         <Route path="/ResetPass" element={<ResetPassword />} />
+        <Route path="/update-password" element={<UpdatePassword />} />
       </Routes>
+      <ToastContainer
+        position="top-right"
+        autoClose={3000}
+        hideProgressBar={false}
+        newestOnTop
+        closeOnClick
+        pauseOnHover
+        draggable
+      />
     </>
   );
 }

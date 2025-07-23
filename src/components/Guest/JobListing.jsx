@@ -16,18 +16,14 @@ export default function JobListing() {
 
   const handleCategoryChange = (category) => {
     setSelectedCategories((prev) =>
-      prev.includes(category)
-        ? prev.filter((c) => c !== category)
-        : [...prev, category]
+      prev.includes(category) ? prev.filter((c) => c !== category) : [...prev, category]
     );
     setCurrentPage(1);
   };
 
   const handleLocationChange = (location) => {
     setSelectedLocations((prev) =>
-      prev.includes(location)
-        ? prev.filter((l) => l !== location)
-        : [...prev, location]
+      prev.includes(location) ? prev.filter((l) => l !== location) : [...prev, location]
     );
     setCurrentPage(1);
   };
@@ -36,13 +32,8 @@ export default function JobListing() {
     .filter((job) => {
       const titleMatch = job.title.toLowerCase().includes(searchFilter.title.toLowerCase());
       const locationMatch = job.location.toLowerCase().includes(searchFilter.location.toLowerCase());
-
-      const categoryMatch =
-        selectedCategories.length === 0 || selectedCategories.includes(job.category);
-
-      const locationCheckboxMatch =
-        selectedLocations.length === 0 || selectedLocations.includes(job.location);
-
+      const categoryMatch = selectedCategories.length === 0 || selectedCategories.includes(job.category);
+      const locationCheckboxMatch = selectedLocations.length === 0 || selectedLocations.includes(job.location);
       return (
         (!searchFilter.title || titleMatch) &&
         (!searchFilter.location || locationMatch) &&
@@ -77,20 +68,23 @@ export default function JobListing() {
   };
 
   return (
-    <div className='w-full px-18 2xl:px-20 py-10 mx-auto' style={{
-          background: `linear-gradient(to top,
-        rgba(190, 172, 249, 0.5) 25%,
-        rgba(158, 141, 252, 0.63) 37%,
-        rgba(126, 111, 255, 0.75) 49%,
-        rgba(110, 119, 243, 0.88) 63%,
-        rgba(94, 114, 245, 0.94) 75%,
-        rgba(41, 84, 231, 1) 100%)`,
-        }}>
-      <div className='flex flex-col lg:flex-row gap-8'>
-        {/* Sidebar kiri */}
-        <aside className='w-full lg:w-1/4 bg-gradient-to-r from-white/40 to-gray-300/20 backdrop-blur-lg border border-white/20 shadow-lg p-6 rounded-lg h-fit'>
-          <h4 className='font-medium text-lg pb-4 text-white'>Search by Categories</h4>
-          <ul className='space-y-4 text-gray-700'>
+    <div
+      className="w-full px-18 2xl:px-20 py-10 mx-auto"
+      style={{
+        background: `linear-gradient(to top,
+          rgba(190, 172, 249, 0.5) 25%,
+          rgba(158, 141, 252, 0.63) 37%,
+          rgba(126, 111, 255, 0.75) 49%,
+          rgba(110, 119, 243, 0.88) 63%,
+          rgba(94, 114, 245, 0.94) 75%,
+          rgba(41, 84, 231, 1) 100%)`,
+      }}
+    >
+      <div className="flex flex-col lg:flex-row gap-8">
+        {/* Sidebar */}
+        <aside className="w-full lg:w-1/4 bg-gradient-to-r from-white/40 to-gray-300/20 backdrop-blur-lg border border-white/20 shadow-lg p-6 h-fit rounded-lg">
+          <h4 className="font-medium text-lg pb-4 text-white">Search by Categories</h4>
+          <ul className="space-y-4 text-white">
             {JobCategories.map((category, index) => (
               <li key={index} className="flex gap-3 items-center">
                 <input
@@ -156,18 +150,12 @@ export default function JobListing() {
             <h2 className="text-white text-2xl font-semibold mb-2">Latest jobs</h2>
             <p className="text-white mb-6">Get your desired job from top companies</p>
 
-            {/* Grid layout with equal-height cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
               {currentJobs.map((job) => (
-                <JobCard
-                  key={job.id}
-                  {...job}
-                  onClick={() => handleCardClick(job.id)}
-                />
+                <JobCard key={job.id} {...job} onClick={() => handleCardClick(job.id)} />
               ))}
             </div>
 
-            {/* Pagination */}
             {totalPages > 1 && (
               <div className="flex justify-center mt-10 space-x-2">
                 <button

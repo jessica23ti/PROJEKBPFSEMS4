@@ -13,7 +13,7 @@ export default function JobCard({
   return (
     <div onClick={onClick} className="cursor-pointer h-full">
       <article
-        className="h-full min-h-[280px] flex flex-col justify-between py-5 px-5 bg-gradient-to-r from-white/40 to-gray-300/20 backdrop-blur-lg rounded-lg border border-white/20 shadow-lg"
+        className="h-full min-h-[280px] flex flex-col justify-between py-5 px-5 bg-gradient-to-r from-white/40 to-gray-300/20 backdrop-blur-lg rounded-lg border border-white/20 shadow-lg transform transition-transform duration-300 ease-in-out hover:-translate-y-2 hover:shadow-2xl"
         role="article"
         tabIndex="0"
         aria-label={`Job opening: ${title} at ${company}`}

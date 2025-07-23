@@ -3,7 +3,6 @@ import { bidangPerusahaan } from "./bidangPerusahaan";
 import { toast } from "react-toastify";
 import { getCurrentUserId } from "../../../../model/userModel"; //  ini cara importnya
 import { supabase } from "../../../../supabaseClient";
-
 export const handleInputChange = (e, setState) => {
   const { name, value } = e.target;
   setState((prev) => ({
@@ -79,7 +78,8 @@ export const handleSubmitUniversal = async ({
 export const FormTentang = ({ onSaved, onCancel }) => {
   const [error, setError] = useState("");
   const [dataForm, setDataForm] = useState({});
-  const [loading, setLoading] = useState(false); // ✅ boolean, bukan string
+  const [loading, setLoading] = useState(false);
+
   const handleSubmit = (e) =>
     handleSubmitUniversal({
       e,
@@ -95,9 +95,7 @@ export const FormTentang = ({ onSaved, onCancel }) => {
       <div className="px-6 py-4 w-full">
         {" "}
         {/* Padding horizontal biar rapi */}
-        <h3 className="mb-2 font-semibold text-gray-800">
-          Form Tambah Tentang
-        </h3>
+        <h3 className="mb-2 font-semibold text-gray-800">Form Tentang </h3>
         <form className="w-full" onSubmit={handleSubmit}>
           <textarea
             rows="6"
@@ -144,7 +142,6 @@ export const FormTentang = ({ onSaved, onCancel }) => {
           </div>
         </form>
       </div>
-      ;
     </>
   );
 };

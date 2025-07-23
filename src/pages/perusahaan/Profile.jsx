@@ -1,11 +1,9 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import Modal from "react-modal";
 import { toast } from "react-toastify";
 import { useNavigate } from "react-router-dom";
 // Icons (gabung berdasarkan library)
-import { BsFillBarChartFill, BsChevronUp, BsChevronDown } from "react-icons/bs";
-import { BiSearchAlt } from "react-icons/bi";
-import { AiOutlineUsergroupAdd, AiFillEye } from "react-icons/ai";
+import { BsChevronUp, BsChevronDown } from "react-icons/bs";
 import {
   // FormStrukturOrganisasi,
   FormLegalitas,
@@ -31,9 +29,12 @@ import {
   fetchByUserId,
   getCurrentUserId,
   uploadImageToSupabase,
+  subscribeToTable,
 } from "../../../model/userModel";
 import { supabase } from "../../../supabaseClient";
-
+import GeneralInformation from "../../components/Perusahaan/UI_Profile_Perusahaan/GeneralInformation";
+import Tentang from "../../components/Perusahaan/UI_Profile_Perusahaan/Tentang";
+import Sejarah_Perusahaan from "../../components/Perusahaan/UI_Profile_Perusahaan/Sejarah_Perusahaan";
 export default function Profile() {
   const [isIntiOpen, setIntiOpen] = useState(true);
   const [isInfoLainOpen, setInfoLainOpen] = useState(false);
@@ -45,29 +46,83 @@ export default function Profile() {
   const [modal2IsOpen, setIs2Open] = useState(false);
   const [modalAktivitas, setModalAktivitas] = useState(false);
   const [preview, setPreview] = useState(null);
-  const [dataProfileUser, setData] = useState(null);
-
-  useEffect(() => {
-    const fetchData = async () => {
-      const userId = await getCurrentUserId();
-      if (!userId) {
-        console.warn("User belum login");
-        return;
-      }
-
-      const data = await fetchByUserId(userId, "Profile_user");
-      if (data?.length > 0) {
-        setData(data[0]);
-      } else {
-        console.warn("Data profile tidak ditemukan");
-      }
-    };
-
-    fetchData();
-  }, []);
-
   const navigate = useNavigate();
   const fileInputRef = useRef(null);
+
+  function LoadingOverlay() {
+    return (
+      <div className="z-10 absolute inset-0 flex justify-center items-center bg-white/70 backdrop-blur-sm">
+        <div className="border-4 border-indigo-600 border-t-transparent rounded-full w-12 h-12 animate-spin" />
+      </div>
+    );
+  }
+  function useFetchByUserId() {
+    const [data, setData] = useState({
+      dataProfileUser: null,
+      deskProfile: null,
+      DataSejarahPerusahaan: null,
+    });
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+      let profileSub, deskSub, sejarahSub;
+      let isMounted = true;
+
+      const fetchData = async () => {
+        setLoading(true);
+        try {
+          const userId = await getCurrentUserId();
+          if (!userId) throw new Error("User ID tidak ditemukan.");
+
+          const [profileRes, deskRes, deskSejarah] = await Promise.all([
+            fetchByUserId(userId, "Profile_user"),
+            fetchByUserId(userId, "Desk_profile_perusahaan"),
+            fetchByUserId(userId, "Sejarah_Perusahaan"),
+          ]);
+
+          if (isMounted) {
+            setData({
+              dataProfileUser: profileRes?.[0] || null,
+              deskProfile: deskRes?.[0] || null,
+              DataSejarahPerusahaan: deskSejarah?.[0] || null,
+            });
+          }
+        } catch (err) {
+          console.error("Gagal fetch data:", err.message);
+        } finally {
+          if (isMounted) setLoading(false);
+        }
+      };
+
+      const setupRealtime = async () => {
+        const userId = await getCurrentUserId();
+        if (!userId) return;
+
+        // Setiap tabel harus disubscribe hanya sekali
+        profileSub = subscribeToTable("Profile_user", userId, fetchData);
+
+        deskSub = subscribeToTable(
+          "Desk_profile_perusahaan",
+          userId,
+          fetchData
+        );
+        sejarahSub = subscribeToTable("Sejarah_Perusahaan", userId, fetchData);
+      };
+
+      fetchData();
+      setupRealtime();
+
+      return () => {
+        isMounted = false;
+        if (profileSub) supabase.removeChannel(profileSub);
+        if (deskSub) supabase.removeChannel(deskSub);
+        if (sejarahSub) supabase.removeChannel(sejarahSub);
+      };
+    }, []);
+
+    return { ...data, loading };
+  }
+
   const handleImageChange = async (e) => {
     const file = e.target.files[0];
     if (!file) return;
@@ -94,13 +149,11 @@ export default function Profile() {
   const handleImageClick = () => {
     fileInputRef.current.click(); // klik file input tersembunyi
   };
+  const { deskProfile, dataProfileUser, loading, DataSejarahPerusahaan } =
+    useFetchByUserId();
 
-  const handleFileChange = (e) => {
-    const file = e.target.files[0];
-    if (file) {
-      setPreview(URL.createObjectURL(file));
-    }
-  };
+  if (loading) return <LoadingOverlay />;
+  // if (!dataProfileUser || !deskProfile) return <p>Tidak ada data</p>;
 
   return (
     <div className="gap-8 grid grid-cols-1 md:grid-cols-3 bg-gray-50 mx-auto px-4 py-8 max-w-[1440px] min-h-screen font-sans text-gray-900">
@@ -137,6 +190,9 @@ export default function Profile() {
                 "Nama perusahaan belum tersedia"}
             </h1>{" "}
             {/* Ganti dengan data dari user */}
+            <p className="mb-2 font-medium text-gray-600 text-sm">
+              CEO : {dataProfileUser?.nama || " nama belum tersedia"}{" "}
+            </p>
             <p className="mb-2 font-medium text-gray-600 text-sm">
               {dataProfileUser?.Moto_Profesional ||
                 " Moto Profesional belum tersedia"}{" "}
@@ -184,41 +240,18 @@ export default function Profile() {
             </div>
           </div>
         </section>
+
         {/* General Information */}
-        <section className="bg-white shadow p-4 rounded-lg">
-          <h2 className="mb-2 font-semibold text-lg">Disarankan Untuk Anda </h2>
-          <span className="flex justify-baseline mb-2">
-            <p className="mt-1 mr-2 text-gray-500">
-              <AiFillEye />
-            </p>
-            <h4 className="mt-0 mb-2 font-semibold text-gray-500"> Pribadi</h4>
-          </span>
-          <div className="flex justify-between text-gray-600">
-            <span className="flex justify-baseline">
-              <p className="mt-1 mr-2 text-500 text-3xl">
-                {" "}
-                <AiOutlineUsergroupAdd />
-              </p>
-              <p className="mt-1 text-gray-700 text-sm">112 Kunjungan Profil</p>
-            </span>
-            <span className="flex justify-baseline">
-              <p className="mt-1 mr-2 text-gray-400 text-3xl">
-                {" "}
-                <BsFillBarChartFill />{" "}
-              </p>
-              <p className="mt-1 text-gray-700 text-sm">0 Tanyangan Posting</p>
-            </span>
-            <span className="flex justify-baseline">
-              <p className="mt-1 mr-2 text-gray-600 text-3xl">
-                {" "}
-                <BiSearchAlt />
-              </p>
-              <p className="mt-1 text-gray-600 text-sm">
-                3 Tampilan dalam hasil pencarian
-              </p>
-            </span>
-          </div>
-        </section>
+        <GeneralInformation />
+
+        {/* Tentang */}
+        {deskProfile && <Tentang data={deskProfile} />}
+
+        {/* Sejarah Perusahaan */}
+        {DataSejarahPerusahaan && (
+          <Sejarah_Perusahaan data={DataSejarahPerusahaan} />
+        )}
+
         {/* Actions */}
         <section className="bg-white shadow p-4 rounded-lg">
           <span className="flex justify-between">
@@ -403,18 +436,22 @@ export default function Profile() {
                         mungkin Anda kenal
                       </p>
                       <ul className="space-y-3 font-medium text-blue-700 text-sm">
-                        <li
-                          className="pt-2 border-t cursor-pointer"
-                          onClick={() => setActiveForm("tentang")}
-                        >
-                          Tambahkan tentang
-                        </li>
-                        <li
-                          className="pt-2 border-t cursor-pointer"
-                          onClick={() => setActiveForm("sejarah")}
-                        >
-                          Tambahkan sejarah perusahaan
-                        </li>
+                        {!deskProfile && (
+                          <li
+                            className="pt-2 border-t cursor-pointer"
+                            onClick={() => setActiveForm("tentang")}
+                          >
+                            Tambahkan tentang
+                          </li>
+                        )}
+                        {!DataSejarahPerusahaan && (
+                          <li
+                            className="pt-2 border-t cursor-pointer"
+                            onClick={() => setActiveForm("sejarah")}
+                          >
+                            Tambahkan sejarah perusahaan
+                          </li>
+                        )}
                         <li
                           className="pt-2 border-t cursor-pointer"
                           onClick={() => setActiveForm("layanan")}

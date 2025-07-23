@@ -45,3 +45,27 @@ export const uploadImageToSupabase = async (file, userId) => {
 
   return publicUrlData.publicUrl;
 };
+export function subscribeToTable(tableName, userId, callback) {
+  return supabase
+    .channel(`${tableName}_changes`)
+    .on(
+      "postgres_changes",
+      {
+        event: "*",
+        schema: "public",
+        table: tableName,
+        filter: `user_id=eq.${userId}`,
+      },
+      callback
+    )
+    .subscribe();
+}
+export async function deleteData(table, condition) {
+  const { data, error } = await supabase.from(table).delete().match(condition);
+
+  if (error) {
+    throw new Error(`Gagal menghapus data dari ${table}: ${error.message}`);
+  }
+
+  return data;
+}

@@ -11,12 +11,12 @@ import {
 import {
   FormPendidikan,
   FormTentang,
-  FormLayanan,
 } from "../../components/Perusahaan/FormInti/FormTentang";
 import {
   FormPatnerClient,
   FormPenghargaan,
   FormSertifikasi,
+  FormLayanan,
 } from "../../components/Perusahaan/FormInti/FormSorotanPerusahaan";
 import PerusahaanSejenis from "../../components/Perusahaan/PerusahaanSejenis";
 import FollowersPerusahaan from "../../components/Perusahaan/FollowersPerusahaan";
@@ -35,6 +35,8 @@ import { supabase } from "../../../supabaseClient";
 import GeneralInformation from "../../components/Perusahaan/UI_Profile_Perusahaan/GeneralInformation";
 import Tentang from "../../components/Perusahaan/UI_Profile_Perusahaan/Tentang";
 import Sejarah_Perusahaan from "../../components/Perusahaan/UI_Profile_Perusahaan/Sejarah_Perusahaan";
+import LayananUI from "../../components/Perusahaan/UI_Profile_Perusahaan/LayananUI";
+import PenghargaanUI from "../../components/Perusahaan/UI_Profile_Perusahaan/PenghargaanUI";
 export default function Profile() {
   const [isIntiOpen, setIntiOpen] = useState(true);
   const [isInfoLainOpen, setInfoLainOpen] = useState(false);
@@ -61,11 +63,13 @@ export default function Profile() {
       dataProfileUser: null,
       deskProfile: null,
       DataSejarahPerusahaan: null,
+      Layanan: null,
+      Penghargaan: null,
     });
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-      let profileSub, deskSub, sejarahSub;
+      let profileSub, deskSub, sejarahSub, LayananSub, PenghargaanSub;
       let isMounted = true;
 
       const fetchData = async () => {
@@ -74,17 +78,22 @@ export default function Profile() {
           const userId = await getCurrentUserId();
           if (!userId) throw new Error("User ID tidak ditemukan.");
 
-          const [profileRes, deskRes, deskSejarah] = await Promise.all([
-            fetchByUserId(userId, "Profile_user"),
-            fetchByUserId(userId, "Desk_profile_perusahaan"),
-            fetchByUserId(userId, "Sejarah_Perusahaan"),
-          ]);
+          const [profileRes, deskRes, deskSejarah, LayananRes, PenghargaanRes] =
+            await Promise.all([
+              fetchByUserId(userId, "Profile_user"),
+              fetchByUserId(userId, "Desk_profile_perusahaan"),
+              fetchByUserId(userId, "Sejarah_Perusahaan"),
+              fetchByUserId(userId, "Layanan"),
+              fetchByUserId(userId, "Penghargaan"),
+            ]);
 
           if (isMounted) {
             setData({
               dataProfileUser: profileRes?.[0] || null,
               deskProfile: deskRes?.[0] || null,
               DataSejarahPerusahaan: deskSejarah?.[0] || null,
+              Layanan: LayananRes || [],
+              Penghargaan: PenghargaanRes || [],
             });
           }
         } catch (err) {
@@ -107,6 +116,8 @@ export default function Profile() {
           fetchData
         );
         sejarahSub = subscribeToTable("Sejarah_Perusahaan", userId, fetchData);
+        LayananSub = subscribeToTable("Layanan", userId, fetchData);
+        PenghargaanSub = subscribeToTable("Penghargaan", userId, fetchData);
       };
 
       fetchData();
@@ -117,6 +128,8 @@ export default function Profile() {
         if (profileSub) supabase.removeChannel(profileSub);
         if (deskSub) supabase.removeChannel(deskSub);
         if (sejarahSub) supabase.removeChannel(sejarahSub);
+        if (LayananSub) supabase.removeChannel(LayananSub);
+        if (PenghargaanSub) supabase.removeChannel(PenghargaanSub);
       };
     }, []);
 
@@ -149,8 +162,14 @@ export default function Profile() {
   const handleImageClick = () => {
     fileInputRef.current.click(); // klik file input tersembunyi
   };
-  const { deskProfile, dataProfileUser, loading, DataSejarahPerusahaan } =
-    useFetchByUserId();
+  const {
+    deskProfile,
+    dataProfileUser,
+    loading,
+    DataSejarahPerusahaan,
+    Layanan,
+    Penghargaan,
+  } = useFetchByUserId();
 
   if (loading) return <LoadingOverlay />;
   // if (!dataProfileUser || !deskProfile) return <p>Tidak ada data</p>;
@@ -251,6 +270,8 @@ export default function Profile() {
         {DataSejarahPerusahaan && (
           <Sejarah_Perusahaan data={DataSejarahPerusahaan} />
         )}
+        {/* Layanan */}
+        {Layanan && <LayananUI data={Layanan} />}
 
         {/* Actions */}
         <section className="bg-white shadow p-4 rounded-lg">
@@ -290,64 +311,10 @@ export default function Profile() {
             </p>
           )}
         </section>
-        {/* Work Experiences */}
-        <section className="space-y-6 bg-white shadow p-4 rounded-lg">
-          <h2 className="mb-2 font-semibold text-lg">Work Experiences</h2>
-          {/* Experience 1 */}
-          <div className="flex items-start space-x-4">
-            <div className="flex flex-shrink-0 justify-center items-center bg-yellow-500 rounded-full w-10 h-10 font-bold text-white text-lg select-none">
-              {/* Could use an icon here */}
-            </div>
-            <div>
-              <h3 className="font-semibold text-md">
-                Freelance UX/UI designer
-              </h3>
-              <p className="text-gray-600 text-sm">
-                Lorem ipsum &nbsp;
-                <span className="font-semibold text-blue-600 underline cursor-pointer">
-                  Lorem ipsum
-                </span>
-              </p>
-              <p className="mt-1 text-gray-500 text-xs">
-                Jun 2022 — Present &nbsp;{" "}
-                <span className="text-blue-500 underline cursor-pointer">
-                  1yr 02 mos
-                </span>
-              </p>
-              <p className="mt-1 text-gray-700 text-sm">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
-                dapibus eros eu vehicula interdum. Cum soc utricies massa.
-                Curabitur rutrum diam id consequat consequat.
-              </p>
-            </div>
-          </div>
 
-          {/* Experience 2 */}
-          <div className="flex items-start space-x-4">
-            <div className="flex flex-shrink-0 justify-center items-center bg-blue-600 rounded-full w-10 h-10 font-bold text-white text-lg select-none">
-              U
-            </div>
-            <div>
-              <h3 className="font-semibold text-md">UX/UI designer</h3>
-              <p className="text-gray-600 text-sm">
-                Lorem ipsum &nbsp;
-                <span className="font-semibold text-blue-600 underline cursor-pointer">
-                  Lorem ipsum
-                </span>
-              </p>
-              <p className="mt-1 text-gray-500 text-xs">
-                Jun 2022 — Present &nbsp;{" "}
-                <span className="text-blue-500 underline cursor-pointer">
-                  3 mos
-                </span>
-              </p>
-              <p className="mt-1 text-gray-700 text-sm">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
-                dapibus eros eu vehicula interdum.
-              </p>
-            </div>
-          </div>
-        </section>
+        {/* Penghargaan */}
+        {Penghargaan && <PenghargaanUI data={Penghargaan} />}
+
         {/* Skills */}
         <section className="space-y-3 bg-white shadow p-4 rounded-lg">
           <h2 className="mb-2 font-semibold text-lg">Mitra Kerja </h2>
@@ -452,12 +419,13 @@ export default function Profile() {
                             Tambahkan sejarah perusahaan
                           </li>
                         )}
+
                         <li
                           className="pt-2 border-t cursor-pointer"
                           onClick={() => setActiveForm("layanan")}
                         >
                           Tambahkan layanan atau produk
-                        </li>{" "}
+                        </li>
                       </ul>
                     </div>
                   </div>

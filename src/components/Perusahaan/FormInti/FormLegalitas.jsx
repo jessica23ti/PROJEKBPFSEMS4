@@ -3,93 +3,142 @@ import { toast } from "react-toastify";
 import { getCurrentUserId } from "../../../../model/userModel"; //  ini cara importnya
 import { supabase } from "../../../../supabaseClient";
 export const handleInputChange = (e, setState) => {
-  const { name, value } = e.target;
+  const { name, value, type, files } = e.target;
+
+  // Handle file inputs differently
+  const inputValue = type === "file" ? files[0] : value;
+
   setState((prev) => ({
     ...prev,
-    [name]: value,
+    [name]: inputValue,
   }));
-  console.log(name, value);
-  const handleArrayChange = (index, field, value) => {
-    setDataForm((prev) => {
-      const updated = [...prev[field]];
-      updated[index] = value;
-      return { ...prev, [field]: updated };
-    });
-  };
-
-  const addArrayField = (field) => {
-    setDataForm((prev) => ({
-      ...prev,
-      [field]: [...(prev[field] || []), ""],
-    }));
-  };
-
-  const removeArrayField = (field, index) => {
-    setDataForm((prev) => {
-      const updated = [...prev[field]];
-      updated.splice(index, 1);
-      return { ...prev, [field]: updated };
-    });
-  };
 };
+
+// Separate array handling functions for better organization
+export const handleArrayChange = (index, field, value, setDataForm) => {
+  setDataForm((prev) => {
+    const updated = [...(prev[field] || [])];
+    updated[index] = value;
+    return { ...prev, [field]: updated };
+  });
+};
+
+export const addArrayField = (field, setDataForm) => {
+  setDataForm((prev) => ({
+    ...prev,
+    [field]: [...(prev[field] || []), ""],
+  }));
+};
+
+export const removeArrayField = (field, index, setDataForm) => {
+  setDataForm((prev) => {
+    const updated = [...(prev[field] || [])];
+    updated.splice(index, 1);
+    return { ...prev, [field]: updated };
+  });
+};
+
 export const handleSubmitUniversal = async ({
   e,
   tableName,
   dataForm,
+  onConflictKey,
   onSuccess,
   setLoading,
   setError,
-  bucketName = null, // nama bucket storage
-  fileFieldName = null, // nama field di form yang berisi file
-  filePrefix = "", // prefix path opsional
+  bucketName = null,
+  fileFieldName = null,
+  filePrefix = "",
 }) => {
   e.preventDefault();
   setError("");
   setLoading(true);
 
   try {
+    // Validate required parameters
+    if (!tableName || typeof tableName !== "string") {
+      throw new Error("Nama tabel harus disediakan");
+    }
+
+    // Get current user ID
     const userId = await getCurrentUserId();
+    if (!userId) {
+      throw new Error("User tidak terautentikasi");
+    }
+
+    // Prepare payload
     const payload = { ...dataForm, user_id: userId };
 
-    // Ubah string dengan koma menjadi array
+    // Convert comma-separated strings to arrays
     Object.entries(payload).forEach(([key, value]) => {
       if (typeof value === "string" && value.includes(",")) {
         payload[key] = value
           .split(",")
           .map((item) => item.trim())
-          .filter((item) => item.length > 0);
+          .filter(Boolean);
       }
     });
 
-    // Upload file jika ada
+    // Handle file upload if needed
     if (bucketName && fileFieldName && dataForm[fileFieldName]) {
       const file = dataForm[fileFieldName];
-      const filePath = `${filePrefix}${Date.now()}-${file.name}`;
 
-      const { data, error: uploadError } = await supabase.storage
+      if (!(file instanceof File)) {
+        throw new Error("File tidak valid - harus berupa File object");
+      }
+
+      // Validate file type
+      const validExtensions = ["jpg", "jpeg", "png", "webp", "pdf"];
+      const fileExtension = file.name.split(".").pop().toLowerCase();
+
+      if (!validExtensions.includes(fileExtension)) {
+        throw new Error(
+          "Hanya file JPG, PNG, WEBP, atau PDF yang diperbolehkan"
+        );
+      }
+
+      // Create clean filename
+      const cleanName = (dataForm.nama || "legalitas")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/\s+/g, "-")
+        .replace(/[^a-z0-9-]/g, "")
+        .substring(0, 50);
+
+      const filePath = `${filePrefix}${Date.now()}-${cleanName}.${fileExtension}`;
+
+      // Upload file to Supabase Storage
+      const { error: uploadError } = await supabase.storage
         .from(bucketName)
         .upload(filePath, file);
 
       if (uploadError) throw uploadError;
 
+      // Get public URL
       const {
         data: { publicUrl },
-      } = supabase.storage.from(bucketName).getPublicUrl(filePath);
+      } = await supabase.storage.from(bucketName).getPublicUrl(filePath);
 
       payload[fileFieldName] = publicUrl;
     }
 
-    // INSERT ke tabel (tanpa onConflict)
-    const { error: insertError } = await supabase
+    // Insert/update data
+    const { data, error: upsertError } = await supabase
       .from(tableName)
-      .insert([payload]);
+      .upsert([payload], { onConflict: onConflictKey })
+      .select();
 
-    if (insertError) throw insertError;
+    if (upsertError) throw upsertError;
 
-    if (typeof onSuccess === "function") onSuccess();
+    // Call success callback if provided
+    if (typeof onSuccess === "function") {
+      onSuccess(data?.[0]);
+    }
   } catch (err) {
-    toast.error(err.message || "Gagal menyimpan data!");
-    setError(err.message || "Gagal menyimpan");
+    console.error("Submission error:", err);
+    const errorMessage = err.message || "Gagal menyimpan data";
+    toast.error(errorMessage);
+    setError(errorMessage);
   } finally {
     setLoading(false);
   }
@@ -107,6 +156,9 @@ export const FormLegalitas = ({ onCancel, onSaved }) => {
       onSuccess: onSaved,
       setLoading,
       setError,
+      bucketName: "gambar-legalitas",
+      fileFieldName: "image_legalitas",
+      filePrefix: "legalitas/",
     });
   };
 
@@ -153,6 +205,36 @@ export const FormLegalitas = ({ onCancel, onSaved }) => {
             name="Tanggal_diterbitkan"
             value={dataForm.Tanggal_diterbitkan || ""}
           />
+        </div>
+        <div className="mb-3">
+          <label className="block mb-1 font-medium text-gray-700 text-sm">
+            URL Gambar Dokumen Legal
+          </label>
+          <input
+            type="text"
+            className="p-2 border rounded-md w-full text-sm"
+            onChange={(e) => handleInputChange(e, setDataForm)}
+            name="URL"
+            value={dataForm.URL || ""}
+          />
+        </div>
+        {/* Form fields remain the same but fix file input */}
+        <div className="mb-3">
+          <label className="block mb-1 font-medium text-gray-700 text-sm">
+            Gambar Sertifikasi
+          </label>
+          <input
+            type="file"
+            className="p-2 border rounded-md w-full text-sm"
+            onChange={(e) => handleInputChange(e, setDataForm)}
+            name="image_legalitas"
+            accept="image/*"
+          />
+          {dataForm.image_penghargaan && (
+            <div className="mt-1 text-gray-500 text-xs">
+              File terpilih: {dataForm.image_sertifikasi.name}
+            </div>
+          )}
         </div>
         <div className="flex justify-end mt-4">
           <button

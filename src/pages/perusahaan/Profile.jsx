@@ -20,7 +20,6 @@ import {
 } from "../../components/Perusahaan/FormInti/FormSorotanPerusahaan";
 import PerusahaanSejenis from "../../components/Perusahaan/PerusahaanSejenis";
 import FollowersPerusahaan from "../../components/Perusahaan/FollowersPerusahaan";
-import Karyawan from "../../components/Perusahaan/Karyawan";
 import SumberInformasiDropdown from "../../components/Perusahaan/SumberInformasiDropdown";
 import { useRef } from "react";
 import EditProfile from "../../components/Perusahaan/EditProfile";
@@ -37,13 +36,15 @@ import Tentang from "../../components/Perusahaan/UI_Profile_Perusahaan/Tentang";
 import Sejarah_Perusahaan from "../../components/Perusahaan/UI_Profile_Perusahaan/Sejarah_Perusahaan";
 import LayananUI from "../../components/Perusahaan/UI_Profile_Perusahaan/LayananUI";
 import PenghargaanUI from "../../components/Perusahaan/UI_Profile_Perusahaan/PenghargaanUI";
+import SertifikasiUI from "../../components/Perusahaan/UI_Profile_Perusahaan/SertifikasiUI";
+import PatnerUI from "../../components/Perusahaan/UI_Profile_Perusahaan/PatnerUI";
+import LegalUI from "../../components/Perusahaan/UI_Profile_Perusahaan/LegalUI";
 export default function Profile() {
   const [isIntiOpen, setIntiOpen] = useState(true);
   const [isInfoLainOpen, setInfoLainOpen] = useState(false);
   const [isSorotanOpen, setSorotanOpen] = useState(false);
   const [activeForm, setActiveForm] = useState(null); // null, 'tentang', 'pendidikan', dll
   const [showMoreActivities, setShowMoreActivities] = useState(false);
-  const [showMoreSkills, setShowMoreSkills] = useState(false);
   const [modalIsOpen, setIsOpen] = useState(false);
   const [modal2IsOpen, setIs2Open] = useState(false);
   const [modalAktivitas, setModalAktivitas] = useState(false);
@@ -65,11 +66,21 @@ export default function Profile() {
       DataSejarahPerusahaan: null,
       Layanan: null,
       Penghargaan: null,
+      Sertifikasi: null,
+      Patner: null,
+      Legal: null,
     });
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-      let profileSub, deskSub, sejarahSub, LayananSub, PenghargaanSub;
+      let profileSub,
+        deskSub,
+        sejarahSub,
+        LayananSub,
+        PenghargaanSub,
+        SertifikasiSub,
+        PatnerSub,
+        LegalSub;
       let isMounted = true;
 
       const fetchData = async () => {
@@ -78,14 +89,25 @@ export default function Profile() {
           const userId = await getCurrentUserId();
           if (!userId) throw new Error("User ID tidak ditemukan.");
 
-          const [profileRes, deskRes, deskSejarah, LayananRes, PenghargaanRes] =
-            await Promise.all([
-              fetchByUserId(userId, "Profile_user"),
-              fetchByUserId(userId, "Desk_profile_perusahaan"),
-              fetchByUserId(userId, "Sejarah_Perusahaan"),
-              fetchByUserId(userId, "Layanan"),
-              fetchByUserId(userId, "Penghargaan"),
-            ]);
+          const [
+            profileRes,
+            deskRes,
+            deskSejarah,
+            LayananRes,
+            PenghargaanRes,
+            SertifikasiRes,
+            PatnerRes,
+            LegalRes,
+          ] = await Promise.all([
+            fetchByUserId(userId, "Profile_user"),
+            fetchByUserId(userId, "Desk_profile_perusahaan"),
+            fetchByUserId(userId, "Sejarah_Perusahaan"),
+            fetchByUserId(userId, "Layanan"),
+            fetchByUserId(userId, "Penghargaan"),
+            fetchByUserId(userId, "Sertifikasi_Perusahaan"),
+            fetchByUserId(userId, "Patner_Perusahaan"),
+            fetchByUserId(userId, "Legalitas_Perusahaan"),
+          ]);
 
           if (isMounted) {
             setData({
@@ -94,6 +116,9 @@ export default function Profile() {
               DataSejarahPerusahaan: deskSejarah?.[0] || null,
               Layanan: LayananRes || [],
               Penghargaan: PenghargaanRes || [],
+              Sertifikasi: SertifikasiRes || [],
+              Patner: PatnerRes || [],
+              Legal: LegalRes?.[0] || null,
             });
           }
         } catch (err) {
@@ -118,6 +143,9 @@ export default function Profile() {
         sejarahSub = subscribeToTable("Sejarah_Perusahaan", userId, fetchData);
         LayananSub = subscribeToTable("Layanan", userId, fetchData);
         PenghargaanSub = subscribeToTable("Penghargaan", userId, fetchData);
+        SertifikasiSub = subscribeToTable("Sertifikasi", userId, fetchData);
+        PatnerSub = subscribeToTable("Patner_Perusahaan", userId, fetchData);
+        LegalSub = subscribeToTable("Patner_Perusahaan", userId, fetchData);
       };
 
       fetchData();
@@ -130,6 +158,8 @@ export default function Profile() {
         if (sejarahSub) supabase.removeChannel(sejarahSub);
         if (LayananSub) supabase.removeChannel(LayananSub);
         if (PenghargaanSub) supabase.removeChannel(PenghargaanSub);
+        if (SertifikasiSub) supabase.removeChannel(SertifikasiSub);
+        if (PatnerSub) supabase.removeChannel(PatnerSub);
       };
     }, []);
 
@@ -169,6 +199,9 @@ export default function Profile() {
     DataSejarahPerusahaan,
     Layanan,
     Penghargaan,
+    Sertifikasi,
+    Patner,
+    Legal,
   } = useFetchByUserId();
 
   if (loading) return <LoadingOverlay />;
@@ -188,7 +221,7 @@ export default function Profile() {
                 dataProfileUser?.foto_profil ||
                 "https://via.placeholder.com/150?text=Profile"
               }
-              alt="Foto Profile"
+              alt="Foto Profile Belum Anda isi"
               onClick={handleImageClick}
               className="hover:opacity-80 shadow-lg border-4 border-white rounded-full w-32 h-32 object-cover transition duration-200 cursor-pointer"
             />
@@ -206,26 +239,32 @@ export default function Profile() {
           <div className="flex flex-col flex-grow justify-center md:text-left text-center">
             <h1 className="mb-1 font-semibold text-2xl">
               {dataProfileUser?.Nama_Perusahaan ||
-                "Nama perusahaan belum tersedia"}
+                "Nama perusahaan belum anda Isi "}
             </h1>{" "}
             {/* Ganti dengan data dari user */}
             <p className="mb-2 font-medium text-gray-600 text-sm">
-              CEO : {dataProfileUser?.nama || " nama belum tersedia"}{" "}
+              CEO : {dataProfileUser?.nama || " nama belum anda Isi"}{" "}
             </p>
             <p className="mb-2 font-medium text-gray-600 text-sm">
               {dataProfileUser?.Moto_Profesional ||
-                " Moto Profesional belum tersedia"}{" "}
+                " Moto Profesional belum anda Isi"}{" "}
             </p>
             <p className="mb-1 max-w-lg text-gray-600 text-sm">
               Website URL :{" "}
-              {dataProfileUser?.Website_Perusahaan ||
-                " Website Perusahaan belum tersedia"}{" "}
+              <a
+                href={dataProfileUser?.Website_Perusahaan}
+                className="text-blue-500 underline cursor-pointer"
+              >
+                {" "}
+                {dataProfileUser?.Nama_Perusahaan ||
+                  " Website Perusahaan belum anda Isi"}{" "}
+              </a>
             </p>
             <p className="mb-4 max-w-lg text-gray-600 text-sm">
               {" "}
-              {dataProfileUser?.Lokasi || " Lokasi belum tersedia"} |{" "}
+              {dataProfileUser?.Lokasi || " Lokasi belum anda Isi"} |{" "}
               {dataProfileUser?.Nomor_Telepon_Perusahaan ||
-                " Nomor_Telepon_Perusahaan belum tersedia"}{" "}
+                " Nomor_Telepon_Perusahaan belum anda Isi"}{" "}
             </p>
             {/* Buttons */}
             <div className="flex flex-wrap justify-center md:justify-start gap-3">
@@ -314,32 +353,13 @@ export default function Profile() {
 
         {/* Penghargaan */}
         {Penghargaan && <PenghargaanUI data={Penghargaan} />}
+        {/* Sertifikasi */}
+        {Sertifikasi && <SertifikasiUI data={Sertifikasi} />}
 
-        {/* Skills */}
-        <section className="space-y-3 bg-white shadow p-4 rounded-lg">
-          <h2 className="mb-2 font-semibold text-lg">Mitra Kerja </h2>
-          <ul className="space-y-1 max-w-xl text-gray-700 text-sm list-disc list-inside">
-            <li>PT JNSTECH</li>
-            <li>PT ELSHATECH</li>
-            <li>PT FAIZTECH</li>
-            {showMoreSkills && (
-              <>
-                <li>Lorem ipsum dolor sit extra 1</li>
-                <li>Lorem ipsum dolor sit extra 2</li>
-              </>
-            )}
-          </ul>
-          <button
-            type="button"
-            onClick={() => setShowMoreSkills(!showMoreSkills)}
-            className="flex items-center space-x-1 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 font-medium text-blue-600 hover:underline"
-            aria-expanded={showMoreSkills}
-          >
-            <span>
-              {showMoreSkills ? "Show less skills" : "Show all skills"}
-            </span>
-          </button>
-        </section>
+        {/* Patner */}
+        {Patner && <PatnerUI data={Patner} />}
+        {/* Patner */}
+        {Legal && <LegalUI data={Legal} />}
         {/* MODAL 2 */}
         <EditProfile
           modal2isOpen={modal2IsOpen}
@@ -595,8 +615,6 @@ export default function Profile() {
             </div>
           </div>
         </Modal>
-
-        <Karyawan />
       </main>
 
       {/* RIGHT SIDEBAR */}

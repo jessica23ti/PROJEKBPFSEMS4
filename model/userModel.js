@@ -31,11 +31,12 @@ export const fetchByUserField = async (FieldID, tableName, key) => {
   const { data, error } = await supabase
     .from(tableName)
     .select("*")
-    .eq(FieldID, key);
+    .eq(FieldID, key)
+    .single(); // langsung ambil 1 record
 
   if (error) {
     console.error("Error:", error.message);
-    return;
+    return null;
   }
 
   console.log("Data user:", data);

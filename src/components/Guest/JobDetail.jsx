@@ -7,7 +7,6 @@ export default function JobDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
 
-  // GANTI PARSEINT dengan perbandingan string
   const job = jobsData.find((job) => job._id === id);
 
   if (!job) {
@@ -20,6 +19,7 @@ export default function JobDetail() {
 
   return (
     <div className="container 2xl:px-20 px-4 mx-auto py-12">
+      {/* Header */}
       <div className="bg-[#e2e8ff] rounded-xl p-8 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 mb-12">
         <div className="flex items-center gap-4">
           <img
@@ -45,36 +45,19 @@ export default function JobDetail() {
         </div>
       </div>
 
-      {/* Detail Konten */}
+      {/* Detail Content */}
       <div className="flex flex-col lg:flex-row gap-8">
         <main className="w-full lg:w-3/4">
           <section className="mb-8">
             <h2 className="text-xl font-semibold mb-3">Job description</h2>
             <div
-              className="text-gray-700 leading-relaxed"
+              className="text-gray-700 prose prose-lg max-w-none space-y-4"
               dangerouslySetInnerHTML={{ __html: job.description }}
             />
           </section>
-
-          <section className="mb-8">
-            <h2 className="text-xl font-semibold mb-3">Key Responsibilities</h2>
-            <ul className="list-decimal list-inside text-gray-700 space-y-1">
-              {job.responsibilities?.map((item, idx) => (
-                <li key={idx}>{item}</li>
-              ))}
-            </ul>
-          </section>
-
-          <section>
-            <h2 className="text-xl font-semibold mb-3">Skills Required</h2>
-            <ul className="list-disc list-inside text-gray-700 space-y-1">
-              {job.skills?.map((item, idx) => (
-                <li key={idx}>{item}</li>
-              ))}
-            </ul>
-          </section>
         </main>
 
+        {/* Sidebar – Job Suggestions */}
         <aside className="w-full lg:w-1/4 flex flex-col gap-6">
           {jobsData
             .filter((j) => j._id !== job._id)
@@ -87,7 +70,9 @@ export default function JobDetail() {
                 title={j.title}
                 location={j.location}
                 level={j.level}
-                description={j.description.replace(/<[^>]+>/g, '').slice(0, 100) + '...'}
+                description={
+                  j.description.replace(/<[^>]+>/g, "").slice(0, 100) + "..."
+                }
                 logo={j.companyId.image}
                 onClick={() => navigate(`/job/${j._id}`)}
               />

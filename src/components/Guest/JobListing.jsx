@@ -16,18 +16,14 @@ export default function JobListing() {
 
   const handleCategoryChange = (category) => {
     setSelectedCategories((prev) =>
-      prev.includes(category)
-        ? prev.filter((c) => c !== category)
-        : [...prev, category]
+      prev.includes(category) ? prev.filter((c) => c !== category) : [...prev, category]
     );
     setCurrentPage(1);
   };
 
   const handleLocationChange = (location) => {
     setSelectedLocations((prev) =>
-      prev.includes(location)
-        ? prev.filter((l) => l !== location)
-        : [...prev, location]
+      prev.includes(location) ? prev.filter((l) => l !== location) : [...prev, location]
     );
     setCurrentPage(1);
   };
@@ -36,13 +32,8 @@ export default function JobListing() {
     .filter((job) => {
       const titleMatch = job.title.toLowerCase().includes(searchFilter.title.toLowerCase());
       const locationMatch = job.location.toLowerCase().includes(searchFilter.location.toLowerCase());
-
-      const categoryMatch =
-        selectedCategories.length === 0 || selectedCategories.includes(job.category);
-
-      const locationCheckboxMatch =
-        selectedLocations.length === 0 || selectedLocations.includes(job.location);
-
+      const categoryMatch = selectedCategories.length === 0 || selectedCategories.includes(job.category);
+      const locationCheckboxMatch = selectedLocations.length === 0 || selectedLocations.includes(job.location);
       return (
         (!searchFilter.title || titleMatch) &&
         (!searchFilter.location || locationMatch) &&
@@ -159,18 +150,12 @@ export default function JobListing() {
             <h2 className="text-white text-2xl font-semibold mb-2">Latest jobs</h2>
             <p className="text-white mb-6">Get your desired job from top companies</p>
 
-            {/* Grid layout with equal-height cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
               {currentJobs.map((job) => (
-                <JobCard
-                  key={job.id}
-                  {...job}
-                  onClick={() => handleCardClick(job.id)}
-                />
+                <JobCard key={job.id} {...job} onClick={() => handleCardClick(job.id)} />
               ))}
             </div>
 
-            {/* Pagination */}
             {totalPages > 1 && (
               <div className="flex justify-center mt-10 space-x-2">
                 <button

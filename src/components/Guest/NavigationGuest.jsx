@@ -36,7 +36,7 @@ export default function Navigation({ isMobile, onToggleMenu, menuOpen }) {
           {/* TENGAH: Navigasi */}
           {!isMobile && (
             <nav className="absolute left-1/2 -translate-x-1/2 flex items-center gap-8 text-sm text-gray-700">
-              <NavLink to="/" className="flex flex-col items-center">
+              <NavLink to="/BerandaGuest" className="flex flex-col items-center">
                 <FaHome className="text-lg" />
                 <span>Home</span>
               </NavLink>

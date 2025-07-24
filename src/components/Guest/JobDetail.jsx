@@ -11,7 +11,9 @@ export default function JobDetail() {
   const navigate = useNavigate();
   const fetchJobs = async () => {
     setLoading(true);
-    const data = await fetchByUserField("id", "OfferJobs_by_Perusahaan", id);
+    const data = await fetchByUserField("id", "OfferJobs_by_Perusahaan", {
+      id,
+    });
     console.log("Data dari Supabase:", data); // <--- CEK HASILNYA
 
     setJobsData(data);
@@ -29,13 +31,7 @@ export default function JobDetail() {
     <div className="mx-auto px-4 2xl:px-20 py-12 container">
       <div className="flex lg:flex-row flex-col justify-between items-start lg:items-center gap-4 bg-[#e2e8ff] mb-12 p-8 rounded-xl">
         <div className="flex items-center gap-4">
-          {jobsData.length === 0 ? (
-            <p className="text-gray-500 italic">
-              Belum ada Penghargaan yang ditambahkan.
-            </p>
-          ) : (
-            <></>
-          )}
+          {}
           {/* <img
             src={job.companyId?.image || ""}
             alt={job.companyId?.name || ""}

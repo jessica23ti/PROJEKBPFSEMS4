@@ -1,4 +1,6 @@
-import React from "react";
+import { useEffect, useState } from "react";
+import { supabase } from "../../../supabaseClient"; // sesuaikan path
+import { getCurrentUserId, fetchByUserId } from "../../../model/userModel"; // sesuaikan path
 import {
   MagnifyingGlassIcon,
   ChevronUpDownIcon,
@@ -86,13 +88,68 @@ const TABLE_ROWS = [
     date: "04/10/21",
   },
 ];
+const useRealtimeData = () => {
+  const [dataUser, setDataUser] = useState([]);
 
+  useEffect(() => {
+    let subscription;
+
+    const fetchAndSubscribe = async () => {
+      const userId = await getCurrentUserId();
+      const data = await fetchByUserId(userId, "OfferJobs_by_Perusahaan");
+      setDataUser(data);
+
+      // Langganan realtime untuk tabel tersebut
+      subscription = supabase
+        .channel("realtime:OfferJobs_by_Perusahaan")
+        .on(
+          "postgres_changes",
+          {
+            event: "*", // bisa "INSERT", "UPDATE", "DELETE"
+            schema: "public",
+            table: "OfferJobs_by_Perusahaan",
+          },
+          async (payload) => {
+            console.log("Change received!", payload);
+            // Ambil ulang data setelah perubahan
+            const updated = await fetchByUserId(
+              userId,
+              "OfferJobs_by_Perusahaan"
+            );
+            setDataUser(updated);
+          }
+        )
+        .subscribe();
+    };
+
+    fetchAndSubscribe();
+
+    return () => {
+      if (subscription) {
+        supabase.removeChannel(subscription);
+      }
+    };
+  }, []);
+
+  return dataUser;
+};
 export default function TablePerusahaan() {
+  const dataUser = useRealtimeData(); // ✅ panggil custom hook-nya
+  const TABLE_HEAD = [
+    "Job Name",
+    "Country",
+    "Posisition Level",
+    "Job Description",
+    "Key Responsibilities",
+    "Skills Required  ",
+  ];
+
   return (
     <>
       <div>
         <Card className="ml-1.5 w-full h-full">
           <CardHeader floated={false} shadow={false} className="rounded-none">
+            {/* Header & Search */}
             <div className="flex justify-between items-center gap-8 mb-8">
               <div>
                 <Typography variant="h5" color="blue-gray">
@@ -117,8 +174,8 @@ export default function TablePerusahaan() {
             <div className="flex md:flex-row flex-col justify-between items-center gap-4">
               <Tabs value="all" className="w-full md:w-max">
                 <TabsHeader>
-                  {TABS.map(({ label, value }) => (
-                    <Tab key={value} value={value}>
+                  {["All", "Monitored", "Unmonitored"].map((label) => (
+                    <Tab key={label} value={label.toLowerCase()}>
                       &nbsp;&nbsp;{label}&nbsp;&nbsp;
                     </Tab>
                   ))}
@@ -132,6 +189,8 @@ export default function TablePerusahaan() {
               </div>
             </div>
           </CardHeader>
+
+          {/* Table */}
           <CardBody className="px-0 overflow-scroll">
             <table className="mt-4 w-full min-w-max text-left table-auto">
               <thead>
@@ -146,7 +205,7 @@ export default function TablePerusahaan() {
                         color="blue-gray"
                         className="flex justify-between items-center gap-2 opacity-70 font-normal leading-none"
                       >
-                        {head}{" "}
+                        {head}
                         {index !== TABLE_HEAD.length - 1 && (
                           <ChevronUpDownIcon
                             strokeWidth={2}
@@ -159,93 +218,64 @@ export default function TablePerusahaan() {
                 </tr>
               </thead>
               <tbody>
-                {TABLE_ROWS.map(
-                  ({ img, name, email, job, org, online, date }, index) => {
-                    const isLast = index === TABLE_ROWS.length - 1;
-                    const classes = isLast
-                      ? "p-4"
-                      : "p-4 border-b border-blue-gray-50";
+                {dataUser?.map((item, index) => {
+                  const isOnline = status === "aktif"; // contoh kondisi
 
-                    return (
-                      <tr key={name}>
-                        <td className={classes}>
-                          <div className="flex items-center gap-3">
-                            <Avatar src={img} alt={name} size="sm" />
-                            <div className="flex flex-col">
-                              <Typography
-                                variant="small"
-                                color="blue-gray"
-                                className="font-normal"
-                              >
-                                {name}
-                              </Typography>
-                              <Typography
-                                variant="small"
-                                color="blue-gray"
-                                className="opacity-70 font-normal"
-                              >
-                                {email}
-                              </Typography>
-                            </div>
-                          </div>
-                        </td>
-                        <td className={classes}>
+                  return (
+                    <tr key={index}>
+                      <td className="p-4">
+                        <div className="flex items-center gap-3">
                           <div className="flex flex-col">
                             <Typography
                               variant="small"
                               color="blue-gray"
                               className="font-normal"
                             >
-                              {job}
+                              {item?.Nama_Posisi}
                             </Typography>
                             <Typography
                               variant="small"
                               color="blue-gray"
                               className="opacity-70 font-normal"
                             >
-                              {org}
+                              {item?.Lokasi}
                             </Typography>
                           </div>
-                        </td>
-                        <td className={classes}>
-                          <div className="w-max">
-                            <Chip
-                              variant="ghost"
-                              size="sm"
-                              value={online ? "online" : "offline"}
-                              color={online ? "green" : "blue-gray"}
-                            />
-                          </div>
-                        </td>
-                        <td className={classes}>
-                          <Typography
-                            variant="small"
-                            color="blue-gray"
-                            className="font-normal"
-                          >
-                            {date}
-                          </Typography>
-                        </td>
-                        <td className={classes}>
-                          <Tooltip content="Edit User">
-                            <IconButton variant="text">
-                              <PencilIcon className="w-4 h-4" />
-                            </IconButton>
-                          </Tooltip>
-                        </td>
-                      </tr>
-                    );
-                  }
-                )}
+                        </div>
+                      </td>
+                      <td className="p-4">
+                        <Typography variant="small" color="blue-gray">
+                          {item?.Level_Posisi}
+                        </Typography>
+                      </td>
+                      <td className="p-4">
+                        <Chip
+                          variant="ghost"
+                          size="sm"
+                          value={isOnline ? "Online" : "Offline"}
+                          color={isOnline ? "green" : "blue-gray"}
+                        />
+                      </td>
+                      <td className="p-4">
+                        <Typography variant="small" color="blue-gray">
+                          {item?.Job_description}
+                        </Typography>
+                      </td>
+                      <td className="p-4">
+                        <Tooltip content="Edit Data">
+                          <IconButton variant="text">
+                            <PencilIcon className="w-4 h-4" />
+                          </IconButton>
+                        </Tooltip>
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </CardBody>
           <CardFooter className="flex justify-between items-center p-4 border-t border-blue-gray-50">
-            <Typography
-              variant="small"
-              color="blue-gray"
-              className="font-normal"
-            >
+            <Typography variant="small" color="blue-gray">
               Page 1 of 10
             </Typography>
             <div className="flex gap-2">

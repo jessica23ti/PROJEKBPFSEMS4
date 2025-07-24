@@ -26,6 +26,7 @@ export const fetchByUserId = async (userId, tableName) => {
   console.log("Data user:", data);
   return data;
 };
+
 export const uploadImageToSupabase = async (file, userId) => {
   if (!file || !userId) {
     console.error("File dan userId wajib diisi.");
@@ -85,6 +86,7 @@ export async function deleteData(table, condition) {
 
   return data;
 }
+
 export const getProfileImageUrl = async (userId, bucketName) => {
   if (!userId) {
     console.error("userId tidak boleh kosong.");

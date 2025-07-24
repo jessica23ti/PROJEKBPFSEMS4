@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { toast } from "react-toastify";
 import {
   getCurrentUserId,
-  updateDataSupabase,
+
 } from "../../../../model/userModel"; //  ini cara importnya
 import { supabase } from "../../../../supabaseClient";
 import { kategoriPenghargaan } from "./KategoriPenghargaan";
@@ -150,7 +150,7 @@ export const FormPenghargaan = ({ onCancel, onSaved }) => {
 
   return (
     <>
-      <div className="bg-white shadow-md py-4 rounded-lg w-full max-w-xl max-h-[80vh] overflow-y-auto">
+      <div className="bg-white shadow-md py-4 rounded-lg w-full max-w-full max-h-[80vh] overflow-y-auto">
         <div className="px-6 w-[500px]">
           <h3 className="mb-2 font-semibold text-gray-800">
             Form Tambah Penghargaan

@@ -41,6 +41,13 @@ import { BsFillBarChartFill } from "react-icons/bs";
 import { BiSearchAlt } from "react-icons/bi";
 import { AiOutlineUsergroupAdd, AiFillEye } from "react-icons/ai";
 import { FormTentang } from "../components/Perusahaan/FormInti/FormTentang";
+import {
+  FormKursus,
+  FormOrganisasi,
+  FormPendidikan,
+  FormProjek,
+  FormWorkExperience,
+} from "../components/Guest/Form/FormWorkExperience";
 export default function Profile() {
   const [isIntiOpen, setIntiOpen] = useState(true);
   const [isRekomOpen, setRekomOpen] = useState(false);
@@ -57,112 +64,7 @@ export default function Profile() {
   const [showMoreSkills, setShowMoreSkills] = useState(false);
   const [showMorePeople, setShowMorePeople] = useState(false);
   const [modalIsOpen, setIsOpen] = useState(false);
-  function useFetchByUserId() {
-    const [data, setData] = useState({
-      dataProfileUser: null,
-      deskProfile: null,
-      DataSejarahPerusahaan: null,
-      Layanan: null,
-      Penghargaan: null,
-      Sertifikasi: null,
-      Patner: null,
-      Legal: null,
-    });
-    const [loading, setLoading] = useState(true);
 
-    useEffect(() => {
-      let profileSub,
-        deskSub,
-        sejarahSub,
-        LayananSub,
-        PenghargaanSub,
-        SertifikasiSub,
-        PatnerSub,
-        LegalSub;
-      let isMounted = true;
-
-      const fetchData = async () => {
-        setLoading(true);
-        try {
-          const userId = await getCurrentUserId();
-          if (!userId) throw new Error("User ID tidak ditemukan.");
-
-          const [
-            profileRes,
-            deskRes,
-            deskSejarah,
-            LayananRes,
-            PenghargaanRes,
-            SertifikasiRes,
-            PatnerRes,
-            LegalRes,
-          ] = await Promise.all([
-            fetchByUserId(userId, "Profile_user"),
-            fetchByUserId(userId, "Desk_profile_perusahaan"),
-            fetchByUserId(userId, "Sejarah_Perusahaan"),
-            fetchByUserId(userId, "Layanan"),
-            fetchByUserId(userId, "Penghargaan"),
-            fetchByUserId(userId, "Sertifikasi_Perusahaan"),
-            fetchByUserId(userId, "Patner_Perusahaan"),
-            fetchByUserId(userId, "Legalitas_Perusahaan"),
-          ]);
-
-          if (isMounted) {
-            setData({
-              dataProfileUser: profileRes?.[0] || null,
-              deskProfile: deskRes?.[0] || null,
-              DataSejarahPerusahaan: deskSejarah?.[0] || null,
-              Layanan: LayananRes || [],
-              Penghargaan: PenghargaanRes || [],
-              Sertifikasi: SertifikasiRes || [],
-              Patner: PatnerRes || [],
-              Legal: LegalRes?.[0] || null,
-            });
-          }
-        } catch (err) {
-          console.error("Gagal fetch data:", err.message);
-        } finally {
-          if (isMounted) setLoading(false);
-        }
-      };
-
-      const setupRealtime = async () => {
-        const userId = await getCurrentUserId();
-        if (!userId) return;
-
-        // Setiap tabel harus disubscribe hanya sekali
-        profileSub = subscribeToTable("Profile_user", userId, fetchData);
-
-        deskSub = subscribeToTable(
-          "Desk_profile_perusahaan",
-          userId,
-          fetchData
-        );
-        sejarahSub = subscribeToTable("Sejarah_Perusahaan", userId, fetchData);
-        LayananSub = subscribeToTable("Layanan", userId, fetchData);
-        PenghargaanSub = subscribeToTable("Penghargaan", userId, fetchData);
-        SertifikasiSub = subscribeToTable("Sertifikasi", userId, fetchData);
-        PatnerSub = subscribeToTable("Patner_Perusahaan", userId, fetchData);
-        LegalSub = subscribeToTable("Patner_Perusahaan", userId, fetchData);
-      };
-
-      fetchData();
-      setupRealtime();
-
-      return () => {
-        isMounted = false;
-        if (profileSub) supabase.removeChannel(profileSub);
-        if (deskSub) supabase.removeChannel(deskSub);
-        if (sejarahSub) supabase.removeChannel(sejarahSub);
-        if (LayananSub) supabase.removeChannel(LayananSub);
-        if (PenghargaanSub) supabase.removeChannel(PenghargaanSub);
-        if (SertifikasiSub) supabase.removeChannel(SertifikasiSub);
-        if (PatnerSub) supabase.removeChannel(PatnerSub);
-      };
-    }, []);
-
-    return { ...data, loading };
-  }
   // untuk data sample ini nanti akan jes ganti dengan data dari table
   // Sample data for the right sidebar lists
   const otherMembers = [
@@ -265,16 +167,127 @@ export default function Profile() {
       }
     }
   };
+  function useFetchByUserId() {
+    const [data, setData] = useState({
+      dataProfileUser: null,
+      DataPendidikan: null,
+      work_experiences: null,
+      Projek: null,
+      Kursus: null,
+      Organisasi: null,
+      Sertifikasi: null,
+      Penghargaan: null,
+    });
+
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+      let profileSub,
+        DataPendidikanSub,
+        work_experiencesSub,
+        PenghargaanSub,
+        SertifikasiSub,
+        ProjekSub,
+        OrganisasiSub,
+        KursusSub;
+      let isMounted = true;
+
+      const fetchData = async () => {
+        setLoading(true);
+        try {
+          const userId = await getCurrentUserId();
+          if (!userId) throw new Error("User ID tidak ditemukan.");
+
+          const [
+            profileRes,
+            deskPendidikanRes,
+            work_experiencesRes,
+            PenghargaanRes,
+            SertifikasiRes,
+            ProjekRes,
+            OrganisasiRes,
+            KursusRes,
+          ] = await Promise.all([
+            fetchByUserId(userId, "Profile_user"),
+            fetchByUserId(userId, "educations"),
+            fetchByUserId(userId, "work_experiences"),
+            fetchByUserId(userId, "Projek"),
+            fetchByUserId(userId, "Kursus"),
+            fetchByUserId(userId, "Organisasi"),
+            fetchByUserId(userId, "Sertifikasi_Perusahaan"),
+            fetchByUserId(userId, "Penghargaan"),
+          ]);
+
+          if (isMounted) {
+            setData({
+              dataProfileUser: profileRes?.[0] || null,
+              DataPendidikan: deskPendidikanRes || [],
+              Kursus: KursusRes || [],
+              Penghargaan: PenghargaanRes || [],
+              Sertifikasi: SertifikasiRes || [],
+              Projek: ProjekRes || [],
+              work_experiences: work_experiencesRes || [],
+              Organisasi: OrganisasiRes || [],
+            });
+          }
+        } catch (err) {
+          console.error("Gagal fetch data:", err.message);
+        } finally {
+          if (isMounted) setLoading(false);
+        }
+      };
+
+      const setupRealtime = async () => {
+        const userId = await getCurrentUserId();
+        if (!userId) return;
+
+        // Setiap tabel harus disubscribe hanya sekali
+        profileSub = subscribeToTable("Profile_user", userId, fetchData);
+        DataPendidikanSub = subscribeToTable("educations", userId, fetchData);
+        work_experiencesSub = subscribeToTable(
+          "work_experiences",
+          userId,
+          fetchData
+        );
+        PenghargaanSub = subscribeToTable("Penghargaan", userId, fetchData);
+        SertifikasiSub = subscribeToTable(
+          "Sertifikasi_Perusahaan",
+          userId,
+          fetchData
+        );
+        ProjekSub = subscribeToTable("Projek", userId, fetchData);
+        OrganisasiSub = subscribeToTable("Organisasi", userId, fetchData);
+        KursusSub = subscribeToTable("Kursus", userId, fetchData);
+      };
+
+      fetchData();
+      setupRealtime();
+
+      return () => {
+        isMounted = false;
+        if (profileSub) supabase.removeChannel(profileSub);
+        if (DataPendidikanSub) supabase.removeChannel(DataPendidikanSub);
+        if (work_experiencesSub) supabase.removeChannel(work_experiencesSub);
+        if (PenghargaanSub) supabase.removeChannel(PenghargaanSub);
+        if (SertifikasiSub) supabase.removeChannel(SertifikasiSub);
+        if (ProjekSub) supabase.removeChannel(ProjekSub);
+        if (OrganisasiSub) supabase.removeChannel(OrganisasiSub);
+        if (KursusSub) supabase.removeChannel(KursusSub);
+      };
+    }, []);
+
+    return { ...data, loading };
+  }
   const {
-    deskProfile,
     dataProfileUser,
-    loading,
-    DataSejarahPerusahaan,
-    Layanan,
-    Penghargaan,
+    DataPendidikan,
+    work_experiences,
+    Projek,
+    Kursus,
+    Organisasi,
     Sertifikasi,
-    Patner,
-    Legal,
+    Penghargaan,
+    loading,
   } = useFetchByUserId();
   if (loading) return <LoadingOverlay />;
   return (
@@ -534,11 +547,11 @@ export default function Profile() {
           isOpen={modalIsOpen}
           onRequestClose={() => setIsOpen(false)}
           className="outline-none"
-          overlayClassName="fixed inset-0 bg-black/50 flex items-center justify-center"
+          overlayClassName="fixed inset-0 bg-black/50 flex items-center justify-center "
         >
-          <div className="bg-white shadow-lg rounded-lg w-full max-w-md">
+          <div className="bg-white shadow-lg rounded-lg w-full min-w-[400px] max-w-2xl">
             {/* Header */}
-            <div className="flex justify-between items-center p-4 border-b">
+            <div className="flex justify-between items-center p-4 border-b w-[600px]">
               <h1 className="font-semibold text-lg">Tambahkan ke profil</h1>
               <button
                 className="font-light text-2xl"
@@ -572,28 +585,25 @@ export default function Profile() {
                         mungkin Anda kenal
                       </p>
                       <ul className="space-y-3 font-medium text-blue-700 text-sm">
-                        {!deskProfile && (
-                          <li
-                            className="pt-2 border-t cursor-pointer"
-                            onClick={() => setActiveForm("tentang")}
-                          >
-                            Tambahkan tentang
-                          </li>
-                        )}
-                        {!DataSejarahPerusahaan && (
-                          <li
-                            className="pt-2 border-t cursor-pointer"
-                            onClick={() => setActiveForm("sejarah")}
-                          >
-                            Tambahkan sejarah perusahaan
-                          </li>
-                        )}
+                        <li
+                          className="pt-2 border-t cursor-pointer"
+                          onClick={() => setActiveForm("tentang")}
+                        >
+                          Tambahkan tentang
+                        </li>
 
                         <li
                           className="pt-2 border-t cursor-pointer"
-                          onClick={() => setActiveForm("layanan")}
+                          onClick={() => setActiveForm("pendidikan")}
                         >
-                          Tambahkan layanan atau produk
+                          Tambahkan Pendidikan
+                        </li>
+
+                        <li
+                          className="pt-2 border-t cursor-pointer"
+                          onClick={() => setActiveForm("work_experiences")}
+                        >
+                          Tambahkan Pengalaman Kerja
                         </li>
                       </ul>
                     </div>
@@ -620,6 +630,7 @@ export default function Profile() {
                         >
                           Tambah Penghargaan
                         </li>
+
                         <li
                           className="pt-2 border-t cursor-pointer"
                           onClick={() => setActiveForm("sertifikasi")}
@@ -628,9 +639,9 @@ export default function Profile() {
                         </li>
                         <li
                           className="pt-2 border-t cursor-pointer"
-                          onClick={() => setActiveForm("partner")}
+                          onClick={() => setActiveForm("Organisasi")}
                         >
-                          Tambah Partner/Client
+                          Tambah Organisasi
                         </li>
                       </ul>
                     </div>
@@ -653,9 +664,15 @@ export default function Profile() {
                       <ul className="space-y-3 font-medium text-blue-700 text-sm">
                         <li
                           className="pt-2 border-t cursor-pointer"
-                          onClick={() => setActiveForm("legalitas")}
+                          onClick={() => setActiveForm("Kursus")}
                         >
-                          Tambahkan Legalitas Perusahaan
+                          Tambahkan Kursus
+                        </li>
+                        <li
+                          className="pt-2 border-t cursor-pointer"
+                          onClick={() => setActiveForm("Projek")}
+                        >
+                          Tambahkan Projek
                         </li>
                         {/* <li
                                   className="pt-2 border-t cursor-pointer"
@@ -677,30 +694,30 @@ export default function Profile() {
                   onSaved={() => {
                     toast.success("Data berhasil disimpan!");
                     setActiveForm(null);
-                    navigate("/DashboardPerusahaan/profile");
+                    navigate("/ProfilGuest");
                   }}
                 />
               )}
 
               {/* Form  FormPendidikan */}
-              {activeForm === "sejarah" && (
+              {activeForm === "pendidikan" && (
                 <FormPendidikan
                   onCancel={() => setActiveForm(null)}
                   onSaved={() => {
                     toast.success("Data berhasil disimpan!");
                     setActiveForm(null);
-                    navigate("/DashboardPerusahaan/profile");
+                    navigate("/ProfilGuest");
                   }}
                 />
               )}
               {/* Form  Form Layanan */}
-              {activeForm === "layanan" && (
-                <FormLayanan
+              {activeForm === "work_experiences" && (
+                <FormWorkExperience
                   onCancel={() => setActiveForm(null)}
                   onSaved={() => {
                     toast.success("Data berhasil disimpan!");
                     setActiveForm(null);
-                    navigate("/DashboardPerusahaan/profile");
+                    navigate("/ProfilGuest");
                   }}
                 />
               )}
@@ -713,7 +730,7 @@ export default function Profile() {
                   onSaved={() => {
                     toast.success("Data berhasil disimpan!");
                     setActiveForm(null);
-                    navigate("/DashboardPerusahaan/profile");
+                    navigate("/ProfilGuest");
                   }}
                 />
               )}
@@ -725,18 +742,18 @@ export default function Profile() {
                   onSaved={() => {
                     toast.success("Data berhasil disimpan!");
                     setActiveForm(null);
-                    navigate("/DashboardPerusahaan/profile");
+                    navigate("/ProfilGuest");
                   }}
                 />
               )}
               {/* Form  patner client */}
-              {activeForm === "partner" && (
-                <FormPatnerClient
+              {activeForm === "Organisasi" && (
+                <FormOrganisasi
                   onCancel={() => setActiveForm(null)}
                   onSaved={() => {
                     toast.success("Data berhasil disimpan!");
                     setActiveForm(null);
-                    navigate("/DashboardPerusahaan/profile");
+                    navigate("/ProfilGuest");
                   }}
                 />
               )}
@@ -744,23 +761,26 @@ export default function Profile() {
               {/*  =================================================== */}
               {/* ACTIVE FORM INFORMASI LAINNYA  */}
               {/* Form  Legalitas */}
-              {activeForm === "legalitas" && (
-                <FormLegalitas
+              {activeForm === "Kursus" && (
+                <FormKursus
                   onCancel={() => setActiveForm(null)}
                   onSaved={() => {
                     toast.success("Data berhasil disimpan!");
                     setActiveForm(null);
-                    navigate("/DashboardPerusahaan/profile");
+                    navigate("/ProfilGuest");
                   }}
                 />
               )}
-
-              {/* Struktur Organisasi 
-                      {activeForm === "StrukturOrganisasi" && (
-                        <FormStrukturOrganisasi onCancel={() => setActiveForm(null)} />
-                      )} */}
-
-              {/*  =================================================== */}
+              {activeForm === "Projek" && (
+                <FormProjek
+                  onCancel={() => setActiveForm(null)}
+                  onSaved={() => {
+                    toast.success("Data berhasil disimpan!");
+                    setActiveForm(null);
+                    navigate("/ProfilGuest");
+                  }}
+                />
+              )}
             </div>
           </div>
         </Modal>

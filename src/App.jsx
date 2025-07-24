@@ -29,6 +29,7 @@ const ProfilGuest = React.lazy(() => import("./pages/ProfileGuest"));
 const JobDetail = React.lazy(() => import("./components/Guest/JobDetail")); // ✅ Tambahkan ini
 const UpdatePassword = React.lazy(() => import("./pages/Auth/UpdatePassword")); // ✅ Tambahkan ini
 
+
 function App() {
   const location = useLocation();
   const navigate = useNavigate();

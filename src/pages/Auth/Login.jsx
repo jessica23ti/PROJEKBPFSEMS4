@@ -43,7 +43,9 @@ export default function Login() {
         });
       console.log(dataForm.email, dataForm.password);
       if (loginError) {
-        setError("E‑mail atau password salah.");
+        setError(
+          "Password Atau Username salah, Atau bisa jadi anda belum punya akun "
+        );
         return;
       }
 

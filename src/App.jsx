@@ -12,7 +12,7 @@ const Perusahaan = React.lazy(() => import("./layouts/Perusahaan"));
 const Guest = React.lazy(() => import("./layouts/Pelamar"));
 const GuestHome = React.lazy(() => import("./pages/GuestHome"));
 const Login = React.lazy(() => import("./pages/Auth/Login"));
-const BerandaGuest = React.lazy(() => import("./pages/BerandaGuest")); //ini belum
+const BerandaGuest = React.lazy(() => import("./pages/BerandaGuest")); 
 const TablePerusahaan = React.lazy(() =>
   import("./pages/perusahaan/TablePerusahaan")
 );

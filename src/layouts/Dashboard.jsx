@@ -27,7 +27,7 @@ export default function Pelamar() {
           href="https://fonts.googleapis.com/icon?family=Material+Icons"
           rel="stylesheet"
         />
-        <div className="page-wrapper bg-gradient-to-b from-purple-400/10  via-gray-100 to-gray-100">
+        <div className="bg-gradient-to-b from-purple-400/10 via-gray-100 to-gray-100 page-wrapper">
           <Navigation
             isMobile={isMobile}
             onToggleMenu={toggleMenu}

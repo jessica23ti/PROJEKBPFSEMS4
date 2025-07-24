@@ -35,8 +35,6 @@ export default function JobDetail() {
       return;
     }
 
-    console.log("Data dari Supabase ALL:", data);
-
     const formattedJobs = data.map((job) => ({
       id: job.id,
       title: job.Nama_Posisi,
@@ -46,17 +44,43 @@ export default function JobDetail() {
         ? job.Job_description.replace(/<[^>]+>/g, "").slice(0, 100) + "..."
         : "No description",
       category: job.Nama_Posisi,
-      logo: "",
+      logo: "../../../src/assets/company_icon.svg",
       company: "Perusahaan",
     }));
 
     setJobsData(formattedJobs);
-    console.log("Formatted jobs:", jobsData);
+    console.log("Formatted jobs:", formattedJobs); // Bukan jobsData
   };
+
+  // useEffect untuk detail job
   useEffect(() => {
-    fetchJobs();
-    fetchAllJobs();
+    let isSubscribed = true;
+
+    const loadJobData = async () => {
+      if (isSubscribed) await fetchJobs();
+    };
+
+    loadJobData();
+
+    return () => {
+      isSubscribed = false; // unsubscribe
+    };
   }, [id]);
+
+  // useEffect untuk semua job (hanya sekali load)
+  useEffect(() => {
+    let isSubscribed = true;
+
+    const loadAllJobs = async () => {
+      if (isSubscribed) await fetchAllJobs();
+    };
+
+    loadAllJobs();
+
+    return () => {
+      isSubscribed = false; // unsubscribe
+    };
+  }, []);
   if (loading) {
     return <div className="mt-10 text-gray-600 text-center">Loading...</div>;
   }

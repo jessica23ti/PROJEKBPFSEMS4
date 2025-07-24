@@ -6,28 +6,28 @@ import { FaHome } from "react-icons/fa";
 import { FiSearch } from "react-icons/fi";
 import React, { useState } from "react";
 import { NavLink } from "react-router-dom";
-
+import { handleSignOut } from "../../../model/userModel";
 export default function Navigation({ isMobile, onToggleMenu, menuOpen }) {
   const [profileOpen, setProfileOpen] = useState(false);
 
   return (
     <>
-      <header className="bg-white px-6 py-3 shadow-xl shadow-purple-400/40">
-        <div className="flex items-center justify-between">
+      <header className="bg-white shadow-purple-400/40 shadow-xl px-6 py-3">
+        <div className="flex justify-between items-center">
           {/* KIRI: Logo + Search */}
           <div className="flex items-center gap-4">
-            <div className="text-3xl font-bold text-purple-700">
+            <div className="font-bold text-purple-700 text-3xl">
               Job<span className="font-light text-purple-700">linker</span>
             </div>
             {!isMobile && (
               <div className="relative">
-                <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400">
+                <span className="top-1/2 left-3 absolute text-gray-400 -translate-y-1/2 transform">
                   <FiSearch />
                 </span>
                 <input
                   type="text"
                   placeholder="Search"
-                  className="bg-gray-100 rounded-md pl-10 pr-4 py-1 text-sm border-none focus:outline-none w-64"
+                  className="bg-gray-100 py-1 pr-4 pl-10 border-none rounded-md focus:outline-none w-64 text-sm"
                 />
               </div>
             )}
@@ -35,8 +35,11 @@ export default function Navigation({ isMobile, onToggleMenu, menuOpen }) {
 
           {/* TENGAH: Navigasi */}
           {!isMobile && (
-            <nav className="absolute left-1/2 -translate-x-1/2 flex items-center gap-8 text-sm text-gray-700">
-              <NavLink to="/BerandaGuest" className="flex flex-col items-center">
+            <nav className="left-1/2 absolute flex items-center gap-8 text-gray-700 text-sm -translate-x-1/2">
+              <NavLink
+                to="/BerandaGuest"
+                className="flex flex-col items-center"
+              >
                 <FaHome className="text-lg" />
                 <span>Home</span>
               </NavLink>
@@ -69,34 +72,26 @@ export default function Navigation({ isMobile, onToggleMenu, menuOpen }) {
                   <img
                     id="profile-avatar"
                     src="https://avatar.iran.liara.run/public/28"
-                    className="w-5 h-5 rounded-full"
+                    className="rounded-full w-5 h-5"
                   />
                   <span>Profile ▾</span>
                 </button>
 
                 {profileOpen && (
-                  <div className="absolute right-0 mt-2 w-40 bg-white border rounded-md shadow-lg z-50">
+                  <div className="right-0 z-50 absolute bg-white shadow-lg mt-2 border rounded-md w-40">
                     <NavLink
-                      to="/profile"
-                      className="block px-4 py-2 text-gray-700 hover:bg-gray-100"
-                      onClick={() => setProfileOpen(false)}
-                    >
-                      View Profile
-                    </NavLink>
-                    <NavLink
-                      to="/settings"
-                      className="block px-4 py-2 text-gray-700 hover:bg-gray-100"
+                      to="/pengaturanGuest"
+                      className="block hover:bg-gray-100 px-4 py-2 w-full text-gray-700"
                       onClick={() => setProfileOpen(false)}
                     >
                       Settings
                     </NavLink>
-                    <NavLink
-                      to="/logout"
-                      className="block px-4 py-2 text-gray-700 hover:bg-gray-100"
-                      onClick={() => setProfileOpen(false)}
+                    <button
+                      className="block hover:bg-gray-100 px-4 py-2 text-gray-700"
+                      onClick={() => handleSignOut()}
                     >
                       Logout
-                    </NavLink>
+                    </button>
                   </div>
                 )}
               </div>

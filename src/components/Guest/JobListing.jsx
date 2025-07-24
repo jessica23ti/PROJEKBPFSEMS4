@@ -36,7 +36,7 @@ export default function JobListing() {
         ? job.Job_description.replace(/<[^>]+>/g, "").slice(0, 100) + "..."
         : "No description",
       category: job.Nama_Posisi,
-      logo: "",
+      logo: "../../../src/assets/company_icon.svg",
       company: "Perusahaan",
     }));
 

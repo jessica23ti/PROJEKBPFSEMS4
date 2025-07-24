@@ -42,6 +42,20 @@ export const fetchByUserField = async (FieldID, tableName, key) => {
   console.log("Data user:", data);
   return data;
 };
+export const fetchByUserFieldAllKey = async (FieldID, tableName, key) => {
+  const { data, error } = await supabase
+    .from(tableName)
+    .select("*")
+    .eq(FieldID, key);
+
+  if (error) {
+    console.error("Error:", error.message);
+    return null;
+  }
+
+  console.log("Data user:", data);
+  return data;
+};
 
 export const uploadImageToSupabase = async (file, userId) => {
   if (!file || !userId) {

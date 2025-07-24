@@ -6,7 +6,7 @@ import Modal from "react-modal";
 import { toast } from "react-toastify";
 
 import { deleteData, getCurrentUserId } from "../../../../model/userModel";
-import { FormLayananEdit } from "../FormInti/FormSorotanPerusahaan";
+import { FormPenghargaanEdit } from "../FormInti/FormEdit";
 export default function PenghargaanUI({ data = [] }) {
   const [isOpen, setIsOpen] = useState(false);
   const [formData, setFormData] = useState(null); //tambahkan ini untuk simpan data edit
@@ -35,25 +35,7 @@ export default function PenghargaanUI({ data = [] }) {
     console.log(formData);
     setIsOpen(true); // buka modal form edit
   };
-  //  <div className="flex justify-end">
-  //               <div>
-  //                 {" "}
-  //                 <button
-  //                   className="text-blue-500 hover:text-blue-700 text-xl"
-  //                   onClick={() => handleEdit(item)}
-  //                 >
-  //                   <AiOutlineEdit />
-  //                 </button>
-  //               </div>
-  //               <div>
-  //                 <button
-  //                   className="text-red-500 hover:text-red-700 text-xl"
-  //                   onClick={handleDelete}
-  //                 >
-  //                   <MdDelete />
-  //                 </button>
-  //               </div>
-  //             </div>
+
   return (
     <>
       {/* Work Experiences */}
@@ -66,31 +48,58 @@ export default function PenghargaanUI({ data = [] }) {
           </p>
         ) : (
           data.map((item, index) => (
-            <div className="flex items-start space-x-4">
-              <img
-                className="flex flex-shrink-0 justify-center items-center bg-yellow-500 rounded-full w-20 h-20 font-bold text-white text-lg select-none"
-                src={item?.image_penghargaan}
-                alt="Penghargaan "
-              />
-              <div>
-                <h3 className="font-semibold text-md">
-                  {item?.Nama_Penghargaan}
-                </h3>
-                <p className="text-gray-600 text-sm">
-                  {item?.Kategori_Penghargaan} || {item?.Tahun}
-                </p>
-                <p className="text-gray-600 text-sm">{item?.Penyelenggara}</p>
-                <p className="mt-1 text-gray-500 text-xs">
-                  Penghargaan URL :{" "}
-                  <span className="text-blue-500 underline cursor-pointer">
-                    Click Here<a href={data?.URL}>{data?.Nama_Penghargaan}</a>
-                  </span>
-                </p>
-                <p className="mt-1 text-gray-700 text-sm">
-                  {item?.Deskripsi_Penghargaan}
-                </p>
+            <>
+              <div className="flex justify-between items-center gap-4 py-4 border-b">
+                <div className="flex flex-grow gap-4">
+                  <img
+                    className="flex flex-shrink-0 justify-center items-center bg-yellow-500 rounded-full w-20 h-20 font-bold text-white text-lg select-none"
+                    src={item?.image_penghargaan}
+                    alt="Penghargaan"
+                  />
+                  <div className="flex-grow">
+                    <h3 className="font-semibold text-md">
+                      {item?.Nama_Penghargaan}
+                    </h3>
+                    <p className="text-gray-600 text-sm">
+                      {item?.Kategori_Penghargaan} || {item?.Tahun}
+                    </p>
+                    <p className="text-gray-600 text-sm">
+                      {item?.Penyelenggara}
+                    </p>
+                    <p className="mt-1 text-gray-500 text-xs">
+                      Penghargaan URL:{" "}
+                      <span className="text-blue-500 underline cursor-pointer">
+                        <a
+                          href={item?.URL}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {item?.Nama_Penghargaan}
+                        </a>
+                      </span>
+                    </p>
+                    <p className="mt-1 text-gray-700 text-sm">
+                      {item?.Deskripsi_Penghargaan}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex gap-2">
+                  <button
+                    className="text-blue-500 hover:text-blue-700 text-xl"
+                    onClick={() => handleEdit(item)}
+                  >
+                    <AiOutlineEdit />
+                  </button>
+                  <button
+                    className="text-red-500 hover:text-red-700 text-xl"
+                    onClick={() => handleDelete(item)}
+                  >
+                    <MdDelete />
+                  </button>
+                </div>
               </div>
-            </div>
+            </>
           ))
         )}
       </section>
@@ -101,7 +110,7 @@ export default function PenghargaanUI({ data = [] }) {
         className="outline-none"
         overlayClassName="fixed inset-0 bg-black/50 flex items-center justify-center"
       >
-        <div className="bg-white shadow-lg rounded-lg w-full min-w-[500px] max-w-2xl max-h-[600px] overflow-y-auto">
+        <div className="bg-white shadow-lg rounded-lg w-full min-w-[500px] max-w-2xl max-h-[620px] overflow-y-auto">
           <div className="flex justify-between items-center p-4 border-b">
             <h1 className="font-semibold text-lg">Edit Layanan Perusahaan</h1>
             <button className="text-2xl" onClick={() => setIsOpen(false)}>
@@ -109,7 +118,7 @@ export default function PenghargaanUI({ data = [] }) {
             </button>
           </div>
 
-          <FormLayananEdit
+          <FormPenghargaanEdit
             onCancel={() => setIsOpen(false)}
             onSaved={() => {
               toast.success("Data berhasil diperbarui!");

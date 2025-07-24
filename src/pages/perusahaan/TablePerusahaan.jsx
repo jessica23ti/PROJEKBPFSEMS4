@@ -3,6 +3,7 @@ import {
   MagnifyingGlassIcon,
   ChevronUpDownIcon,
 } from "@heroicons/react/24/outline";
+import { Link } from "react-router-dom";
 import { PencilIcon, UserPlusIcon } from "@heroicons/react/24/solid";
 import {
   Card,
@@ -105,10 +106,12 @@ export default function TablePerusahaan() {
                 <Button variant="outlined" size="sm">
                   view all
                 </Button>
-                <Button className="flex items-center gap-3" size="sm">
-                  <UserPlusIcon strokeWidth={2} className="w-4 h-4" /> Add
-                  member
-                </Button>
+                <Link to="/DashboardPerusahaan/Offerjob">
+                  <Button className="flex items-center gap-3" size="sm">
+                    <UserPlusIcon strokeWidth={2} className="w-4 h-4" /> Add
+                    member
+                  </Button>
+                </Link>
               </div>
             </div>
             <div className="flex md:flex-row flex-col justify-between items-center gap-4">

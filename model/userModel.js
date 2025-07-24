@@ -138,3 +138,14 @@ export async function updateDataSupabase({ table, formData, user_id_column }) {
 
   return { data, error };
 }
+export const handleSignOut = async () => {
+  const { error } = await supabase.auth.signOut();
+
+  if (error) {
+    console.error("Error saat logout:", error.message);
+  } else {
+    console.log("Berhasil logout");
+    // Arahkan ke halaman login, beranda, dsb
+    window.location.href = "/Login"; // sesuaikan dengan routing kamu
+  }
+};

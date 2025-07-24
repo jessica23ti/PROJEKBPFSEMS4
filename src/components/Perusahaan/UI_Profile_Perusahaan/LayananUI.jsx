@@ -7,7 +7,7 @@ import { toast } from "react-toastify";
 import { deleteData, getCurrentUserId } from "../../../../model/userModel";
 import {
   FormLayananEdit,
-} from "../FormInti/FormSorotanPerusahaan";
+} from "../FormInti/FormEdit";
 
 export default function LayananUI({ data = [] }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -40,14 +40,14 @@ export default function LayananUI({ data = [] }) {
       <section className="bg-white shadow p-4 rounded-lg">
         <div className="flex justify-between mb-4">
           <h1 className="font-semibold text-lg">Layanan Perusahaan</h1>
-          <div className="flex gap-2">
-            {/* <button
+          {/* <div className="flex gap-2">
+            <button
               className="text-blue-500 hover:text-blue-700 text-xl"
               onClick={() => setIsOpen(true)}
             >
               <AiOutlinePlus className="text-2xl" />{" "}
-            </button> */}
-          </div>
+            </button>
+          </div> */}
         </div>
 
         {data.length === 0 ? (

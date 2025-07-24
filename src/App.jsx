@@ -19,6 +19,7 @@ const TablePerusahaan = React.lazy(() =>
 const TablePelamar = React.lazy(() =>
   import("./pages/perusahaan/TablePelamar")
 );
+const Offerjob = React.lazy(() => import("./pages/perusahaan/Offerjob"));
 const Profile = React.lazy(() => import("./pages/perusahaan/Profile"));
 const Pengaturan = React.lazy(() => import("./pages/perusahaan/Pengaturan"));
 const SignUp = React.lazy(() => import("./pages/Auth/SignUp"));
@@ -115,6 +116,9 @@ function App() {
 
           {/* /DashboardPerusahaan/table-pelamar */}
           <Route path="table-pelamar" element={<TablePelamar />} />
+
+          {/* /DashboardPerusahaan/Form Offer Job */}
+          <Route path="Offerjob" element={<Offerjob />} />
 
           {/* /DashboardPerusahaan/profile */}
           <Route path="profile" element={<Profile />} />

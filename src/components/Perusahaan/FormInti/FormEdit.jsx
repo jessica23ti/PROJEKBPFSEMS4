@@ -367,6 +367,246 @@ export const FormPenghargaanEdit = ({ onSaved, onCancel, Data }) => {
     </div>
   );
 };
+export const FormPengalamanKerjaEdit = ({ onSaved, onCancel, Data }) => {
+  const [error, setError] = useState("");
+  const [dataForm, setDataForm] = useState({
+    id: "",
+    position: "",
+    company_name: "",
+    description: "",
+    start_date: "",
+    end_date: "",
+  });
+  const [oldImagePath, setOldImagePath] = useState(null);
+
+  useEffect(() => {
+    if (Data) {
+      setDataForm({
+        id: Data.id || "",
+        position: Data.position || "",
+        company_name: Data.company_name || "",
+        description: Data.description || "",
+        start_date: Data.start_date || "",
+        end_date: Data.end_date || "",
+      });
+    }
+  }, [Data]);
+
+  const handleSubmit = (e) => {
+    handleSubmitReusable({
+      e,
+      table: "work_experiences",
+      formData: dataForm,
+      onSuccess: () => onSaved?.(),
+      onError: (msg) => setError(msg),
+    });
+  };
+
+  return (
+    <div className="px-6 w-[500px]">
+      {error && <p className="mb-3 text-red-500 text-sm">{error}</p>}
+
+      <form className="w-full" onSubmit={handleSubmit}>
+        <div className="mb-3">
+          <label className="block mb-1 font-medium text-gray-700 text-sm">
+            Position
+          </label>
+          <input
+            type="text"
+            name="position"
+            className="p-2 border rounded-md w-full text-sm"
+            onChange={(e) => handleInputChange(e, setDataForm)}
+            value={dataForm.position}
+          />
+        </div>
+
+        <div className="mb-3">
+          <label className="block mb-1 font-medium text-gray-700 text-sm">
+            Company Name
+          </label>
+          <input
+            type="text"
+            name="company_name"
+            className="p-2 border rounded-md w-full text-sm"
+            onChange={(e) => handleInputChange(e, setDataForm)}
+            value={dataForm.company_name}
+          />
+        </div>
+        <div className="mb-3">
+          <label className="block mb-1 font-medium text-gray-700 text-sm">
+            Description
+          </label>
+          <input
+            type="text"
+            name="description"
+            className="p-2 border rounded-md w-full text-sm"
+            onChange={(e) => handleInputChange(e, setDataForm)}
+            value={dataForm.description}
+          />
+        </div>
+        <div className="mb-3">
+          <label className="block mb-1 font-medium text-gray-700 text-sm">
+            Start Date
+          </label>
+          <input
+            type="date"
+            name="start_date"
+            className="p-2 border rounded-md w-full text-sm"
+            onChange={(e) => handleInputChange(e, setDataForm)}
+            value={dataForm.start_date}
+          />
+        </div>
+        <div className="mb-3">
+          <label className="block mb-1 font-medium text-gray-700 text-sm">
+            End Date
+          </label>
+          <input
+            type="date"
+            name="end_date"
+            className="p-2 border rounded-md w-full text-sm"
+            onChange={(e) => handleInputChange(e, setDataForm)}
+            value={dataForm.end_date}
+          />
+        </div>
+        <div className="flex justify-end mt-4 mb-5">
+          <button
+            type="button"
+            onClick={() => onCancel()}
+            className="bg-gray-200 hover:bg-gray-300 mr-2 px-4 py-1 rounded-md text-sm"
+          >
+            Batal
+          </button>
+          <button
+            type="submit"
+            className="bg-blue-600 hover:bg-blue-700 px-4 py-1 rounded-md text-white text-sm"
+          >
+            Simpan
+          </button>
+        </div>
+      </form>
+    </div>
+  );
+};
+export const FormPendidikanEdit = ({ onSaved, onCancel, Data }) => {
+  const [error, setError] = useState("");
+  const [dataForm, setDataForm] = useState({
+    id: "",
+    school_name: "",
+    degree: "",
+    major: "",
+    start_date: "",
+    end_date: "",
+  });
+  const [oldImagePath, setOldImagePath] = useState(null);
+
+  useEffect(() => {
+    if (Data) {
+      setDataForm({
+        id: Data.id || "",
+        school_name: Data.school_name || "",
+        degree: Data.degree || "",
+        major: Data.major || "",
+        start_date: Data.start_date || "",
+        end_date: Data.end_date || "",
+      });
+    }
+  }, [Data]);
+
+  const handleSubmit = (e) => {
+    handleSubmitReusable({
+      e,
+      table: "educations",
+      formData: dataForm,
+      onSuccess: () => onSaved?.(),
+      onError: (msg) => setError(msg),
+    });
+  };
+
+  return (
+    <div className="px-6 w-[500px]">
+      {error && <p className="mb-3 text-red-500 text-sm">{error}</p>}
+
+      <form className="w-full" onSubmit={handleSubmit}>
+        <div className="mb-3">
+          <label className="block mb-1 font-medium text-gray-700 text-sm">
+            School Name
+          </label>
+          <input
+            type="text"
+            name="school_name"
+            className="p-2 border rounded-md w-full text-sm"
+            onChange={(e) => handleInputChange(e, setDataForm)}
+            value={dataForm.school_name}
+          />
+        </div>
+
+        <div className="mb-3">
+          <label className="block mb-1 font-medium text-gray-700 text-sm">
+            Degree
+          </label>
+          <input
+            type="text"
+            name="degree"
+            className="p-2 border rounded-md w-full text-sm"
+            onChange={(e) => handleInputChange(e, setDataForm)}
+            value={dataForm.degree}
+          />
+        </div>
+        <div className="mb-3">
+          <label className="block mb-1 font-medium text-gray-700 text-sm">
+            Major
+          </label>
+          <input
+            type="text"
+            name="major"
+            className="p-2 border rounded-md w-full text-sm"
+            onChange={(e) => handleInputChange(e, setDataForm)}
+            value={dataForm.major}
+          />
+        </div>
+        <div className="mb-3">
+          <label className="block mb-1 font-medium text-gray-700 text-sm">
+            Start Date
+          </label>
+          <input
+            type="date"
+            name="start_date"
+            className="p-2 border rounded-md w-full text-sm"
+            onChange={(e) => handleInputChange(e, setDataForm)}
+            value={dataForm.start_date}
+          />
+        </div>
+        <div className="mb-3">
+          <label className="block mb-1 font-medium text-gray-700 text-sm">
+            End Date
+          </label>
+          <input
+            type="date"
+            name="end_date"
+            className="p-2 border rounded-md w-full text-sm"
+            onChange={(e) => handleInputChange(e, setDataForm)}
+            value={dataForm.end_date}
+          />
+        </div>
+        <div className="flex justify-end mt-4 mb-5">
+          <button
+            type="button"
+            onClick={() => onCancel()}
+            className="bg-gray-200 hover:bg-gray-300 mr-2 px-4 py-1 rounded-md text-sm"
+          >
+            Batal
+          </button>
+          <button
+            type="submit"
+            className="bg-blue-600 hover:bg-blue-700 px-4 py-1 rounded-md text-white text-sm"
+          >
+            Simpan
+          </button>
+        </div>
+      </form>
+    </div>
+  );
+};
 
 export const FormSertifikasiEdit = ({ onSaved, onCancel, Data }) => {
   const [error, setError] = useState("");

@@ -66,7 +66,7 @@ export default function PenghargaanUI({ data = [] }) {
     <>
       {/* Work Experiences */}
       <section className="space-y-6 bg-white shadow p-4 rounded-lg">
-        <h2 className="mb-2 font-semibold text-lg">Penghargaan Perusahaan </h2>
+        <h2 className="mb-2 font-semibold text-lg">Penghargaan  </h2>
         {/* Experience 1 */}
         {data.length === 0 ? (
           <p className="text-gray-500 italic">

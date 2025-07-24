@@ -31,6 +31,7 @@ import {
   getCurrentUserId,
   uploadImageToSupabase,
   subscribeToTable,
+  fetchByUserFieldAllKey,
 } from "../../model/userModel";
 import { supabase } from "../../supabaseClient";
 import EditProfile from "../components/Perusahaan/EditProfile";
@@ -48,6 +49,8 @@ import {
   FormProjek,
   FormWorkExperience,
 } from "../components/Guest/Form/FormWorkExperience";
+import WorkExperienceUI from "../components/Perusahaan/UI_Profile_Perusahaan/WorkExperienceUI";
+import PendidikanUI from "../components/Perusahaan/UI_Profile_Perusahaan/PendidikanUI";
 export default function Profile() {
   const [isIntiOpen, setIntiOpen] = useState(true);
   const [isRekomOpen, setRekomOpen] = useState(false);
@@ -59,7 +62,7 @@ export default function Profile() {
   const navigate = useNavigate();
   const [isSorotanOpen, setSorotanOpen] = useState(false);
   const [isInfoLainOpen, setInfoLainOpen] = useState(false);
-
+  const [UmayKnow, setUmayKnow] = useState([]);
   const [showMoreActivities, setShowMoreActivities] = useState(false);
   const [showMoreSkills, setShowMoreSkills] = useState(false);
   const [showMorePeople, setShowMorePeople] = useState(false);
@@ -67,70 +70,44 @@ export default function Profile() {
 
   // untuk data sample ini nanti akan jes ganti dengan data dari table
   // Sample data for the right sidebar lists
-  const otherMembers = [
-    {
-      id: 1,
-      name: "Marie Clark",
-      info: "User Information",
-      img: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/4edf9cc2-c661-4984-9161-c10d6d4372f4.png",
-    },
-    {
-      id: 2,
-      name: "Tom Karen",
-      info: "User Information",
-      img: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/6b884b34-349f-46af-bcd3-e27bbefc049b.png",
-    },
-    {
-      id: 3,
-      name: "Marie Clark",
-      info: "User Information",
-      img: "https://placehold.co/40x40?text=MC&bg=bbb&fg=fff",
-    },
-    {
-      id: 4,
-      name: "Tom Karen",
-      info: "User Information",
-      img: "https://placehold.co/40x40?text=TK&bg=666&fg=fff",
-    },
-  ];
 
-  const peopleYouMayKnow = [
-    {
-      id: 1,
-      name: "Karl Mill",
-      info: "User Information",
-      img: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/6d7928c3-7031-4cc0-87e2-ec65eaad5efe.png",
-    },
-    {
-      id: 2,
-      name: "Tom Karen",
-      info: "User Information",
-      img: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2f0f7892-b590-417c-aafa-36d137338205.png",
-    },
-    {
-      id: 3,
-      name: "Mila Teren",
-      info: "User Information",
-      img: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/f884b2f5-5799-4f61-85a2-2a41fab7e0ce.png",
-    },
-  ];
+  // const peopleYouMayKnow = [
+  //   {
+  //     id: 1,
+  //     name: "Karl Mill",
+  //     info: "User Information",
+  //     img: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/6d7928c3-7031-4cc0-87e2-ec65eaad5efe.png",
+  //   },
+  //   {
+  //     id: 2,
+  //     name: "Tom Karen",
+  //     info: "User Information",
+  //     img: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2f0f7892-b590-417c-aafa-36d137338205.png",
+  //   },
+  //   {
+  //     id: 3,
+  //     name: "Mila Teren",
+  //     info: "User Information",
+  //     img: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/f884b2f5-5799-4f61-85a2-2a41fab7e0ce.png",
+  //   },
+  // ];
 
   const courses = [
     {
       id: 1,
-      title: "Lorem ipsum dolor sit amet",
+      title: "How To Install Linux",
       views: "72,450 viewers",
       img: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/02e22e5f-d524-4e5d-8377-5cfb240376ab.png",
     },
     {
       id: 2,
-      title: "Lorem ipsum dolor sit amet",
+      title: "How To make a CV",
       views: "4,658 viewers",
       img: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/071ec918-6313-4ad9-993c-1ff5264f72ca.png",
     },
     {
       id: 3,
-      title: "Lorem ipsum dolor sit amet",
+      title: "How To be a Boss",
       views: "31,296 viewers",
       img: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/12ba96d0-437e-4f62-924b-eb969f2d7682.png",
     },
@@ -177,6 +154,7 @@ export default function Profile() {
       Organisasi: null,
       Sertifikasi: null,
       Penghargaan: null,
+      deskProfile: null,
     });
 
     const [loading, setLoading] = useState(true);
@@ -189,6 +167,7 @@ export default function Profile() {
         SertifikasiSub,
         ProjekSub,
         OrganisasiSub,
+        deskProfileSub,
         KursusSub;
       let isMounted = true;
 
@@ -205,6 +184,7 @@ export default function Profile() {
             PenghargaanRes,
             SertifikasiRes,
             ProjekRes,
+            deskProfileRes,
             OrganisasiRes,
             KursusRes,
           ] = await Promise.all([
@@ -216,11 +196,13 @@ export default function Profile() {
             fetchByUserId(userId, "Organisasi"),
             fetchByUserId(userId, "Sertifikasi_Perusahaan"),
             fetchByUserId(userId, "Penghargaan"),
+            fetchByUserId(userId, "Desk_profile_perusahaan"),
           ]);
 
           if (isMounted) {
             setData({
               dataProfileUser: profileRes?.[0] || null,
+              deskProfile: deskProfileRes || [],
               DataPendidikan: deskPendidikanRes || [],
               Kursus: KursusRes || [],
               Penghargaan: PenghargaanRes || [],
@@ -258,6 +240,11 @@ export default function Profile() {
         ProjekSub = subscribeToTable("Projek", userId, fetchData);
         OrganisasiSub = subscribeToTable("Organisasi", userId, fetchData);
         KursusSub = subscribeToTable("Kursus", userId, fetchData);
+        deskProfileSub = subscribeToTable(
+          "Desk_profile_perusahaan",
+          userId,
+          fetchData
+        );
       };
 
       fetchData();
@@ -273,11 +260,30 @@ export default function Profile() {
         if (ProjekSub) supabase.removeChannel(ProjekSub);
         if (OrganisasiSub) supabase.removeChannel(OrganisasiSub);
         if (KursusSub) supabase.removeChannel(KursusSub);
+        if (deskProfileSub) supabase.removeChannel(deskProfileSub);
       };
     }, []);
 
     return { ...data, loading };
   }
+  const fetchUserProfilePelamar = async () => {
+    try {
+      const data = await fetchByUserFieldAllKey(
+        "role",
+        "Profile_user",
+        "Pelamar"
+      );
+      setUmayKnow(data || null);
+    } catch (err) {
+      console.error("Error fetchUserProfile:", err);
+    } finally {
+    }
+  };
+
+  useEffect(() => {
+    fetchUserProfilePelamar();
+  }, []);
+
   const {
     dataProfileUser,
     DataPendidikan,
@@ -288,6 +294,7 @@ export default function Profile() {
     Sertifikasi,
     Penghargaan,
     loading,
+    deskProfile,
   } = useFetchByUserId();
   if (loading) return <LoadingOverlay />;
   return (
@@ -424,6 +431,8 @@ export default function Profile() {
             navigate("/ProfilGuest");
           }}
         />
+        {/* Tentang */}
+        {deskProfile && <Tentang data={deskProfile} />}
         {/* Actions */}
         <section className="bg-white shadow p-4 rounded-lg">
           <span className="flex justify-between">
@@ -458,89 +467,14 @@ export default function Profile() {
             </p>
           )}
         </section>
-        {/* Work Experiences */}
-        <section className="space-y-6 bg-white shadow p-4 rounded-lg">
-          <h2 className="mb-2 font-semibold text-lg">Work Experiences</h2>
-          {/* Experience 1 */}
-          <div className="flex items-start space-x-4">
-            <div className="flex flex-shrink-0 justify-center items-center bg-yellow-500 rounded-full w-10 h-10 font-bold text-white text-lg select-none">
-              {/* Could use an icon here */}F
-            </div>
-            <div>
-              <h3 className="font-semibold text-md">
-                Freelance UX/UI designer
-              </h3>
-              <p className="text-gray-600 text-sm">
-                Lorem ipsum &nbsp;
-                <span className="font-semibold text-purple-600 underline cursor-pointer">
-                  Lorem ipsum
-                </span>
-              </p>
-              <p className="mt-1 text-gray-500 text-xs">
-                Jun 2022 — Present &nbsp;{" "}
-                <span className="text-purple-500 underline cursor-pointer">
-                  1yr 02 mos
-                </span>
-              </p>
-              <p className="mt-1 text-gray-700 text-sm">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
-                dapibus eros eu vehicula interdum. Cum soc utricies massa.
-                Curabitur rutrum diam id consequat consequat.
-              </p>
-            </div>
-          </div>
-
-          {/* Experience 2 */}
-          <div className="flex items-start space-x-4">
-            <div className="flex flex-shrink-0 justify-center items-center bg-purple-600 rounded-full w-10 h-10 font-bold text-white text-lg select-none">
-              U
-            </div>
-            <div>
-              <h3 className="font-semibold text-md">UX/UI designer</h3>
-              <p className="text-gray-600 text-sm">
-                Lorem ipsum &nbsp;
-                <span className="font-semibold text-purple-600 underline cursor-pointer">
-                  Lorem ipsum
-                </span>
-              </p>
-              <p className="mt-1 text-gray-500 text-xs">
-                Jun 2022 — Present &nbsp;{" "}
-                <span className="text-purple-500 underline cursor-pointer">
-                  3 mos
-                </span>
-              </p>
-              <p className="mt-1 text-gray-700 text-sm">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
-                dapibus eros eu vehicula interdum.
-              </p>
-            </div>
-          </div>
-        </section>
-        {/* Skills */}
-        <section className="space-y-3 bg-white shadow p-4 rounded-lg">
-          <h2 className="mb-2 font-semibold text-lg">Mitra Kerja </h2>
-          <ul className="space-y-1 max-w-xl text-gray-700 text-sm list-disc list-inside">
-            <li>PT JNSTECH</li>
-            <li>PT ELSHATECH</li>
-            <li>PT FAIZTECH</li>
-            {showMoreSkills && (
-              <>
-                <li>Lorem ipsum dolor sit extra 1</li>
-                <li>Lorem ipsum dolor sit extra 2</li>
-              </>
-            )}
-          </ul>
-          <button
-            type="button"
-            onClick={() => setShowMoreSkills(!showMoreSkills)}
-            className="flex items-center space-x-1 rounded focus:outline-none focus:ring-2 focus:ring-purple-500 font-medium text-purple-600 hover:underline"
-            aria-expanded={showMoreSkills}
-          >
-            <span>
-              {showMoreSkills ? "Show less skills" : "Show all skills"}
-            </span>
-          </button>
-        </section>
+        {/* Penghargaan */}
+        {Penghargaan && <PenghargaanUI data={Penghargaan} />}
+        {/* Sertifikasi */}
+        {Sertifikasi && <SertifikasiUI data={Sertifikasi} />}
+        {/* work_experiences */}
+        {work_experiences && <WorkExperienceUI data={work_experiences} />}
+        {/* work_experiences */}
+        {DataPendidikan && <PendidikanUI data={DataPendidikan} />}
 
         {/* Modal Overlay */}
         <Modal
@@ -585,12 +519,14 @@ export default function Profile() {
                         mungkin Anda kenal
                       </p>
                       <ul className="space-y-3 font-medium text-blue-700 text-sm">
-                        <li
-                          className="pt-2 border-t cursor-pointer"
-                          onClick={() => setActiveForm("tentang")}
-                        >
-                          Tambahkan tentang
-                        </li>
+                        {!deskProfile && (
+                          <li
+                            className="pt-2 border-t cursor-pointer"
+                            onClick={() => setActiveForm("tentang")}
+                          >
+                            Tambahkan tentang
+                          </li>
+                        )}
 
                         <li
                           className="pt-2 border-t cursor-pointer"
@@ -862,7 +798,7 @@ export default function Profile() {
           />
         </div>
         {/* Other members also viewed */}
-        <section className="bg-white shadow p-4 rounded-lg">
+        {/* <section className="bg-white shadow p-4 rounded-lg">
           <h3 className="mb-3 font-semibold text-lg">
             Other members also viewed
           </h3>
@@ -924,48 +860,41 @@ export default function Profile() {
               {showMorePeople ? "expand_less" : "expand_more"}
             </span>
           </button>
-        </section>
+        </section> */}
         {/* People you may know */}
         <section className="bg-white shadow p-4 rounded-lg">
           <h3 className="mb-3 font-semibold text-lg">People you may know</h3>
           <ul className="space-y-4 max-h-64 overflow-y-auto">
-            {peopleYouMayKnow.map((person) => (
+            {UmayKnow.map((person) => (
               <li key={person.id} className="flex justify-between items-center">
                 <div className="flex items-center gap-3">
                   <img
-                    src={person.img}
-                    alt={`${person.name} profile picture`}
+                    src={
+                      person.foto_profil ||
+                      "../../src/assets/accenture_logo.png"
+                    }
+                    alt={`${person.nama} profile`}
                     className="flex-shrink-0 rounded-full w-10 h-10 object-cover"
-                    onError={(e) => {
-                      e.target.src =
-                        "https://placehold.co/40x40?text=No+Img&bg=cccccc&fg=666666";
-                    }}
                   />
                   <div>
-                    <p className="font-semibold text-sm">{person.name}</p>
-                    <p className="text-gray-600 text-xs">{person.info}</p>
+                    <p className="font-semibold text-sm">{person.nama}</p>
+                    <p className="text-gray-600 text-xs">
+                      {person.Moto_Profesional}
+                    </p>
                   </div>
                 </div>
                 <button
                   type="button"
-                  className="flex items-center gap-1 bg-white hover:bg-gray-100 px-2 py-1 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500 text-gray-700 text-xs transition"
-                  aria-label={`Set up a contact with ${person.name}`}
+                  className="flex items-center gap-1 bg-white hover:bg-gray-100 px-2 py-1 border border-gray-300 rounded-md text-gray-700 text-xs transition"
                 >
-                  <span className="text-sm material-icons">person_add</span> To
-                  set up a contact
+                  <span className="text-sm material-icons">person_add</span>{" "}
+                  Connect
                 </button>
               </li>
             ))}
           </ul>
-          <button
-            type="button"
-            className="flex items-center space-x-1 mt-3 rounded focus:outline-none focus:ring-2 focus:ring-purple-500 font-medium text-purple-600 hover:underline"
-          >
-            <span>Expand</span>
-            <span className="text-base material-icons">expand_more</span>
-          </button>
         </section>
-        ;{/* You may like these courses */}
+        {/* You may like these courses */}
         <section className="bg-white shadow p-4 rounded-lg">
           <h3 className="mb-4 font-semibold text-lg">
             You may like these courses
@@ -976,15 +905,17 @@ export default function Profile() {
                 key={course.id}
                 className="flex items-center gap-3 hover:bg-gray-100 p-2 rounded-md transition cursor-pointer"
               >
-                <img
-                  src={course.img}
-                  alt={`Course preview thumbnail for ${course.title}`}
-                  className="flex-shrink-0 rounded-md w-28 h-16 object-cover"
-                  onError={(e) => {
-                    e.target.src =
-                      "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/65d2f115-3041-4ed3-9aa7-e9d9e83f0782.png";
-                  }}
-                />
+                <a href="https://youtu.be/VbEx7B_PTOE?si=4cmbrsvLZHjUECZg ">
+                  <img
+                    src={course.img}
+                    alt={`Course preview thumbnail for ${course.title}`}
+                    className="flex-shrink-0 rounded-md w-28 h-16 object-cover"
+                    onError={(e) => {
+                      e.target.src =
+                        "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/65d2f115-3041-4ed3-9aa7-e9d9e83f0782.png";
+                    }}
+                  />
+                </a>
                 <div className="flex flex-col flex-grow">
                   <p className="font-semibold text-gray-800 text-sm">
                     {course.title}

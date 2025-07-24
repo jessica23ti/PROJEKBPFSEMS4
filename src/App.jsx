@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Routes, Route, useLocation, useNavigate } from "react-router-dom";
 import { supabase } from "../supabaseClient";
-import { ToastContainer } from "react-toastify";
+import { ToastContainer, toast } from "react-toastify";
 import "./css/style.css";
 import "./charts/ChartjsConfig";
 
@@ -118,7 +118,17 @@ function App() {
           <Route path="table-pelamar" element={<TablePelamar />} />
 
           {/* /DashboardPerusahaan/Form Offer Job */}
-          <Route path="Offerjob" element={<Offerjob />} />
+          <Route
+            path="Offerjob"
+            element={
+              <Offerjob
+                onSaved={() => {
+                  toast.success("Data berhasil disimpan!");
+                  navigate("/DashboardPerusahaan/table-perusahaan");
+                }}
+              />
+            }
+          />
 
           {/* /DashboardPerusahaan/profile */}
           <Route path="profile" element={<Profile />} />

@@ -6,7 +6,8 @@ import { FaHome } from "react-icons/fa";
 import { FiSearch } from "react-icons/fi";
 import React, { useState } from "react";
 import { NavLink } from "react-router-dom";
-import { handleSignOut } from "../../../model/userModel";
+import { handleSignOut2 } from "../../../model/userModel";
+
 export default function Navigation({ isMobile, onToggleMenu, menuOpen }) {
   const [profileOpen, setProfileOpen] = useState(false);
 
@@ -47,12 +48,10 @@ export default function Navigation({ isMobile, onToggleMenu, menuOpen }) {
                 <TbMessage2 className="text-lg" />
                 <span>Messages</span>
               </NavLink>
-              <NavLink
-                to="/notifications"
-                className="flex flex-col items-center"
-              >
-                <IoIosNotifications className="text-lg" />
-                <span>Notifications</span>
+
+              <NavLink to="/JobListing" className="flex flex-col items-center">
+                <TbMessage2 className="text-lg" />
+                <span>Apply Job</span>
               </NavLink>
 
               {/* Profile Dropdown */}
@@ -80,7 +79,7 @@ export default function Navigation({ isMobile, onToggleMenu, menuOpen }) {
                     </NavLink>
                     <button
                       className="block hover:bg-gray-100 px-4 py-2 text-gray-700"
-                      onClick={() => handleSignOut()}
+                      onClick={() => handleSignOut2()}
                     >
                       Logout
                     </button>

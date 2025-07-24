@@ -4,7 +4,7 @@ import {
   fetchByUserField,
   fetchDataFromSupabases,
 } from "../../../model/userModel";
-
+import JobCard from "./JobCard";
 export default function JobDetail() {
   const [job, setJob] = useState(null); // data tunggal
   const [loading, setLoading] = useState(true);

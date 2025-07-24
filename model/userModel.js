@@ -179,6 +179,17 @@ export const handleSignOut = async () => {
     window.location.href = "/Login"; // sesuaikan dengan routing kamu
   }
 };
+export const handleSignOut2 = async () => {
+  const { error } = await supabase.auth.signOut();
+
+  if (error) {
+    console.error("Error saat logout:", error.message);
+  } else {
+    console.log("Berhasil logout");
+    // Arahkan ke halaman login, beranda, dsb
+    window.location.href = "/"; // sesuaikan dengan routing kamu
+  }
+};
 
 export const deleteDataById = async (tableName, id) => {
   const { error } = await supabase.from(tableName).delete().eq("id", id); // Filter berdasarkan kolom id

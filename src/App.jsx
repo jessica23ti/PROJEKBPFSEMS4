@@ -7,6 +7,7 @@ import "./charts/ChartjsConfig";
 
 // =================== LAZY IMPORT ===================
 const Dashboard = React.lazy(() => import("./pages/Dashboard"));
+const JobListing2 = React.lazy(() => import("./components/Guest/JobListing2"));
 const DashboardGuest = React.lazy(() => import("./layouts/Dashboard"));
 const Perusahaan = React.lazy(() => import("./layouts/Perusahaan"));
 const Guest = React.lazy(() => import("./layouts/Pelamar"));
@@ -29,6 +30,7 @@ const ChatGuest = React.lazy(() => import("./pages/Chat"));
 const ProfilGuest = React.lazy(() => import("./pages/ProfileGuest"));
 
 const JobDetail = React.lazy(() => import("./components/Guest/JobDetail")); // ✅ Tambahkan ini
+const JobDetail2 = React.lazy(() => import("./components/Guest/JobDetail2")); // ✅ Tambahkan ini
 const UpdatePassword = React.lazy(() => import("./pages/Auth/UpdatePassword")); // ✅ Tambahkan ini
 
 function App() {
@@ -148,6 +150,8 @@ function App() {
           <Route path="/ProfilGuest" element={<ProfilGuest />} />
           <Route path="/BerandaGuest" element={<BerandaGuest />} />
           <Route path="/ChatGuest" element={<ChatGuest />} />
+          <Route path="/JobListing" element={<JobListing2 />} />
+          <Route path="/job2/:id" element={<JobDetail2 />} />
         </Route>
 
         {/* Route auth */}

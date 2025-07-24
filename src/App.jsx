@@ -24,6 +24,7 @@ const Profile = React.lazy(() => import("./pages/perusahaan/Profile"));
 const Pengaturan = React.lazy(() => import("./pages/perusahaan/Pengaturan"));
 const SignUp = React.lazy(() => import("./pages/Auth/SignUp"));
 const ResetPassword = React.lazy(() => import("./pages/Auth/ResetPassword"));
+const ChatGuest = React.lazy(() => import("./pages/Chat"));
 
 const ProfilGuest = React.lazy(() => import("./pages/ProfileGuest"));
 
@@ -146,6 +147,7 @@ function App() {
           <Route path="/pengaturanGuest" element={<Pengaturan />} />
           <Route path="/ProfilGuest" element={<ProfilGuest />} />
           <Route path="/BerandaGuest" element={<BerandaGuest />} />
+          <Route path="/ChatGuest" element={<ChatGuest />} />
         </Route>
 
         {/* Route auth */}

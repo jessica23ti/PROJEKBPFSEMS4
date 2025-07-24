@@ -43,15 +43,7 @@ export default function Navigation({ isMobile, onToggleMenu, menuOpen }) {
                 <FaHome className="text-lg" />
                 <span>Home</span>
               </NavLink>
-              <NavLink to="/network" className="flex flex-col items-center">
-                <BiNetworkChart className="text-lg" />
-                <span>Net</span>
-              </NavLink>
-              <NavLink to="/jobs" className="flex flex-col items-center">
-                <MdWork className="text-lg" />
-                <span>Jobs</span>
-              </NavLink>
-              <NavLink to="/messages" className="flex flex-col items-center">
+              <NavLink to="/ChatGuest" className="flex flex-col items-center">
                 <TbMessage2 className="text-lg" />
                 <span>Messages</span>
               </NavLink>

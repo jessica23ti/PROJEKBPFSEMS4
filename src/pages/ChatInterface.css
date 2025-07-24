@@ -1,0 +1,40 @@
+.chat-interface {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+.chat-header {
+    background-color: #f3f4f6;
+    padding: 16px;
+    border-bottom: 1px solid #eaeaea;
+}
+
+.chat-body {
+    flex-grow: 1;
+    padding: 16px;
+    overflow-y: auto;
+}
+
+.no-messages {
+    text-align: center;
+    margin-top: 50px;
+}
+
+.chat-input {
+    display: flex;
+    padding: 16px;
+    border-top: 1px solid #eaeaea;
+}
+
+.chat-input input {
+    flex-grow: 1;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.chat-input button {
+    margin-left: 8px;
+    padding: 8px 16px;
+}

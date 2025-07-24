@@ -3,9 +3,9 @@ import { NavLink } from "react-router-dom";
 export default function Navigation({ isMobile, onToggleMenu, menuOpen }) {
   return (
     <div>
-      <header className="px-6 py-3 bg-white shadow-xl shadow-purple-400/40 z-20">
+      <header className="z-20 bg-white shadow-purple-400/40 shadow-xl px-6 py-3">
         <div className="header__container">
-          <div className="text-3xl font-bold text-purple-700">
+          <div className="font-bold text-purple-700 text-3xl">
             Job<span className="font-light text-purple-700">linker</span>
           </div>
           {!isMobile && (
@@ -18,7 +18,7 @@ export default function Navigation({ isMobile, onToggleMenu, menuOpen }) {
               </NavLink>
               <NavLink to="/SignUp">
                 <button
-                  className="bg-white text-blue-600 border border-blue-600 px-4 py-2 rounded-md hover:bg-blue-600 hover:text-white transition"
+                  className="bg-white hover:bg-blue-600 px-4 py-2 border border-blue-600 rounded-md text-blue-600 hover:text-white transition"
                   aria-label="For Recruiter"
                 >
                   For Recruiter

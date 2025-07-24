@@ -208,7 +208,7 @@ export default function Profile() {
   // if (!dataProfileUser || !deskProfile) return <p>Tidak ada data</p>;
 
   return (
-    <div className="gap-8 grid grid-cols-1 md:grid-cols-3 bg-gray-50 mx-auto px-4 py-8 max-w-[1440px] min-h-screen font-sans text-gray-900">
+    <div className="gap-8 grid grid-cols-1 md:grid-cols-3 mx-auto px-4 py-8 max-w-[1440px] min-h-screen font-sans text-gray-900">
       {/* MAIN LEFT + CENTER COLUMN */}
       <main className="space-y-6 md:col-span-2">
         {/* Profile Header */}

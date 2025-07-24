@@ -97,7 +97,7 @@ export const handleSubmitUniversal = async ({
     setLoading(false);
   }
 };
-export default function Offerjob({ onCancel, onSaved }) {
+export default function Offerjob({ onSaved }) {
   const [error, setError] = useState("");
   const [dataForm, setDataForm] = useState({});
   const [loading, setLoading] = useState(false);
@@ -133,9 +133,9 @@ export default function Offerjob({ onCancel, onSaved }) {
   return (
     <>
       <div className="flex justify-center mt-5">
-        <div className="flex justify-center items-center bg-white shadow-md py-4 rounded-lg w-full max-w-xl max-h-[95vh]">
-          <div className="px-6 w-[500px] overflow-y-auto">
-            <h3 className="mb-2 font-semibold text-gray-800">
+        <div className="flex justify-center items-center bg-white shadow-md py-4 rounded-lg w-full max-w-xl">
+          <div className="px-6 w-[500px] max-h-[100vh] overflow-y-auto">
+            <h3 className="mt-10 mb-2 font-semibold text-graymask-b-to-red-800">
               Add Job Offer Form
             </h3>
             <form className="w-full" onSubmit={handleSubmit}>
@@ -214,27 +214,24 @@ export default function Offerjob({ onCancel, onSaved }) {
                 />
               </div>
 
+              {/* Form fields remain the same but fix file input */}
               <div className="mb-3">
-                {/* Form fields remain the same but fix file input */}
-                <div className="mb-3">
-                  <label className="block mb-1 font-medium text-gray-700 text-sm">
-                    Skills Required
-                  </label>
-                  <textarea
-                    type="text"
-                    placeholder="Format  : ' Html,Css,React ' "
-                    className="p-2 border rounded-md w-full text-sm"
-                    onChange={(e) => handleInputChange(e, setDataForm)}
-                    name="Skills_Required"
-                    value={dataForm.Skills_Required || ""}
-                  />
-                </div>
+                <label className="block mb-1 font-medium text-gray-700 text-sm">
+                  Skills Required
+                </label>
+                <textarea
+                  type="text"
+                  placeholder="Format  : ' Html,Css,React ' "
+                  className="p-2 border rounded-md w-full text-sm"
+                  onChange={(e) => handleInputChange(e, setDataForm)}
+                  name="Skills_Required"
+                  value={dataForm.Skills_Required || ""}
+                />
               </div>
-
               <div className="flex justify-end mt-4">
                 <button
                   type="button"
-                  onClick={onCancel}
+                  onClick={() => window.history.back()}
                   className="bg-gray-200 hover:bg-gray-300 mr-2 px-4 py-1 rounded-md text-sm"
                 >
                   Batal

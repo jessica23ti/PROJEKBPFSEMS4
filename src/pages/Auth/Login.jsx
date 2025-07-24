@@ -106,7 +106,7 @@ export default function Login() {
         if (profile?.role === "Recruiter") {
           navigate("/DashboardPerusahaan");
         } else {
-          navigate("/ProfileGuest");
+          navigate("/ProfilGuest");
         }
       })();
     }

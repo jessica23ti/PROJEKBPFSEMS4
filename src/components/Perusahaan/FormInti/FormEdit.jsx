@@ -2,40 +2,56 @@ import React, { useState, useEffect } from "react";
 import { toast } from "react-toastify";
 import { kategoriPenghargaan } from "./KategoriPenghargaan";
 import { supabase } from "../../../../supabaseClient";
-import {
-  getCurrentUserId,
-  updateDataSupabase,
-} from "../../../../model/userModel";
+import { updateDataSupabase } from "../../../../model/userModel";
 
-// Reusable Input Handler
+// Reusable Input Handler// Utility functions
 const handleInputChange = (e, setDataForm) => {
   const { name, value, type, files } = e.target;
   const newValue = type === "file" ? files[0] : value;
   setDataForm((prev) => ({ ...prev, [name]: newValue }));
 };
 
-// Reusable Image Upload
 const uploadImage = async (file, folder, oldPath) => {
+  if (!file) return null;
+
   try {
-    if (!file) return null;
-    if (oldPath) await supabase.storage.from(folder).remove([oldPath]);
-    const fileName = `${Date.now()}_${file.name}`;
-    const { data, error } = await supabase.storage
+    // Delete old image if exists
+    if (oldPath) {
+      await supabase.storage.from(folder).remove([oldPath]);
+    }
+
+    // Upload new image
+    const fileName = `${Date.now()}_${file.name.replace(/\s+/g, "_")}`;
+    const { error: uploadError } = await supabase.storage
       .from(folder)
       .upload(fileName, file);
-    if (error) throw error;
-    const { data: publicUrlData } = supabase.storage
-      .from(folder)
-      .getPublicUrl(fileName);
-    return { url: publicUrlData.publicUrl, path: fileName };
-  } catch (err) {
-    console.error("Upload failed:", err);
+
+    if (uploadError) throw uploadError;
+
+    // Get public URL
+    const {
+      data: { publicUrl },
+    } = supabase.storage.from(folder).getPublicUrl(fileName);
+
+    return { url: publicUrl, path: fileName };
+  } catch (error) {
+    console.error("Image upload error:", error.message);
     return null;
   }
 };
 
-// Reusable Form Submit
-export const handleSubmitReusable = async ({
+const updateDatabaseRecord = async ({ table, data, id }) => {
+  const { data: result, error } = await supabase
+    .from(table)
+    .update(data)
+    .eq("id", id)
+    .select();
+
+  if (error) throw error;
+  return result;
+};
+
+const handleSubmitReusable = async ({
   e,
   table,
   formData,
@@ -44,31 +60,42 @@ export const handleSubmitReusable = async ({
   existingImagePath = null,
   onSuccess,
   onError,
-  updateFunction = updateDataSupabase,
 }) => {
   e.preventDefault();
-  try {
-    let updatedForm = { ...formData };
 
+  try {
+    let updatedData = { ...formData };
+
+    // Handle image upload if needed
     if (imageField && formData[imageField] instanceof File) {
-      const result = await uploadImage(
+      const uploadResult = await uploadImage(
         formData[imageField],
         imageFolder,
         existingImagePath
       );
-      if (result) updatedForm[imageField] = result.url;
+
+      if (uploadResult) {
+        updatedData[imageField] = uploadResult.url;
+      } else {
+        // If upload failed but wasn't required, remove the field
+        delete updatedData[imageField];
+      }
     }
 
-    const { data, error } = await updateFunction({
+    // Remove the ID from the update data
+    const { id, ...updateData } = updatedData;
+
+    // Update database record
+    const result = await updateDatabaseRecord({
       table,
-      formData: updatedForm,
+      data: updateData,
+      id,
     });
 
-    if (error) throw error;
-    onSuccess?.(data);
-  } catch (err) {
-    console.error("Update failed:", err.message);
-    onError?.("Gagal update data. Periksa kembali.");
+    onSuccess?.(result);
+  } catch (error) {
+    console.error("Submission error:", error.message);
+    onError?.(error.message || "Failed to update data. Please try again.");
   }
 };
 export const FormLayananEdit = ({ onSaved, onCancel, Data }) => {
@@ -213,7 +240,7 @@ export const FormPenghargaanEdit = ({ onSaved, onCancel, Data }) => {
       table: "Penghargaan",
       formData: dataForm,
       imageField: "image_penghargaan",
-      imageFolder: "penghargaan",
+      imageFolder: "gambar.penghargaan",
       existingImagePath: oldImagePath,
       onSuccess: () => onSaved?.(),
       onError: (msg) => setError(msg),
@@ -324,7 +351,7 @@ export const FormPenghargaanEdit = ({ onSaved, onCancel, Data }) => {
         <div className="flex justify-end mt-4 mb-5">
           <button
             type="button"
-            onClick={onCancel}
+            onClick={() => onCancel()}
             className="bg-gray-200 hover:bg-gray-300 mr-2 px-4 py-1 rounded-md text-sm"
           >
             Batal
@@ -340,6 +367,7 @@ export const FormPenghargaanEdit = ({ onSaved, onCancel, Data }) => {
     </div>
   );
 };
+
 export const FormSertifikasiEdit = ({ onSaved, onCancel, Data }) => {
   const [error, setError] = useState("");
   const [dataForm, setDataForm] = useState({
@@ -350,6 +378,7 @@ export const FormSertifikasiEdit = ({ onSaved, onCancel, Data }) => {
     URL: "",
     image_sertifikasi: null,
   });
+  const [oldImagePath, setOldImagePath] = useState(null);
 
   useEffect(() => {
     if (Data) {
@@ -360,134 +389,106 @@ export const FormSertifikasiEdit = ({ onSaved, onCancel, Data }) => {
         Tahun_Diterbitkan: Data.Tahun_Diterbitkan || "",
         URL: Data.URL || "",
         image_sertifikasi: Data.image_sertifikasi || "",
-        URL: Data.URL || "",
-        image_penghargaan: null,
       });
+      if (Data.image_penghargaan) {
+        const filename = Data.image_penghargaan.split("/").pop();
+        setOldImagePath(filename);
+      }
     }
   }, [Data]);
 
   const handleSubmit = (e) => {
     handleSubmitReusable({
       e,
-      table: "Penghargaan",
+      table: "Sertifikasi_Perusahaan",
       formData: dataForm,
+      imageField: "image_sertifikasi",
+      imageFolder: "gambar.sertifikasi",
+      existingImagePath: oldImagePath,
       onSuccess: () => onSaved?.(),
       onError: (msg) => setError(msg),
     });
   };
-
   return (
     <div className="bg-white shadow-md py-4 rounded-lg w-full max-w-xl max-h-[80vh] overflow-y-auto">
       <div className="px-6 w-[500px]">
+        {error && <p className="mb-3 text-red-500 text-sm">{error}</p>}
+
         <h3 className="mb-2 font-semibold text-gray-800">
-          Form Edit Penghargaan
+          Certification Edit Form
         </h3>
         <form className="w-full" onSubmit={handleSubmit}>
           {/* Nama Penghargaan */}
           <div className="mb-3">
             <label className="block mb-1 font-medium text-gray-700 text-sm">
-              Nama Penghargaan
+              Certification Name
             </label>
             <input
               type="text"
-              name="Nama_Penghargaan"
-              placeholder="Contoh: Top Brand Award"
+              name="Nama_Sertifikasi"
+              placeholder="Contoh:Quality Management System"
               className="p-2 border rounded-md w-full text-sm"
               onChange={(e) => handleInputChange(e, setDataForm)}
-              value={dataForm.Nama_Penghargaan}
+              value={dataForm.Nama_Sertifikasi}
             />
           </div>
 
           {/* Kategori */}
           <div className="mb-3">
             <label className="block mb-1 font-medium text-gray-700 text-sm">
-              Kategori Penghargaan
+              Publishing Institution
             </label>
-            <select
-              name="Kategori_Penghargaan"
+            <input
+              type="text"
+              placeholder="Ex : BNSP"
+              name="Lembaga_Penerbit"
               className="p-2 border rounded-md w-full text-sm"
               onChange={(e) => handleInputChange(e, setDataForm)}
-              value={dataForm.Kategori_Penghargaan}
-            >
-              <option value="">Pilih Kategori Penghargaan</option>
-              {kategoriPenghargaan.map((kategori, idx) => (
-                <option key={idx} value={kategori}>
-                  {kategori}
-                </option>
-              ))}
-            </select>
+              value={dataForm.Lembaga_Penerbit}
+            />
           </div>
 
           {/* Deskripsi */}
           <div className="mb-3">
             <label className="block mb-1 font-medium text-gray-700 text-sm">
-              Deskripsi Penghargaan
+              Year Published
             </label>
             <input
               type="text"
-              name="Deskripsi_Penghargaan"
-              placeholder="Contoh: Diberikan atas kontribusi..."
+              name="Tahun_Diterbitkan"
+              placeholder="Ex: 2025 "
               className="p-2 border rounded-md w-full text-sm"
               onChange={(e) => handleInputChange(e, setDataForm)}
-              value={dataForm.Deskripsi_Penghargaan}
-            />
-          </div>
-
-          {/* Penyelenggara */}
-          <div className="mb-3">
-            <label className="block mb-1 font-medium text-gray-700 text-sm">
-              Penyelenggara
-            </label>
-            <input
-              type="text"
-              name="Penyelenggara"
-              placeholder="Contoh: Majalah SWA"
-              className="p-2 border rounded-md w-full text-sm"
-              onChange={(e) => handleInputChange(e, setDataForm)}
-              value={dataForm.Penyelenggara}
-            />
-          </div>
-
-          {/* Tahun */}
-          <div className="mb-3">
-            <label className="block mb-1 font-medium text-gray-700 text-sm">
-              Tahun
-            </label>
-            <input
-              type="number"
-              name="Tahun"
-              placeholder="Contoh: 2024"
-              className="p-2 border rounded-md w-full text-sm"
-              onChange={(e) => handleInputChange(e, setDataForm)}
-              value={dataForm.Tahun}
-            />
-          </div>
-
-          {/* Gambar */}
-          <div className="mb-3">
-            <label className="block mb-1 font-medium text-gray-700 text-sm">
-              Gambar Penghargaan
-            </label>
-            <input
-              type="file"
-              name="image_penghargaan"
-              className="p-2 border rounded-md w-full text-sm"
-              onChange={(e) => handleInputChange(e, setDataForm)}
+              value={dataForm.Tahun_Diterbitkan}
             />
           </div>
 
           {/* URL */}
           <div className="mb-3">
             <label className="block mb-1 font-medium text-gray-700 text-sm">
-              URL (opsional)
+              URL
             </label>
             <input
-              type="url"
+              type="text"
               name="URL"
-              placeholder="https://contoh.com"
+              placeholder="Ex: https://supabase.com/"
               className="p-2 border rounded-md w-full text-sm"
               onChange={(e) => handleInputChange(e, setDataForm)}
               value={dataForm.URL}
+            />
+          </div>
+
+          {/*     Image Certification */}
+          <div className="mb-3">
+            <label className="block mb-1 font-medium text-gray-700 text-sm">
+              Image Certification
+            </label>
+            <input
+              type="file"
+              name="image_sertifikasi"
+              placeholder="Contoh: 2024"
+              className="p-2 border rounded-md w-full text-sm"
+              onChange={(e) => handleInputChange(e, setDataForm)}
             />
           </div>
 
@@ -495,7 +496,7 @@ export const FormSertifikasiEdit = ({ onSaved, onCancel, Data }) => {
           <div className="flex justify-end mt-4">
             <button
               type="button"
-              onClick={onCancel}
+              onClick={() => onCancel()}
               className="bg-gray-200 hover:bg-gray-300 mr-2 px-4 py-1 rounded-md text-sm"
             >
               Batal

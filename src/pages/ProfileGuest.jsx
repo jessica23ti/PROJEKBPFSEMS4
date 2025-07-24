@@ -91,8 +91,6 @@ export default function Profile() {
       img: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/12ba96d0-437e-4f62-924b-eb969f2d7682.png",
     },
   ];
-  
-  
 
   return (
     <div className="gap-8 grid grid-cols-1 md:grid-cols-3 bg-transparent mx-auto px-4 py-8 max-w-[1440px] min-h-screen font-sans text-gray-900">
@@ -190,7 +188,7 @@ export default function Profile() {
             <h2 className="mb-2 font-semibold text-lg">Aktivitas </h2>
             <button
               type="button"
-              className="flex items-center bg-purple-200 hover:bg-purple-300 px-4 py-2 rounded-md font-semibold text-sm text-gray-800 transition"
+              className="flex items-center bg-purple-200 hover:bg-purple-300 px-4 py-2 rounded-md font-semibold text-gray-800 text-sm transition"
               aria-label="Tambah Aktivitas"
             >
               Tambah Aktivitas

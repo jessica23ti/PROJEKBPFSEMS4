@@ -1,13 +1,14 @@
 import { MdDelete } from "react-icons/md";
 import { AiOutlineEdit } from "react-icons/ai";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Modal from "react-modal";
 import { FormLegalitas } from "../FormInti/FormLegalitas";
 import { toast } from "react-toastify";
-
+import { useNavigate } from "react-router-dom";
 import { deleteData, getCurrentUserId } from "../../../../model/userModel";
 export default function LegalUI({ data }) {
   const [imgUrl, setImgUrl] = useState(null); // <-- simpan URL di sini
+  const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
 
   const handleDelete = async () => {
@@ -98,12 +99,16 @@ export default function LegalUI({ data }) {
               &times;
             </button>
           </div>
-          {/* <FormPendidikan
-            onCancel={() => setIsOpen(false)}
+          <FormLegalitas
             onSaved={() => {
-              toast.success("Data berhasil diupdate!");
+              toast.success("Data berhasil disimpan!");
+              setTimeout(() => {
+                window.location.reload(); // Reload page setelah toast
+              }, 750); // Delay biar toast sempat tampil
+              navigate("/DashboardPerusahaan/profile");
             }}
-          /> */}
+            onCancel={() => setIsOpen(false)}
+          />
         </div>
       </Modal>
     </>

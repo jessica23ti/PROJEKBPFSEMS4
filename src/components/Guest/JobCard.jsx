@@ -11,9 +11,9 @@ export default function JobCard({
   onClick,
 }) {
   return (
-    <div onClick={onClick} className="cursor-pointer h-full">
+    <div onClick={onClick} className="h-full cursor-pointer">
       <article
-        className="h-full min-h-[280px] flex flex-col justify-between py-5 px-5 bg-gradient-to-r from-white/40 to-gray-300/20 backdrop-blur-lg rounded-lg border border-white/20 shadow-lg transform transition-transform duration-300 ease-in-out hover:-translate-y-2 hover:shadow-2xl"
+        className="flex flex-col justify-between bg-gradient-to-r from-white/40 to-gray-300/20 shadow-lg hover:shadow-2xl backdrop-blur-lg px-5 py-5 border border-white/20 rounded-lg h-full min-h-[280px] transition-transform hover:-translate-y-2 duration-300 ease-in-out transform"
         role="article"
         tabIndex="0"
         aria-label={`Job opening: ${title} at ${company}`}
@@ -26,39 +26,39 @@ export default function JobCard({
               <img
                 src={logo}
                 alt={company}
-                className="w-10 h-10 rounded object-contain"
+                className="rounded w-10 h-10 object-contain"
               />
             ) : (
-              <span className="material-icons text-gray-600">business</span>
+              <span className="text-gray-600 material-icons">business</span>
             )}
             <div>
-              <h3 className="text-lg font-semibold">{title}</h3>
-              <p className="text-sm text-gray-700">{company}</p>
+              <h3 className="font-semibold text-lg">{title}</h3>
+              <p className="text-gray-700 text-sm">{company}</p>
             </div>
           </div>
 
           {/* Lokasi dan Level */}
           <div className="flex items-center gap-3 py-2">
-            <div className="bg-blue-600/50 text-white px-3 py-0.5 rounded-md text-sm">
+            <div className="bg-blue-600/50 px-3 py-0.5 rounded-md text-white text-sm">
               {location}
             </div>
-            <div className="bg-amber-300/60 text-white px-3 py-0.5 rounded-md text-sm">
+            <div className="bg-amber-300/60 px-3 py-0.5 rounded-md text-white text-sm">
               {level}
             </div>
           </div>
 
           {/* Deskripsi */}
-          <p className="text-xs text-gray-700 py-1.5">{description}</p>
+          <p className="py-1.5 text-gray-700 text-xs">{description}</p>
         </div>
 
         {/* Tombol Aksi */}
-        <div className="job-card__actions mt-4 flex gap-2">
+        <div className="flex gap-2 mt-4 job-card__actions">
           <button
             onClick={(e) => {
               e.stopPropagation();
               onClick();
             }}
-            className="text-xs bg-blue-600 text-white border border-blue-600 px-3 py-1 rounded hover:bg-blue-50/40 hover:text-blue-600 transition"
+            className="bg-blue-600 hover:bg-blue-50/40 px-3 py-1 border border-blue-600 rounded text-white hover:text-blue-600 text-xs transition"
           >
             Apply Now
           </button>
@@ -67,7 +67,7 @@ export default function JobCard({
               e.stopPropagation();
               onClick();
             }}
-            className="text-xs bg-blue-100/70 text-gray-700 border border-blue-600/50 px-3 py-1 rounded hover:bg-blue-50/40 transition"
+            className="bg-blue-100/70 hover:bg-blue-50/40 px-3 py-1 border border-blue-600/50 rounded text-gray-700 text-xs transition"
           >
             Learn More
           </button>

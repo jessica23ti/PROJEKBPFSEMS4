@@ -26,6 +26,21 @@ export const fetchByUserId = async (userId, tableName) => {
   console.log("Data user:", data);
   return data;
 };
+export const fetchByUserField = async (FieldID, tableName, key) => {
+  const { data, error } = await supabase
+    .from(tableName)
+    .select("*")
+    .eq(FieldID, key);
+
+  if (error) {
+    console.error("Error:", error.message);
+    return;
+  }
+
+  console.log("Data user:", data);
+  return data;
+};
+
 export const uploadImageToSupabase = async (file, userId) => {
   if (!file || !userId) {
     console.error("File dan userId wajib diisi.");
@@ -145,5 +160,34 @@ export const handleSignOut = async () => {
     console.log("Berhasil logout");
     // Arahkan ke halaman login, beranda, dsb
     window.location.href = "/Login"; // sesuaikan dengan routing kamu
+  }
+};
+
+export const deleteDataById = async (tableName, id) => {
+  const { error } = await supabase.from(tableName).delete().eq("id", id); // Filter berdasarkan kolom id
+
+  if (error) {
+    console.error("Gagal menghapus data:", error.message);
+    return false;
+  } else {
+    console.log(`Data dengan id ${id} berhasil dihapus`);
+    return true;
+  }
+};
+
+export const fetchDataFromSupabases = async (tableName, columns = "*") => {
+  try {
+    const columnString = Array.isArray(columns) ? columns.join(", ") : columns;
+
+    const { data, error } = await supabase.from(tableName).select(columnString);
+
+    if (error) {
+      console.error("Error fetching data:", error.message);
+      return [];
+    }
+    return data;
+  } catch (err) {
+    console.error("Unexpected error:", err);
+    return [];
   }
 };

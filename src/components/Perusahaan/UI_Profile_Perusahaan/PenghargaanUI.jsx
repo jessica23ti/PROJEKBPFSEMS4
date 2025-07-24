@@ -4,25 +4,51 @@ import { AiOutlineEdit } from "react-icons/ai";
 import { useState } from "react";
 import Modal from "react-modal";
 import { toast } from "react-toastify";
+import Swal from "sweetalert2";
 
-import { deleteData, getCurrentUserId } from "../../../../model/userModel";
+import { deleteDataById } from "../../../../model/userModel";
 import { FormPenghargaanEdit } from "../FormInti/FormEdit";
 export default function PenghargaanUI({ data = [] }) {
   const [isOpen, setIsOpen] = useState(false);
   const [formData, setFormData] = useState(null); //tambahkan ini untuk simpan data edit
 
-  const handleDelete = async () => {
-    try {
-      const user_id = await getCurrentUserId();
-      const deleted = await deleteData("Penghargaan", { user_id });
-      console.log("Data berhasil dihapus:", deleted);
-      toast.success("Data berhasil dihapus!");
-    } catch (error) {
-      console.error("Gagal menghapus:", error.message);
-      toast.error("Gagal menghapus data.");
+  const handleDelete = async (id) => {
+    const result = await Swal.fire({
+      title: "Yakin ingin menghapus data ini?",
+      text: "Data yang dihapus tidak bisa dikembalikan!",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#3085d6",
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Ya, hapus!",
+      cancelButtonText: "Batal",
+    });
+
+    if (result.isConfirmed) {
+      const success = await deleteDataById("Penghargaan", id);
+      if (success) {
+        Swal.fire({
+          title: "Terhapus!",
+          text: "Data berhasil dihapus.",
+          icon: "success",
+          timer: 1500,
+          showConfirmButton: false,
+        });
+        setTimeout(() => {
+          window.location.reload(); // Reload page
+        }, 1600);
+      } else {
+        Swal.fire({
+          title: "Gagal",
+          text: "Terjadi kesalahan saat menghapus data.",
+          icon: "error",
+        });
+      }
     }
   };
   const handleEdit = (item) => {
+    console.log("ITEM YANG DI-EDIT:", item);
+
     setFormData({
       id: item.id || "",
       Nama_Penghargaan: item.Nama_Penghargaan || "",
@@ -93,7 +119,7 @@ export default function PenghargaanUI({ data = [] }) {
                   </button>
                   <button
                     className="text-red-500 hover:text-red-700 text-xl"
-                    onClick={() => handleDelete(item)}
+                    onClick={() => handleDelete(item.id)}
                   >
                     <MdDelete />
                   </button>

@@ -3,8 +3,19 @@ import { Link } from "react-router-dom";
 import Transition from "../utils/Transition";
 import { handleSignOut } from "../../model/userModel";
 import UserAvatar from "../images/user-avatar-32.png";
-
+import { fetchByUserId, getCurrentUserId } from "../../model/userModel";
 function DropdownProfile({ align }) {
+  const [data, setData] = useState([]);
+
+  useEffect(() => {
+    const loadData = async () => {
+      const userId = await getCurrentUserId(); // ambil user_id yang sedang login
+      const result = await fetchByUserId(userId, "Profile_user"); // ambil data dari tabel Penghargaan
+      setData(result || []);
+    };
+
+    loadData();
+  }, []);
   const [dropdownOpen, setDropdownOpen] = useState(false);
 
   const trigger = useRef(null);
@@ -53,9 +64,7 @@ function DropdownProfile({ align }) {
           alt="User"
         />
         <div className="flex items-center truncate">
-          <span className="ml-2 font-medium text-gray-600 dark:group-hover:text-white dark:text-gray-100 group-hover:text-gray-800 text-sm truncate">
-            Acme Inc.
-          </span>
+          <span className="ml-2 font-medium text-gray-600 dark:group-hover:text-white dark:text-gray-100 group-hover:text-gray-800 text-sm truncate"></span>
           <svg
             className="fill-current ml-1 w-3 h-3 text-gray-400 dark:text-gray-500 shrink-0"
             viewBox="0 0 12 12"
@@ -84,17 +93,22 @@ function DropdownProfile({ align }) {
         >
           <div className="mb-1 px-3 pt-0.5 pb-2 border-gray-200 dark:border-gray-700/60 border-b">
             <div className="font-medium text-gray-800 dark:text-gray-100">
-              Acme Inc.
-            </div>
-            <div className="text-gray-500 dark:text-gray-400 text-xs italic">
-              Administrator
+              {data.length === 0 ? (
+                <p>Belum ada data.</p>
+              ) : (
+                <>
+                  {data.map((item) => (
+                    <p key={item.id}> {item.nama} 👋</p>
+                  ))}
+                </>
+              )}
             </div>
           </div>
           <ul>
             <li>
               <Link
                 className="flex items-center px-3 py-1 font-medium text-violet-500 hover:text-violet-600 dark:hover:text-violet-400 text-sm"
-                to="/settings"
+                to="/DashboardPerusahaan/pengaturan"
                 onClick={() => setDropdownOpen(!dropdownOpen)}
               >
                 Settings

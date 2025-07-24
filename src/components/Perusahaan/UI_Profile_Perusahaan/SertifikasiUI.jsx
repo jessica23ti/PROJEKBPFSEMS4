@@ -1,23 +1,47 @@
 import { MdDelete } from "react-icons/md";
 import { AiOutlineEdit } from "react-icons/ai";
 import { useState } from "react";
+import Swal from "sweetalert2";
+import { deleteDataById } from "../../../../model/userModel";
 import Modal from "react-modal";
 import { toast } from "react-toastify";
-import { deleteData, getCurrentUserId } from "../../../../model/userModel";
-import { FormLayananEdit } from "../FormInti/FormEdit";
+import { FormSertifikasiEdit } from "../FormInti/FormEdit";
 export default function SertifikasiUI({ data = [] }) {
   const [isOpen, setIsOpen] = useState(false);
   const [formData, setFormData] = useState(null); //tambahkan ini untuk simpan data edit
 
-  const handleDelete = async () => {
-    try {
-      const user_id = await getCurrentUserId();
-      const deleted = await deleteData("Sertifikasi_Perusahaan", { user_id });
-      console.log("Data berhasil dihapus:", deleted);
-      toast.success("Data berhasil dihapus!");
-    } catch (error) {
-      console.error("Gagal menghapus:", error.message);
-      toast.error("Gagal menghapus data.");
+  const handleDelete = async (id) => {
+    const result = await Swal.fire({
+      title: "Yakin ingin menghapus data ini?",
+      text: "Data yang dihapus tidak bisa dikembalikan!",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#3085d6",
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Ya, hapus!",
+      cancelButtonText: "Batal",
+    });
+
+    if (result.isConfirmed) {
+      const success = await deleteDataById("Sertifikasi_Perusahaan", id);
+      if (success) {
+        Swal.fire({
+          title: "Terhapus!",
+          text: "Data berhasil dihapus.",
+          icon: "success",
+          timer: 1500,
+          showConfirmButton: false,
+        });
+        setTimeout(() => {
+          window.location.reload(); // Reload page
+        }, 1600);
+      } else {
+        Swal.fire({
+          title: "Gagal",
+          text: "Terjadi kesalahan saat menghapus data.",
+          icon: "error",
+        });
+      }
     }
   };
   const handleEdit = (item) => {
@@ -82,7 +106,7 @@ export default function SertifikasiUI({ data = [] }) {
                 </button>
                 <button
                   className="text-red-500 hover:text-red-700 text-xl"
-                  onClick={() => handleDelete(item)}
+                  onClick={() => handleDelete(item.id)}
                 >
                   <MdDelete />
                 </button>
@@ -108,12 +132,11 @@ export default function SertifikasiUI({ data = [] }) {
             </button>
           </div>
 
-          <FormLayananEdit
+          <FormSertifikasiEdit
             onCancel={() => setIsOpen(false)}
             onSaved={() => {
               toast.success("Data berhasil diperbarui!");
               setIsOpen(false);
-              // bisa panggil fetchData() jika ingin reload data
             }}
             Data={formData}
           />

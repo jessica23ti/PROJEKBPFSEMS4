@@ -3,27 +3,49 @@ import { AiOutlineEdit } from "react-icons/ai";
 import { useState } from "react";
 import Modal from "react-modal";
 import { toast } from "react-toastify";
-
-import { deleteData, getCurrentUserId } from "../../../../model/userModel";
-import {
-  FormLayananEdit,
-} from "../FormInti/FormEdit";
+import { deleteDataById } from "../../../../model/userModel";
+import { FormLayananEdit } from "../FormInti/FormEdit";
+import Swal from "sweetalert2";
 
 export default function LayananUI({ data = [] }) {
   const [isOpen, setIsOpen] = useState(false);
   const [formData, setFormData] = useState(null); //tambahkan ini untuk simpan data edit
 
-  const handleDelete = async () => {
-    try {
-      const user_id = await getCurrentUserId();
-      const deleted = await deleteData("Layanan_Perusahaan", { user_id });
-      console.log("Data berhasil dihapus:", deleted);
-      toast.success("Data berhasil dihapus!");
-    } catch (error) {
-      console.error("Gagal menghapus:", error.message);
-      toast.error("Gagal menghapus data.");
+  const handleDelete = async (id) => {
+    const result = await Swal.fire({
+      title: "Yakin ingin menghapus data ini?",
+      text: "Data yang dihapus tidak bisa dikembalikan!",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#3085d6",
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Ya, hapus!",
+      cancelButtonText: "Batal",
+    });
+
+    if (result.isConfirmed) {
+      const success = await deleteDataById("Layanan", id);
+      if (success) {
+        Swal.fire({
+          title: "Terhapus!",
+          text: "Data berhasil dihapus.",
+          icon: "success",
+          timer: 1500,
+          showConfirmButton: false,
+        });
+        setTimeout(() => {
+          window.location.reload(); // Reload page
+        }, 1600);
+      } else {
+        Swal.fire({
+          title: "Gagal",
+          text: "Terjadi kesalahan saat menghapus data.",
+          icon: "error",
+        });
+      }
     }
   };
+
   const handleEdit = (item) => {
     setFormData({
       id: item.id, // atau item._id sesuai struktur datamu
@@ -40,14 +62,6 @@ export default function LayananUI({ data = [] }) {
       <section className="bg-white shadow p-4 rounded-lg">
         <div className="flex justify-between mb-4">
           <h1 className="font-semibold text-lg">Layanan Perusahaan</h1>
-          {/* <div className="flex gap-2">
-            <button
-              className="text-blue-500 hover:text-blue-700 text-xl"
-              onClick={() => setIsOpen(true)}
-            >
-              <AiOutlinePlus className="text-2xl" />{" "}
-            </button>
-          </div> */}
         </div>
 
         {data.length === 0 ? (
@@ -83,7 +97,7 @@ export default function LayananUI({ data = [] }) {
                 <div>
                   <button
                     className="text-red-500 hover:text-red-700 text-xl"
-                    onClick={handleDelete}
+                    onClick={() => handleDelete(item.id)}
                   >
                     <MdDelete />
                   </button>

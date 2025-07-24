@@ -195,6 +195,7 @@ export default function Profile() {
           </button>
         </section>
       </aside>
+      {/* END */}
 
       {/* MAIN LEFT + CENTER COLUMN */}
       <main className="space-y-6 md:col-span-1">

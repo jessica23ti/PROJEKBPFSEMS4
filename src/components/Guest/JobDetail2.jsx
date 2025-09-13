@@ -5,6 +5,7 @@ import {
   fetchDataFromSupabases,
 } from "../../../model/userModel";
 import JobCard from "./JobCard";
+import { Link } from "react-router-dom";
 export default function JobDetail() {
   const [job, setJob] = useState(null); // data tunggal
   const [loading, setLoading] = useState(true);
@@ -110,12 +111,14 @@ export default function JobDetail() {
             </div>
           </div>
         </div>
-        <div className="flex flex-col items-start lg:items-end gap-2">
-          <button className="bg-blue-600 px-4 py-2 rounded text-white">
-            Apply Now
-          </button>
-          <span className="text-gray-600 text-sm">Posted recently</span>
-        </div>
+        <Link to={`/ApplyJobs/${job.id}`}>
+          <div className="flex flex-col items-start lg:items-end gap-2">
+            <button className="bg-blue-600 px-4 py-2 rounded text-white">
+              Apply Now
+            </button>
+            <span className="text-gray-600 text-sm">Posted recently</span>
+          </div>
+        </Link>
       </div>
 
       {/* Detail Konten */}
@@ -143,24 +146,27 @@ export default function JobDetail() {
       </div>
 
       {/* Aside - Job Lain */}
-      <aside className="flex flex-col gap-6 w-full lg:w-1/4">
+      <aside className="flex flex-row gap-6 w-full lg:w-1/4">
         {jobsData
           .filter((j) => j.id !== job.id) // Filter job saat ini
           .slice(0, 2) // Ambil 2 job lainnya
           .map((j) => (
-            <JobCard
-              key={j.id}
-              id={j.id}
-              company={j.company}
-              title={j.title}
-              location={j.location}
-              level={j.level}
-              description={
-                j.description?.replace(/<[^>]+>/g, "").slice(0, 100) + "..."
-              }
-              logo={j.logo}
-              onClick={() => navigate(`/job/${j.id}`)}
-            />
+            <>
+              {" "}
+              <JobCard
+                key={j.id}
+                id={j.id}
+                company={j.company}
+                title={j.title}
+                location={j.location}
+                level={j.level}
+                description={
+                  j.description?.replace(/<[^>]+>/g, "").slice(0, 100) + "..."
+                }
+                logo={j.logo}
+                onClick={() => navigate(`/job/${j.id}`)}
+              />{" "}
+            </>
           ))}
       </aside>
     </div>

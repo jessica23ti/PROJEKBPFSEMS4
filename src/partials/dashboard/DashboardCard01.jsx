@@ -110,7 +110,7 @@ function DashboardCard01() {
       <div className="px-5 pt-5">
         <header className="flex justify-between items-start mb-2">
           <h2 className="mb-2 font-semibold text-gray-800 dark:text-gray-100 text-lg">
-            Acme Plus
+            Data Pelamar
           </h2>
           {/* Menu button */}
           <EditMenu align="right" className="inline-flex relative">

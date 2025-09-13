@@ -7,6 +7,7 @@ import "./charts/ChartjsConfig";
 
 // =================== LAZY IMPORT ===================
 const Dashboard = React.lazy(() => import("./pages/Dashboard"));
+const ApplyJobs = React.lazy(() => import("./pages/FormApply"));
 const JobListing2 = React.lazy(() => import("./components/Guest/JobListing2"));
 const DashboardGuest = React.lazy(() => import("./layouts/Dashboard"));
 const Perusahaan = React.lazy(() => import("./layouts/Perusahaan"));
@@ -151,6 +152,17 @@ function App() {
           <Route path="/BerandaGuest" element={<BerandaGuest />} />
           <Route path="/ChatGuest" element={<ChatGuest />} />
           <Route path="/JobListing" element={<JobListing2 />} />
+          <Route
+            path="/ApplyJobs/:id"
+            element={
+              <ApplyJobs
+                onSaved={() => {
+                  toast.success("Data berhasil disimpan!");
+                  navigate("/BerandaGuest");
+                }}
+              />
+            }
+          />
           <Route path="/job2/:id" element={<JobDetail2 />} />
         </Route>
 

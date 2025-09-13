@@ -105,7 +105,7 @@ export default function JobListing2() {
   };
 
   const handleCardClick = (id) => {
-    navigate(`/job/${id}`);
+    navigate(`/job2/${id}`);
   };
 
   return (

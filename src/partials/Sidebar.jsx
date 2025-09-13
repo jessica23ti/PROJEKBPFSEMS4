@@ -1,3 +1,4 @@
+import { CgProfile } from "react-icons/cg";
 import React, { useState, useEffect } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import {
@@ -117,7 +118,7 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen }) {
                   to="/DashboardPerusahaan/profile"
                   className={menuClass}
                 >
-                  <MdSettings size={20} />
+                  <CgProfile size={20} />
                   <span className={`ml-3 ${!sidebarExpanded && "lg:hidden"}`}>
                     Profile
                   </span>
